@@ -280,7 +280,7 @@
   "title": "Testimony Treasures, vol. 1",
   "library": "EGW",
   "section": "BOOKS",
-  "year": null,
+  "year": 1949,
   "author": "Ellen G. White",
   "old_code": null,
   "skip": null
@@ -423,7 +423,7 @@
   "title": "Testimony Treasures, vol. 2",
   "library": "EGW",
   "section": "BOOKS",
-  "year": null,
+  "year": 1949,
   "author": "Ellen G. White",
   "old_code": null,
   "skip": null
@@ -522,7 +522,7 @@
   "title": "Testimony Treasures, vol. 3",
   "library": "EGW",
   "section": "BOOKS",
-  "year": null,
+  "year": 1949,
   "author": "Ellen G. White",
   "old_code": null,
   "skip": null
@@ -816,7 +816,7 @@
  {
   "file": "en_AC.epub",
   "code": "AC",
-  "title": "A Call to Stand Apart",
+  "title": "A Call to Stand Apart (2002) [Paraphrase in today's language - not her exact words; her original wording is CSA]",
   "library": "EGW",
   "section": "BOOKS",
   "year": 2002,
@@ -1157,10 +1157,10 @@
  {
   "file": "en_BOE.epub",
   "code": "BOE",
-  "title": "Beginning of the End",
+  "title": "Beginning of the End (2007) [Adaptation in today's language of Patriarchs and Prophets - not her exact words]",
   "library": "EGW",
   "section": "BOOKS",
-  "year": null,
+  "year": 2007,
   "author": "Ellen G. White",
   "old_code": null,
   "skip": null
@@ -1479,7 +1479,7 @@
   "title": "Christ in His Sanctuary",
   "library": "EGW",
   "section": "BOOKS",
-  "year": null,
+  "year": 1969,
   "author": "Ellen G. White",
   "old_code": null,
   "skip": null
@@ -1575,7 +1575,7 @@
  {
   "file": "en_CSA.epub",
   "code": "CSA",
-  "title": "A Call To Stand Apart (2002)",
+  "title": "A Call To Stand Apart (2002) [Ellen White's original wording of the paraphrase AC]",
   "library": "EGW",
   "section": "BOOKS",
   "year": 2002,
@@ -1787,7 +1787,7 @@
   "title": "Confrontation",
   "library": "EGW",
   "section": "BOOKS",
-  "year": null,
+  "year": 1970,
   "author": "Ellen G. White",
   "old_code": null,
   "skip": null
@@ -1894,10 +1894,10 @@
  {
   "file": "en_EA.epub",
   "code": "EA",
-  "title": "Experiences in Australia",
+  "title": "Experiences in Australia (1891-1900)",
   "library": "EGW",
   "section": "BOOKS",
-  "year": null,
+  "year": 1891,
   "author": "Ellen G. White",
   "old_code": null,
   "skip": null
@@ -2136,10 +2136,10 @@
  {
   "file": "en_EP.epub",
   "code": "EP",
-  "title": "From Eternity Past",
+  "title": "From Eternity Past (1983) [Condensation of Patriarchs and Prophets - her words, abridged]",
   "library": "EGW",
   "section": "BOOKS",
-  "year": null,
+  "year": 1983,
   "author": "Ellen G. White",
   "old_code": null,
   "skip": null
@@ -2315,7 +2315,7 @@
   "title": "Notes of Explanation",
   "library": "EGW",
   "section": "BOOKS",
-  "year": null,
+  "year": 1853,
   "author": "Ellen G. White",
   "old_code": null,
   "skip": null
@@ -2378,10 +2378,10 @@
  {
   "file": "en_FH.epub",
   "code": "FH",
-  "title": "From the Heart",
+  "title": "From the Heart (2010) [Gender Neutral - See FOREWORD]",
   "library": "EGW",
   "section": "BOOKS",
-  "year": null,
+  "year": 2010,
   "author": "Ellen G. White",
   "old_code": null,
   "skip": null
@@ -2546,7 +2546,7 @@
   "title": "God’s Remnant Church (The Remnant Church)",
   "library": "EGW",
   "section": "BOOKS",
-  "year": null,
+  "year": 1950,
   "author": "Ellen G. White",
   "old_code": null,
   "skip": null
@@ -2620,10 +2620,10 @@
  {
   "file": "en_GrH_a.epub",
   "code": "GrH_a",
-  "title": "The Great Hope (Adapted)",
+  "title": "The Great Hope (Adapted) (2011) [Condensed and adapted from The Great Controversy - not her exact words]",
   "library": "EGW",
   "section": "BOOKS",
-  "year": null,
+  "year": 2011,
   "author": "Ellen G. White",
   "old_code": null,
   "skip": null
@@ -2631,10 +2631,10 @@
  {
   "file": "en_GrH_c.epub",
   "code": "GrH_c",
-  "title": "The Great Hope (Condensed)",
+  "title": "The Great Hope (Condensed) (2012) [Condensation of The Great Controversy - her words, abridged]",
   "library": "EGW",
   "section": "BOOKS",
-  "year": null,
+  "year": 2012,
   "author": "Ellen G. White",
   "old_code": null,
   "skip": null
@@ -2642,10 +2642,10 @@
  {
   "file": "en_HB.epub",
   "code": "HB",
-  "title": "Homeward Bound",
+  "title": "Homeward Bound (2015) [Gender Neutral - See FOREWORD]",
   "library": "EGW",
   "section": "BOOKS",
-  "year": null,
+  "year": 2015,
   "author": "Ellen G. White",
   "old_code": null,
   "skip": null
@@ -2697,10 +2697,10 @@
  {
   "file": "en_HF.epub",
   "code": "HF",
-  "title": "From Here to Forever",
+  "title": "From Here to Forever (1982) [Condensation of The Great Controversy - her words, abridged]",
   "library": "EGW",
   "section": "BOOKS",
-  "year": null,
+  "year": 1982,
   "author": "Ellen G. White",
   "old_code": null,
   "skip": null
@@ -2719,10 +2719,10 @@
  {
   "file": "en_HH.epub",
   "code": "HH",
-  "title": "Humble Hero",
+  "title": "Humble Hero (2009) [Adaptation in today's language of The Desire of Ages - not her exact words]",
   "library": "EGW",
   "section": "BOOKS",
-  "year": null,
+  "year": 2009,
   "author": "Ellen G. White",
   "old_code": null,
   "skip": null
@@ -2752,10 +2752,10 @@
  {
   "file": "en_HLv.epub",
   "code": "HLv",
-  "title": "From Heaven With Love",
+  "title": "From Heaven With Love (1984) [Condensation of The Desire of Ages - her words, abridged]",
   "library": "EGW",
   "section": "BOOKS",
-  "year": null,
+  "year": 1984,
   "author": "Ellen G. White",
   "old_code": null,
   "skip": null
@@ -3137,10 +3137,10 @@
  {
   "file": "en_LF.epub",
   "code": "LF",
-  "title": "Love Under Fire",
+  "title": "Love Under Fire (2011) [Adaptation in today's language of The Great Controversy - not her exact words]",
   "library": "EGW",
   "section": "BOOKS",
-  "year": null,
+  "year": 2011,
   "author": "Ellen G. White",
   "old_code": null,
   "skip": null
@@ -3423,10 +3423,10 @@
  {
   "file": "en_MHH.epub",
   "code": "MHH",
-  "title": "The Ministry of Health and Healing",
+  "title": "The Ministry of Health and Healing (2004) [Adaptation in today's language of The Ministry of Healing - not her exact words]",
   "library": "EGW",
   "section": "BOOKS",
-  "year": null,
+  "year": 2004,
   "author": "Ellen G. White",
   "old_code": null,
   "skip": null
@@ -3569,7 +3569,7 @@
   "title": "Ministry to the Cities",
   "library": "EGW",
   "section": "BOOKS",
-  "year": null,
+  "year": 2012,
   "author": "Ellen G. White",
   "old_code": null,
   "skip": null
@@ -5408,10 +5408,10 @@
  {
   "file": "en_RR.epub",
   "code": "RR",
-  "title": "Royalty and Ruin",
+  "title": "Royalty and Ruin (2008) [Adaptation in today's language of Prophets and Kings - not her exact words]",
   "library": "EGW",
   "section": "BOOKS",
-  "year": null,
+  "year": 2008,
   "author": "Ellen G. White",
   "old_code": null,
   "skip": null
@@ -5433,7 +5433,7 @@
   "title": "Radiant Religion",
   "library": "EGW",
   "section": "BOOKS",
-  "year": null,
+  "year": 1946,
   "author": "Ellen G. White",
   "old_code": null,
   "skip": null
@@ -5705,10 +5705,10 @@
  {
   "file": "en_SS.epub",
   "code": "SS",
-  "title": "From Splendor to Shadow",
+  "title": "From Splendor to Shadow (1984) [Condensation of Prophets and Kings - her words, abridged]",
   "library": "EGW",
   "section": "BOOKS",
-  "year": null,
+  "year": 1984,
   "author": "Ellen G. White",
   "old_code": null,
   "skip": null
@@ -5738,10 +5738,10 @@
  {
   "file": "en_STJ.epub",
   "code": "STJ",
-  "title": "Steps to Jesus",
+  "title": "Steps to Jesus (1981) [Adaptation in today's language of Steps to Christ - not her exact words]",
   "library": "EGW",
   "section": "BOOKS",
-  "year": null,
+  "year": 1981,
   "author": "Ellen G. White",
   "old_code": null,
   "skip": null
@@ -6662,10 +6662,10 @@
  {
   "file": "en_TEd.epub",
   "code": "TEd",
-  "title": "True Education",
+  "title": "True Education (2000) [Adaptation in today's language of Education - not her exact words]",
   "library": "EGW",
   "section": "BOOKS",
-  "year": null,
+  "year": 2000,
   "author": "Ellen G. White",
   "old_code": null,
   "skip": null
@@ -6709,7 +6709,7 @@
   "title": "True Revival",
   "library": "EGW",
   "section": "BOOKS",
-  "year": null,
+  "year": 2010,
   "author": "Ellen G. White",
   "old_code": null,
   "skip": null
@@ -6772,10 +6772,10 @@
  {
   "file": "en_TT.epub",
   "code": "TT",
-  "title": "From Trials to Triumph",
+  "title": "From Trials to Triumph (1984) [Condensation of The Acts of the Apostles - her words, abridged]",
   "library": "EGW",
   "section": "BOOKS",
-  "year": null,
+  "year": 1984,
   "author": "Ellen G. White",
   "old_code": null,
   "skip": null
@@ -6860,10 +6860,10 @@
  {
   "file": "en_ULe.epub",
   "code": "ULe",
-  "title": "Unlikely Leaders",
+  "title": "Unlikely Leaders (2010) [Adaptation in today's language of The Acts of the Apostles - not her exact words]",
   "library": "EGW",
   "section": "BOOKS",
-  "year": null,
+  "year": 2010,
   "author": "Ellen G. White",
   "old_code": null,
   "skip": null
@@ -6995,7 +6995,7 @@
   "title": "With God at Dawn",
   "library": "EGW",
   "section": "BOOKS",
-  "year": null,
+  "year": 1949,
   "author": "Ellen G. White",
   "old_code": null,
   "skip": null

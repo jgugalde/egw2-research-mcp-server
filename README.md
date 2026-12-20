@@ -205,7 +205,11 @@ references, dates, authors and headings, match the CD-ROM index exactly.
   GCB, GCDB, PUR, SSW, WLF). Their references stay apart (`GCB, April 1, 1895
   par. 1` against `January 1896 LTNe, GCB 650.3`), but `works: ["GCB"]`
   covers both; add `library` to choose.
-- Webster's 1828 covers A to E.
+- Without `webster_from_cdrom.py`, Webster's 1828 covers A to E only.
+- Modern adaptations (*Humble Hero*, *Steps to Jesus* …), condensations
+  (*From Eternity Past* …) and devotionals with inclusive wording (*Homeward
+  Bound*, *From the Heart* …) say so in brackets after their title, as their
+  forewords do. Quote Ellen White from the original book.
 - `IC` and Edersheim's list of abbreviations (`LTJML`) are empty on
   egwwritings.org and have no PDF; the Scripture Index EPUB (`EGWSI`) is not
   indexed.

@@ -244,6 +244,21 @@ has("from_source periodical", s.tool("egw2_from_source", source="Signs of the Ti
 has("from_source within works", s.tool("egw2_from_source", source="Review and Herald", works=["AH"], limit=2,
                                        full_text=False), "{AH ")
 has("from_source none", s.tool("egw2_from_source", source="qwzxjkv"), "No paragraph gives a source")
+has("from_source: source printed at the end of the paragraph",
+    s.tool("egw2_from_source", source="Testimonies for the Church 7:14", full_text=False), "{LDE 15.1}")
+has("from_source: book code read as its title", s.tool("egw2_from_source", source="7T 14", full_text=False),
+    "read as 'Testimonies for the Church 7:14'", "{LDE 15.1}")
+has("from_source: numbers kept whole (7:14 is not 5:146)",
+    s.tool("egw2_from_source", source="Testimonies 7:14", full_text=False, limit=100), "{LDE 15.1}",
+    absent=("{AH 333.4}", "5:146"))
+has("list works: adaptation labeled", s.tool("egw2_list_works", query="Humble Hero"),
+    "Adaptation in today's language of The Desire of Ages", "(2009)")
+has("list works: condensation labeled", s.tool("egw2_list_works", query="From Eternity Past"),
+    "Condensation of Patriarchs and Prophets", "(1983)")
+has("list works: the paraphrase and its original", s.tool("egw2_list_works", query="Call to Stand Apart"),
+    "Paraphrase in today's language", "original wording of the paraphrase")
+has("year filter finds a book that had no year", s.tool("egw2_search", query="cities", works=["MTC"],
+    year_from=2012, year_to=2012, limit=1), "{MTC ")
 has("from_source missing -> error", s.tool("egw2_from_source"), "Give a source", error=True)
 has("define word", s.tool("egw2_define", word="conversation"), "CONVERSATION", "Webster")
 has("define prefix fallback", s.tool("egw2_define", word="abase"), "ABASE")
