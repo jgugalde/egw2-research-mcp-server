@@ -86,6 +86,8 @@ Accents and capital letters don’t matter: *Aubigne* finds *D’Aubigné*. A ph
 
 One thing to know about years: compilations carry their compilation year, not the year she wrote each passage. *The Adventist Home* counts as 1952 even where a paragraph comes from 1875.
 
+Another, about wording: some books are not her exact words, and say so in brackets after their title in every result. Adaptations in today’s language (*Humble Hero*, *Love Under Fire*, *Steps to Jesus* …) are marked “not her exact words”, condensations (*From Eternity Past*, *From Here to Forever* …) “her words, abridged”, and devotionals with inclusive wording (*Homeward Bound*, *From the Heart* …) “Gender Neutral - See FOREWORD”. *A Call to Stand Apart* comes twice: `AC` is the paraphrase, `CSA` her original wording. Quote from the original book.
+
 ## Looking up references
 
 `egw2_get` returns the exact text for a reference, which makes it the tool for checking a quotation before you use it. Write references the way they are printed; braces, capital letters and dashes don’t matter.

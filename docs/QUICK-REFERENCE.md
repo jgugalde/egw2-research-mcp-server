@@ -61,4 +61,7 @@ Filters: `works`, `section`, `year_from`, `year_to`, `include_editorial`.
 ## Not in this index (use egw-research)
 
 The Topical Index · the Scripture Index · the Bibliography · Webster's 1828
-after E.
+after E, unless the index was built with `webster_from_cdrom.py`.
+
+Books marked in brackets after their title (adaptations, condensations,
+inclusive wording) are not her exact words: quote the original.
