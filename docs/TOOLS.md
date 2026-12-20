@@ -39,7 +39,7 @@ with a note saying how to page on.
 | `STOR` | Stories about Ellen G. White | `{AOT 12.1}` |
 | `SG` | Study guides to her books | `{DA-SG 5.1}` |
 | `HIST` | Historical works: D'Aubigné, Edersheim, Foxe, Luther, Wylie, Josephus, Bunyan | `{FBOM 61.3}` |
-| `APL` | Words of the Adventist Pioneers (from the EGW Research 2008 CD-ROM), with the CD-ROM's references | `{1846 ORLC, LOM 36.1}` |
+| `APL` | Words of the Adventist Pioneers (from the EGW Research 2008 CD-ROM, the books in egwwritings.org's newer text), with the CD-ROM's references | `{1846 ORLC, LOM 36.1}`, `{1896 EJW, WOR 4.1}` |
 
 `all` searches every library; several may be comma-separated (`"EGW,BIO"`).
 Aliases: `white`, `writings`, `biography`, `reference works`, `documents`,

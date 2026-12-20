@@ -6,8 +6,11 @@ writings from the **EPUB books the Ellen G. White Estate publishes on
 [egwwritings.org](https://egwwritings.org)**, together with the **Words of the
 Adventist Pioneers** (James White, Joseph Bates, J. N. Andrews, Uriah Smith,
 J. N. Loughborough, E. J. Waggoner, A. T. Jones and others, with the Review and
-Herald and the other early periodicals), converted to EPUB from your EGW
-Research 2008 CD-ROM. It also holds her **Letters and Manuscripts**, the
+Herald and the other early periodicals): converted to EPUB from your EGW
+Research 2008 CD-ROM, with their books and pamphlets refreshed from the newer,
+edited text of egwwritings.org's Adventist Pioneer Library (`aplsite2epub.py`),
+nine titles the CD-ROM lacks (*Waggoner on Romans*, the 1909 *Daniel and the
+Revelation* …), and the CD-ROM's references kept. It also holds her **Letters and Manuscripts**, the
 White Estate's 25 bound volumes (1844–1915), which the site offers to read but
 not as EPUBs: `ltms2epub.py` makes the EPUBs from the site's own text, and
 `site2epub.py` does the same for 79 other titles of the site's EGW Writings and
@@ -29,13 +32,13 @@ library.
 > **No text from the books is included in this repository.** You download the
 > EPUBs from egwwritings.org, make the rest from the site's text with
 > `ltms2epub.py` and `site2epub.py` and the Pioneer EPUBs from your own CD-ROM
-> index, and build the index yourself, for your personal use. See [Copyright](#copyright).
+> index and the site's text, and build the index yourself, for your personal use. See [Copyright](#copyright).
 
 ## What it contains
 
 Built from 651 White Estate EPUBs, 103 made from the site's text (the 25
-Letters and Manuscripts volumes and 78 other titles) and 399 Pioneer EPUBs
-(1,153 works indexed, 1,218,095 paragraphs):
+Letters and Manuscripts volumes and 78 other titles) and 408 Pioneer EPUBs
+(1,162 works indexed, 1,231,104 paragraphs):
 
 | Library | Contents | Paragraphs |
 |---|---|---|
@@ -46,13 +49,13 @@ Letters and Manuscripts volumes and 78 other titles) and 399 Pioneer EPUBs
 | `STOR` | Stories about her | 4,337 |
 | `SG` | Study guides to 29 of her books | 12,081 |
 | `HIST` | D'Aubigné, Edersheim, Foxe, Luther, Wylie, Josephus, Bunyan | 27,044 |
-| `APL` | Words of the Adventist Pioneers: 243 books, 106 pamphlets, 39 periodicals (the *Review and Herald* 1850–1904, Himes's *Signs of the Times* 1840–1845, *The Present Truth*, *The Signs of the Times*, the General Conference Bulletins, *American Sentinel* …), letters, a sermon and study guides | 542,456 |
+| `APL` | Words of the Adventist Pioneers: 251 books, 107 pamphlets, 39 periodicals (the *Review and Herald* 1850–1904, Himes's *Signs of the Times* 1840–1845, *The Present Truth*, *The Signs of the Times*, the General Conference Bulletins, *American Sentinel* …), letters, a sermon and study guides | 555,465 |
 
 Searches cover Ellen White's writings unless you name another library, so the
 Pioneers appear only when you ask for them (`library: "APL"`, "pioneers", or
 `all`).
 
-Plus 172,093 Bible citations (for `egw2_scripture`) and Webster's 1828
+Plus 199,955 Bible citations (for `egw2_scripture`) and Webster's 1828
 Dictionary: the whole dictionary (70,568 entries) when you copy it from the
 egw-research index with `python webster_from_cdrom.py
 ../egw-research-mcp-server/egw.sqlite`, otherwise A to E only (the White
@@ -86,8 +89,11 @@ Clean, Neat, Orderly—Cleanliness, neatness, and order are indispensable ...
 I believe the Sanctuary, to be cleansed at the end of the 2300 days ...
 ```
 
-The Pioneers keep the CD-ROM's references exactly: year or date, the author's
-code, the work code and page.paragraph.
+The Pioneers keep the CD-ROM's references: year or date, the author's code, the
+work code and page.paragraph. Their books and pamphlets have the site's newer
+text, on the same pages and paragraphs (curly quotes and dashes, Bible books
+spelled out, small corrections); each footnote is at the end of its paragraph,
+`[Note: …]`. The periodicals are the CD-ROM's own.
 
 ## Documentation
 
@@ -140,14 +146,21 @@ and an MCP client such as [Claude Desktop](https://claude.ai/download).
 4. **Make the Pioneer EPUBs** (optional). If you also have
    [egw-research-mcp-server](https://github.com/jgugalde/egw-research-mcp-server)
    built from your EGW Research 2008 CD-ROM, write its 399 Pioneer works into
-   `data/` as `apl_CODE.epub` (about 15 seconds, about 100 MB):
+   `data/` as `apl_CODE.epub` (about 15 seconds, about 100 MB), then rebuild
+   their books and pamphlets from the site's Adventist Pioneer Library and add
+   the nine titles the CD-ROM lacks (about 57 MB of packages into
+   `data/apl_json/`, 364 EPUBs in about two minutes; the CD-ROM EPUBs they
+   replace are moved to `data/apl_cdrom/`):
 
    ```
    python apl2epub.py ../egw-research-mcp-server/egw.sqlite
+   python aplsite2epub.py --download
    ```
 
-   Without it the index is built without the `APL` library, and the build says
-   so in one line.
+   `python tests/check_aplsite.py` then checks every paragraph, reference and
+   note against the packages and the CD-ROM edition. Without the CD-ROM index
+   the index is built without the `APL` library, and the build says so in one
+   line.
 
 5. **Build the index** (about 90 seconds and 1.3 GB with the Pioneers, less
    without them):
@@ -187,7 +200,10 @@ and an MCP client such as [Claude Desktop](https://claude.ai/download).
   `python pdf2epub.py --reference ../egw-research-mcp-server/egw.sqlite data/en_CODE.pdf`.
   This needs `pdftotext` ([Poppler](https://poppler.freedesktop.org/)). Five
   pamphlets were rebuilt this way.
-- **Rebuilt the CD-ROM index?** Run `apl2epub.py` again, then `build_index.py`.
+- **Rebuilt the CD-ROM index?** Run `apl2epub.py` again, then `aplsite2epub.py`
+  and `build_index.py`.
+- **Pioneer Library updated on the site?** Run `python aplsite2epub.py
+  --catalogue --download`, then `build_index.py`.
 - **Letters and Manuscripts updated on the site?** Run `python ltms2epub.py
   --download` again, then `build_index.py`.
 - **New titles on the site without an EPUB?** Run `python site2epub.py
@@ -199,11 +215,12 @@ and an MCP client such as [Claude Desktop](https://claude.ai/download).
 
 ```
 python tests/check_index.py        # integrity of egw2.sqlite
-python tests/test_tools.py         # 184 checks over stdio: protocol, every tool, every reference format
+python tests/test_tools.py         # 194 checks over stdio: protocol, every tool, every reference format
 python tests/test_quick.py         # 20 quick end-to-end checks
 python tests/test_performance.py   # worst-case timings
 python tests/compare_with_cdrom.py egw2.sqlite ../egw-research-mcp-server/egw.sqlite
-python tests/compare_apl.py ../egw-research-mcp-server/egw.sqlite   # the Pioneers, paragraph by paragraph
+python tests/compare_apl.py ../egw-research-mcp-server/egw.sqlite   # the CD-ROM Pioneers, paragraph by paragraph
+python tests/check_aplsite.py      # the refreshed and new Pioneer EPUBs against the site and the CD-ROM
 python tests/check_ltms.py         # the Letters and Manuscripts EPUBs against the site's text
 python tests/check_site.py         # the other site2epub.py EPUBs against the site's text
 ```
@@ -212,8 +229,13 @@ Each prints PASS/FAIL lines and exits with the number of failures. The last
 compares references with the CD-ROM index: for the 391 works in both, 95.0%
 of its 269,588 references point to the same paragraph. Most of the rest are
 edition differences ([details](docs/HOW-IT-WORKS.md#10-how-it-was-verified)).
-`compare_apl.py` checks that all 542,456 Pioneer paragraphs, with their
-references, dates, authors and headings, match the CD-ROM index exactly.
+`compare_apl.py` checks that the 44 Pioneer works still taken from the CD-ROM
+(392,563 paragraphs, the periodicals among them), with their references,
+dates, authors and headings, match the CD-ROM index exactly. `check_aplsite.py`
+checks the 364 others: all 162,905 paragraphs and 25,983 notes are there as the
+site has them, every reference has the CD-ROM's year and author, and every one
+of the CD-ROM edition's 149,893 paragraphs is accounted for (146,848 at the same
+reference, the rest elsewhere in the site's text or kept from the CD-ROM).
 `check_ltms.py` checks that all 200,768 paragraphs of the Letters and
 Manuscripts, with their 150,059 references and 2,003 notes, are in the EPUBs as
 the site has them; `check_site.py` does the same for the 365,579 paragraphs of
@@ -227,22 +249,29 @@ the other 79 titles.
 | `build_index.py` | Builds `egw2.sqlite` from `data/` and `works.json` |
 | `pdf2epub.py` | Rebuilds an EPUB from a White Estate PDF |
 | `apl2epub.py` | Writes the Words of the Adventist Pioneers as EPUBs from the CD-ROM index |
+| `aplsite2epub.py` | Rebuilds the Pioneer books and pamphlets from the site's Adventist Pioneer Library with the CD-ROM's references, and adds the titles the CD-ROM lacks |
 | `ltms2epub.py` | Writes the 25 volumes of Letters and Manuscripts as EPUBs from the site's content packages |
 | `site2epub.py` | Lists the site's other English titles without an EPUB and writes them as EPUBs from their packages |
-| `works.json` | The catalogue: one entry per EPUB with code, title, library, collection, year, author (1,158 entries: 759 White Estate works, 399 Pioneer works) |
+| `works.json` | The catalogue: one entry per EPUB with code, title, library, collection, year, author (1,167 entries: 759 White Estate works, 408 Pioneer works) |
 | `tests/` | Test suites and the comparison with the CD-ROM index |
 | `docs/` | Documentation |
-| `data/` | Your EPUBs, the EPUBs you make (`en_NLtMs.epub`, the other site titles, `apl_*.epub`), and the site's packages in `ltms_json/` and `site_json/` (git-ignored) |
+| `data/` | Your EPUBs, the EPUBs you make (`en_NLtMs.epub`, the other site titles, `apl_*.epub`), the CD-ROM Pioneer EPUBs replaced in `apl_cdrom/`, and the site's packages in `ltms_json/`, `site_json/` and `apl_json/` (git-ignored) |
 | `egw2.sqlite` | The index you build (git-ignored) |
 
 ## Limitations
 
 - No Topical Index, Scripture Index or Bibliography: use
   [egw-research-mcp-server](https://github.com/jgugalde/egw-research-mcp-server).
-- The Pioneers come only from the 2008 CD-ROM, so you need that index to
-  include them. The CD-ROM itself gives the same reference to 4,818 Pioneer
-  paragraphs more than once; `egw2_get` returns every paragraph with that
-  reference.
+- The Pioneers start from the 2008 CD-ROM, so you need that index to include
+  them. Their books and pamphlets then take the site's text; the periodicals
+  stay the CD-ROM's, as the site splits them into volumes and lacks some years
+  (*The Present Truth* [UK] 1900–1904). Five titles stay the CD-ROM's too: the
+  site's 1897 *Daniel and the Revelation* is another printing (its 1909 edition
+  is added as `DAR1909`), *The Spade and the Bible* and James White's letter to
+  L. F. Dimmick are not on the site, and of two others it has only a pointer or
+  one paragraph. Where the site renumbered a paragraph, its reference follows the site.
+- The CD-ROM gives the same reference to 4,740 Pioneer paragraphs more than
+  once; `egw2_get` returns every paragraph with that reference.
 - Six codes belong both to an Ellen White work and to a Pioneer work (BTS,
   GCB, GCDB, PUR, SSW, WLF). Their references stay apart (`GCB, April 1, 1895
   par. 1` against `January 1896 LTNe, GCB 650.3`), but `works: ["GCB"]`
@@ -260,8 +289,8 @@ the other 79 titles.
 - Of the site's 837 English titles without an EPUB, these 104 come from the
   EGW Writings and Reference collections. *Christ Our Saviour* only points to
   *The Story of Jesus*; the Topical Index is made as an EPUB but not indexed (an
-  index, not text); 18 titles are sold or need a sign-in; the Bible tools and the
-  site's Pioneer Library are not included. The site numbers no paragraph of
+  index, not text); 18 titles are sold or need a sign-in; the Bible tools are not
+  included (the site's Pioneer Library is, through `aplsite2epub.py`). The site numbers no paragraph of
   *The Life Boat* or of the letters and manuscripts file indexes, so they have no
   references, only text.
 - `IC` and Edersheim's list of abbreviations (`LTJML`) are empty on
@@ -278,7 +307,7 @@ Estate, Inc. The biographies, reference works, research documents, stories and
 study guides are © their authors and publishers. The Words of the Adventist
 Pioneers collection is © the Adventist Pioneer Library (aplib.org) in its form
 and format, and is for your personal use like the CD-ROM it comes from; the
-`apl_*.epub` files you make stay in `data/`, as do the Letters and Manuscripts
+`apl_*.epub` files you make, and the site's Pioneer packages, stay in `data/`, as do the Letters and Manuscripts
 EPUBs and packages. Each White Estate EPUB is licensed "for
 use solely by you for your own personal use" and does not permit
 republication or distribution.

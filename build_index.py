@@ -273,9 +273,9 @@ def scripture_refs(text, notes_run_in=False):
 
 # Bible citations misprinted in the source, by paragraph reference: (as printed, as meant). Only the
 # Bible-citation index uses the correction; the paragraph's text stays as the source prints it.
+# (The CD-ROM's "Rev. 0:1" in 1905 SNH, SSP 101.2 reads "Revelation 5:1" in the site's text, which the
+# Pioneer books now come from.)
 SCRIPTURE_FIXES = {
-    # quotes "a book written within and on the backside, sealed with seven seals"
-    "1905 SNH, SSP 101.2": ("Rev. 0:1", "Rev. 5:1"),
     # quotes Joel 3:9 ("Prepare war, wake up the mighty men"), 3:11 and 3:16
     "December 20, 1898 ATJ, ARSH 824.2": ("Joel 3:0=16", "Joel 3:9-16"),
     # Jones's own earlier printing of this sentence reads "Rom. 13:9" (January 16, 1889 ATJ, TTL 1.13)
@@ -538,10 +538,13 @@ def parse_embedded(w, blocks, writer, wid):
     Letters and Manuscripts, written by ltms2epub.py from the White Estate's content packages).
     Footnotes (class "footnote") are notes on a paragraph, not paragraphs of their own. Works marked
     "notes": "sources" (the White Estate's titles written by site2epub.py) take their notes as the
-    paragraph's source, as section 5's books do, and Ellen White's text its printed source too."""
+    paragraph's source, as section 5's books do, and Ellen White's text its printed source too. Works
+    marked "notes": "inline" (the Pioneers refreshed from the site by aplsite2epub.py) keep their notes
+    in the paragraph's text, "[Note: ...]", as the CD-ROM printed them, so they can still be searched."""
     def num(v):
         return int(v) if v not in (None, "") and str(v).lstrip("-").isdigit() else None
-    notes = collect_notes(blocks) if w.get("notes") == "sources" else {}
+    notes = collect_notes(blocks) if w.get("notes") in ("sources", "inline") else {}
+    inline = w.get("notes") == "inline"
     egw_lib = w.get("library") == "EGW"
     seq = n = 0
     for b in blocks:
@@ -555,7 +558,9 @@ def parse_embedded(w, blocks, writer, wid):
         ref = a.get("data-ref") or None
         main = num(a.get("data-main")) if a.get("data-main") not in (None, "") else 1
         src = None
-        if notes:
+        if inline:
+            text += "".join(" [Note: %s]" % t for t in dict.fromkeys(notes[i] for i in b.notes if i in notes))
+        elif notes:
             src = "; ".join(dict.fromkeys(notes[i] for i in b.notes if i in notes)) or None
             if not src and egw_lib and main:
                 src = inline_source(text)
@@ -1066,7 +1071,8 @@ def main(argv):
                                 "date" if e.get("section") == "PERIODICALS" else ("page" if paged else "paragraph"))
         stats[e.get("library")] += n
     w.finish({"source": "EPUB books from egwwritings.org (Ellen G. White Estate)" +
-              (" and the Words of the Adventist Pioneers (EGW Research 2008 CD-ROM)" if stats.get("APL") else "") +
+              (" and the Words of the Adventist Pioneers (egwwritings.org and the EGW Research 2008 CD-ROM)"
+               if stats.get("APL") else "") +
               ", data/",
               "built": time.strftime("%Y-%m-%d %H:%M"), "schema": SCHEMA})
     if os.path.exists(out):

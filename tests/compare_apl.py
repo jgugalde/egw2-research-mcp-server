@@ -4,7 +4,10 @@ r"""Check that the Adventist Pioneer library in egw2.sqlite is the CD-ROM's, par
 
 Compares, work by work and in order, every paragraph's reference, text, date, page, paragraph
 number, author, headings and editorial flag with the egw-research index it was converted from.
+The works aplsite2epub.py rebuilt from egwwritings.org's newer text are not the CD-ROM's any more:
+tests/check_aplsite.py checks those against the site and the CD-ROM. Here they are only counted.
 """
+import json
 import os
 import sqlite3
 import sys
@@ -24,9 +27,11 @@ def main(argv):
     new = ro(argv[1] if len(argv) > 1 else os.path.join(HERE, "egw2.sqlite"))
     q = "SELECT id, code FROM works WHERE library='APL' ORDER BY code"
     a, b = dict((c, i) for i, c in old.execute(q)), dict((c, i) for i, c in new.execute(q))
-    missing, extra = sorted(set(a) - set(b)), sorted(set(b) - set(a))
+    site = {w["code"] for w in json.load(open(os.path.join(HERE, "works.json"), encoding="utf8"))
+            if w.get("library") == "APL" and "aplsite2epub" in (w.get("rebuilt_from") or "")}
+    missing, extra = sorted(set(a) - set(b)), sorted(set(b) - set(a) - site)
     works = paras = bad = 0
-    for code in sorted(set(a) & set(b)):
+    for code in sorted(set(a) & set(b) - site):
         sql = "SELECT %s FROM paras WHERE work_id=? ORDER BY seq" % FIELDS
         x = [r[:-1] + (r[-1].replace("\x0c", " "),) for r in old.execute(sql, (a[code],))]  # one form feed (AMS)
         y = new.execute(sql, (b[code],)).fetchall()
@@ -44,6 +49,8 @@ def main(argv):
                         break
     print("works compared %d, paragraphs %d, works that differ %d; missing here %s; extra here %s"
           % (works, paras, bad, missing or "none", extra or "none"))
+    print("%d works rebuilt from egwwritings.org (%d of them new) not compared: see tests/check_aplsite.py"
+          % (len(site), len(site - set(a))))
     sys.exit(1 if bad or missing or extra else 0)
 
 

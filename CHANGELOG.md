@@ -1,5 +1,48 @@
 # Changelog
 
+## 2.5.0 — 2026-12-20
+
+The Words of the Adventist Pioneers refreshed from egwwritings.org's Adventist
+Pioneer Library, with the CD-ROM's references kept, and nine titles the CD-ROM
+lacks.
+
+- **`aplsite2epub.py`** reads the site's Adventist Pioneer Library (676
+  titles, `--catalogue`), fetches the packages it needs into `data/apl_json/`
+  (each checked against the site's hash) and rebuilds 355 of the CD-ROM's 360
+  books, pamphlets, study guides, letters and sermons from the site's newer,
+  edited text: typographic quotes and dashes, Bible books spelled out, footnotes
+  as notes, small corrections. Each reference keeps the CD-ROM's form
+  (`1865 JNA, CRBJ 5.2`), its year and author taken from the CD-ROM paragraph
+  with the same page and paragraph. The 552 paragraphs of the CD-ROM edition the
+  site lacks (book indexes, author biographies, a few paragraphs) are kept where
+  they were. The CD-ROM EPUBs it replaces move to `data/apl_cdrom/`.
+- **Nine new titles**: *Waggoner on Romans* (WOR), *Daniel and the Revelation*
+  (1909, DAR1909), *The Divine-Human Family* (DHF), *Footprints of Faith* (FF),
+  Butler's *Leadership* (Ldrshp), *Lessons on Faith* (LOF_ATJ), *The Story of
+  Our Health Message* (SHM), *Passion, Purpose & Power* (PPP) and *Communion
+  With God* (CWG).
+- **Kept as the CD-ROM has them**: the 39 periodicals (the site splits them
+  into volumes and lacks some years, such as *The Present Truth* [UK]
+  1900–1904), the 1897 *Daniel and the Revelation* (the site's is another
+  printing), *The Spade and the Bible* and James White's letter to L. F.
+  Dimmick (not on the site), and RCAAS and MWSV2 (a pointer and one paragraph
+  on the site).
+- **Index.** Works marked `"notes": "inline"` keep each footnote at the end of
+  its paragraph, `[Note: …]`, so the notes are still searched as the CD-ROM's
+  inline notes were (18,765 paragraphs). Spelled-out Bible books add citations:
+  199,955 in all (was 172,093). The CD-ROM's misprint "Rev. 0:1" (SSP 101.2) is
+  corrected in the site's text, so its fix is dropped.
+- `site2epub.write_epub` takes `fix` and `extra` hooks, which
+  `aplsite2epub.py` uses for the references and the kept paragraphs.
+- `apl2epub.py --update-works` leaves the refreshed titles' entries alone.
+- `tests/check_aplsite.py` checks the 364 EPUBs: every paragraph, list item and
+  note of the site in order, every reference with the CD-ROM's year and author,
+  and every one of the CD-ROM edition's 149,893 paragraphs accounted for
+  (146,848 at the same reference). `tests/compare_apl.py` now compares the 44
+  works still taken from the CD-ROM. `tests/test_tools.py` adds 10 checks (194).
+- The index: 1,162 works, 1,231,104 paragraphs (555,465 Pioneer), 199,955 Bible
+  citations.
+
 ## 2.4.0 — 2026-12-20
 
 Ellen White's *Letters and Manuscripts*, the White Estate's 25 bound volumes

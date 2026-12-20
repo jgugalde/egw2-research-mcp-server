@@ -10,6 +10,10 @@ paragraph carries the CD-ROM's own reference, date, author and headings as
 data attributes, which build_index.py reads for works marked "refs": "embedded"
 in works.json. --update-works adds or refreshes those works.json entries.
 
+aplsite2epub.py then rebuilds the books and pamphlets among them from egwwritings.org's newer
+text, keeping these references, and moves the CD-ROM's EPUBs it replaces to data/apl_cdrom/.
+Run it again after this script; --update-works here leaves the entries it wrote as they are.
+
 The text is © the Adventist Pioneer Library (form and format) and is for your
 personal use: the files stay in the git-ignored data/ folder.
 """
@@ -112,7 +116,10 @@ def main(argv):
     if "--update-works" in argv:
         path = os.path.join(HERE, "works.json")
         cat = json.load(open(path, encoding="utf8"))
-        keep = [e for e in cat if e.get("library") != "APL" or e.get("refs") != "embedded"]
+        # titles aplsite2epub.py rebuilt from egwwritings.org keep their entries (run it again after this)
+        site = {e["code"] for e in cat if "aplsite2epub" in (e.get("rebuilt_from") or "")}
+        keep = [e for e in cat if e.get("library") != "APL" or e.get("refs") != "embedded" or e["code"] in site]
+        entries = [e for e in entries if e["code"] not in site]
         json.dump(keep + entries, open(path, "w", encoding="utf8"), indent=1, ensure_ascii=False)
         print("works.json: %d entries (%d Pioneer works)" % (len(keep) + len(entries), len(entries)))
 

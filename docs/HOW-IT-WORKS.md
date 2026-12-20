@@ -1,8 +1,9 @@
 # How it works
 
 `build_index.py` reads the White Estate's EPUB books in `data/`, and the
-Adventist Pioneer EPUBs that `apl2epub.py` makes from the CD-ROM index, and
-writes one SQLite full-text index, `egw2.sqlite`. `server.py` serves that index to Claude
+Adventist Pioneer EPUBs that `apl2epub.py` makes from the CD-ROM index and
+`aplsite2epub.py` refreshes from the site's text, and writes one SQLite
+full-text index, `egw2.sqlite`. `server.py` serves that index to Claude
 over the Model Context Protocol. Both use only the Python standard library.
 
 ```
@@ -11,7 +12,8 @@ works.json ─────────┤
 data/en_CODE.pdf ───┼─> build_index.py ──> egw2.sqlite ──> server.py ──> Claude Desktop
   (via pdf2epub.py) │                                       (stdio)
 data/apl_CODE.epub ─┘
-  (via apl2epub.py from egw-research's egw.sqlite)
+  (via apl2epub.py from egw-research's egw.sqlite,
+   then aplsite2epub.py from the site's Pioneer Library)
 ```
 
 ## 1. The catalogue: `works.json`
@@ -31,10 +33,10 @@ Every EPUB has one entry:
 | `library`, `section` | `EGW`, `BIO`, `REF`, `DOC`, `STOR`, `SG`, `HIST` or `APL`, and the collection within it |
 | `old_code` | The same work's code in the CD-ROM index, where the two agree (used only by the comparison test) |
 | `skip` | A reason to leave the file out (an empty EPUB, an index rather than text) |
-| `rebuilt_from` | For EPUBs rebuilt from a PDF, the PDF's name; for the Pioneers, the CD-ROM export; for the Letters and Manuscripts, the site's content package |
+| `rebuilt_from` | For EPUBs rebuilt from a PDF, the PDF's name; for the Pioneers, the CD-ROM export or, where `aplsite2epub.py` rebuilt them, the site's package; for the Letters and Manuscripts and the other site titles, the site's content package |
 | `headings` | `section+chapter` where chapters restart in every section, as in the *SDA Bible Commentary*: headings read "Genesis, Chapter 3" and comments are indexed by verse (section 6) |
-| `refs` | `embedded` for the Pioneers, the Letters and Manuscripts and the other titles made from the site's text: each paragraph carries its reference (sections 8b–8d) |
-| `notes` | `sources` for the titles made by `site2epub.py`: their notes are the paragraphs' sources (section 8d) |
+| `refs` | `embedded` for the Pioneers, the Letters and Manuscripts and the other titles made from the site's text: each paragraph carries its reference (sections 8b–8e) |
+| `notes` | `sources` for the titles made by `site2epub.py`: their notes are the paragraphs' sources (section 8d); `inline` for the Pioneers made by `aplsite2epub.py`: each note is added to the end of its paragraph's text (section 8e) |
 
 The EPUBs' own metadata can't be trusted for this: research papers and even
 Edersheim are credited to "Ellen G. White", and some have no author at all.
@@ -138,8 +140,9 @@ number whole, colon kept, so "7:14" never matches "5:146".
 
 Bible references written as book chapter:verse ("John 3:16", "Isaiah 58:13,
 14", "Rev. 14:6-12") are detected in every paragraph by the same code as in
-egw-research and stored in the `scripture` table: 120,882 citations, 62,599
-of them in the Pioneers.
+egw-research and stored in the `scripture` table: 199,955 citations, 90,461
+of them in the Pioneers (whose refreshed books spell Bible books out, as in
+"Revelation 5:1", where the CD-ROM often had "Rev. 5:1" or no book at all).
 
 Ellen White's comments in the *SDA Bible Commentary* rarely print the passage
 they are on: the heading names the book and chapter ("Genesis, Chapter 3") and
@@ -160,13 +163,13 @@ digits are read:
 | `John 19:3414` | John 19:34 | footnote 14 run into the verse (three or more digits) |
 | `Matthew 28:99` | Matthew 28:9 | the same with two digits, only in *The Cross and its Shadow* (CIS), which prints its notes that way |
 
-Four misprints in the Pioneers are corrected by hand in `SCRIPTURE_FIXES`, with
-the evidence for each: `Rev. 0:1` (SSP 101.2) is Revelation 5:1, `Joel 3:0=16`
-(ARSH 824.2) is Joel 3:9-16, `Rom. 13:0` (AMS 27.10) is Romans 13:9 as Jones
-printed the same sentence in *The Two Laws* (TTL 1.13), and `Heb. 9:0` (SITI
-441.17) is Hebrews 9:9. Only the citation index uses a correction: the text
-stays as printed. 316 citations name a chapter or a first verse that does not
-exist ("Jer. 16:48" for Ezekiel, "Ps. 36:16" for Psalm 37:16); they are the
+Three misprints in the Pioneer periodicals are corrected by hand in
+`SCRIPTURE_FIXES`, with the evidence for each: `Joel 3:0=16` (ARSH 824.2) is
+Joel 3:9-16, `Rom. 13:0` (AMS 27.10) is Romans 13:9 as Jones printed the same
+sentence in *The Two Laws* (TTL 1.13), and `Heb. 9:0` (SITI 441.17) is Hebrews
+9:9. Only the citation index uses a correction: the text stays as printed. (A
+fourth, `Rev. 0:1` in SSP 101.2, already reads "Revelation 5:1" in the site's
+text.) 232 citations name a chapter or a first verse that does not exist ("Jer. 16:48" for Ezekiel, "Ps. 36:16" for Psalm 37:16); they are the
 authors' own slips, kept as printed, and match no search.
 
 Webster's 1828 Dictionary comes from `data/webster1828.jsonl.gz` when it is
@@ -191,8 +194,8 @@ their code.
 | `topics`, `topic_lines`, `sindex`, `biblio` | Present for compatibility with the egw-research schema; empty |
 
 A build takes about 90 seconds and writes `egw2.sqlite.new` first, then
-renames it. With everything the index is about 1.3 GB: 1,153 works and
-1,218,095 paragraphs, 1,133,443 of them with references, and 172,093 Bible
+renames it. With everything the index is about 1.3 GB: 1,162 works and
+1,231,104 paragraphs, 1,141,961 of them with references, and 199,955 Bible
 citations.
 
 ## 8. Books rebuilt from PDFs
@@ -250,6 +253,9 @@ in any EPUB reader, each chapter or article under its heading.
 CD-ROM uses works, including an issue known only by month (`February 1851
 JWe, ARSH 41.2`) and the occasional space before the comma (`April 1896 ,
 GCB 730.4`). `LOM 36.1` works too.
+
+Most of these EPUBs are then rebuilt from the site's text, with the same
+references (section 8e).
 
 ## 8c. Letters and Manuscripts
 
@@ -332,6 +338,55 @@ it with its package: all 365,579 paragraphs, 353,983 references and 8,753
 notes. Ten paragraphs from different titles were also compared with the live
 site.
 
+## 8e. The Pioneers from the site's text
+
+egwwritings.org has the Adventist Pioneer Library too (676 titles), as
+packages like the letters', from the same 2008 work: the same pages and
+paragraph numbers, in a newer, edited form. Typographic quotes and dashes
+replace `"` and `--`, abbreviated Bible books are spelled out ("Ex. 24:4,7"
+becomes "Exodus 24:4, 7"), footnotes are notes instead of text run into the
+paragraph ("... seek for it." 35) Ibid., p. 88."), and there are small
+corrections ("the Nestorians" for the CD-ROM's "the Nestorius"). Of the CD-ROM
+paragraphs that have a reference, 91% are at the same reference on the site,
+and 76% of those have identical text.
+
+`aplsite2epub.py` rebuilds the CD-ROM's books, pamphlets, study guides,
+letters and sermon from these packages, with `site2epub.py`'s writer and two
+hooks:
+
+| Step | How |
+|---|---|
+| References | Each numbered paragraph takes the site's page and paragraph and the CD-ROM's year and author from the CD-ROM paragraph with that page and paragraph, else from the one before: `CRBJ 5.2` becomes `1865 JNA, CRBJ 5.2`. Page labels such as `76A` and `III` are kept. |
+| Date, author | From the same CD-ROM paragraph, so year filters and authors stay as before |
+| What the site lacks | A CD-ROM paragraph is found by its reference, or its text anywhere in the site's (notes included), or the same text edited in a site paragraph nearby (75% alike). The rest, 552 in all (book indexes, the CD-ROM's author biographies, a few paragraphs), are kept after the site paragraph they followed, as the CD-ROM had them. |
+| Notes | EPUB footnotes. `build_index.py` adds each to the end of its paragraph's text, `[Note: ...]` (`"notes": "inline"` in `works.json`), so they are searched as the CD-ROM's inline notes were. |
+| Editorial | Numbered paragraphs are main text, unnumbered lines editorial, as on the CD-ROM |
+
+The CD-ROM's EPUBs it replaces go to `data/apl_cdrom/`, where it reads them on
+the next run. It also adds nine titles the CD-ROM lacks (*Waggoner on Romans*,
+the 1909 *Daniel and the Revelation*, *The Divine-Human Family*, *Footprints of
+Faith*, Butler's *Leadership*, *Lessons on Faith*, *The Story of Our Health
+Message*, *Passion, Purpose & Power*, *Communion With God*), their references
+made the same way from the year and the author's CD-ROM code (`1896 EJW, WOR
+4.1`).
+
+It leaves as they are the 39 periodicals (the site splits them into volumes and
+per-author extracts, pages some years differently and lacks others, such as
+*The Present Truth* [UK] 1900–1904) and five titles: the site's 1897 *Daniel
+and the Revelation* is another printing (11 of its paragraphs read as the
+CD-ROM's at the same reference), *The Spade and the Bible* and James White's
+letter to L. F. Dimmick are not on the site, and for RCAAS and MWSV2 it has
+only a pointer and one paragraph. The rest of the site's titles are the
+CD-ROM's under other codes, volumes and extracts of the periodicals, or notes
+pointing to another work.
+
+`tests/check_aplsite.py` reads every EPUB with the indexer's reader and checks
+it against its package and the CD-ROM edition: all 162,905 paragraphs and
+25,983 notes in order as the site has them, every reference with the CD-ROM's
+year and author, no reference used twice (save 23 the site itself repeats), and
+every one of the CD-ROM edition's 149,893 paragraphs accounted for: 146,848 at
+the same reference, the rest elsewhere in the site's text or kept.
+
 ## 9. The server
 
 `server.py` speaks JSON-RPC over standard input and output (protocol versions
@@ -352,15 +407,16 @@ effect at the next start. Results are cut at 60,000 characters. Set
   in Manuscript Releases, "(Concluded.)" in periodicals) were checked against
   the references the site prints.
 - **The Pioneers against the CD-ROM index.** `tests/compare_apl.py` compares
-  all 399 works paragraph by paragraph, in order: reference, text, date,
-  page, paragraph number, author, headings and editorial flag. All 542,456
-  match; the only change is one stray form feed in *American Sentinel*, which
-  becomes a space.
+  the 44 works still taken from the CD-ROM paragraph by paragraph, in order:
+  reference, text, date, page, paragraph number, author, headings and
+  editorial flag. All 392,563 match; the only change is one stray form feed in
+  *American Sentinel*, which becomes a space. The 364 refreshed and new works
+  are checked by `tests/check_aplsite.py` (section 8e).
 - **The EPUBs made from the site's text against the site.** `tests/check_ltms.py`
   and `tests/check_site.py` read every EPUB with the indexer's reader and
   compare it with the site's packages: all 566,347 paragraphs, 504,042
   references and 10,756 notes match. The packages match the site's hashes,
   and 15 paragraphs sampled from them match the live site.
-- **The test suites** in `tests/`: integrity of the index, 184 checks of
+- **The test suites** in `tests/`: integrity of the index, 194 checks of
   every tool over stdio, and worst-case timings (every call under 3 seconds,
 most well under 1).

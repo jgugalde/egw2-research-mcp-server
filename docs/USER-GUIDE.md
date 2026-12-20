@@ -1,10 +1,10 @@
 # EGW2 Research connector: user guide
 
-For version 2.4.0. Tool parameters are in [TOOLS.md](TOOLS.md), the build and reference rules in [HOW-IT-WORKS.md](HOW-IT-WORKS.md), and a one-page summary in [QUICK-REFERENCE.md](QUICK-REFERENCE.md).
+For version 2.5.0. Tool parameters are in [TOOLS.md](TOOLS.md), the build and reference rules in [HOW-IT-WORKS.md](HOW-IT-WORKS.md), and a one-page summary in [QUICK-REFERENCE.md](QUICK-REFERENCE.md).
 
 ## What the connector is
 
-EGW2 Research lets Claude search, read and quote Ellen G. White’s writings as the White Estate publishes them today on egwwritings.org. It also holds her letters and manuscripts, the White Estate’s 25 bound volumes from 1844 to 1915, and the Words of the Adventist Pioneers, converted from the EGW Research 2008 CD-ROM. It runs on your own computer from 651 White Estate EPUB books, 103 more that the site shows without an EPUB (the 25 volumes of *Letters and Manuscripts*, *Principles for Christian Leaders*, *Counsels for Youth* and others, made into EPUBs from the site’s own text) and 399 Pioneer works, and sends nothing over the network.
+EGW2 Research lets Claude search, read and quote Ellen G. White’s writings as the White Estate publishes them today on egwwritings.org. It also holds her letters and manuscripts, the White Estate’s 25 bound volumes from 1844 to 1915, and the Words of the Adventist Pioneers, converted from the EGW Research 2008 CD-ROM, with their books in the newer text of egwwritings.org’s Adventist Pioneer Library. It runs on your own computer from 651 White Estate EPUB books, 103 more that the site shows without an EPUB (the 25 volumes of *Letters and Manuscripts*, *Principles for Christian Leaders*, *Counsels for Youth* and others, made into EPUBs from the site’s own text) and 408 Pioneer works, and sends nothing over the network.
 
 It is the companion of the **egw-research** connector ([egw-research-mcp-server](https://github.com/jgugalde/egw-research-mcp-server)), which is built from the EGW Research 2008 CD-ROM. Both can run at once: the new tools are named `egw2_…`, the old ones `egw_…`.
 
@@ -17,7 +17,7 @@ It is the companion of the **egw-research** connector ([egw-research-mcp-server]
 | Stories | `STOR` | Stories about Ellen White | 4,337 |
 | Study guides | `SG` | Study guides to 29 of her books | 12,081 |
 | Historical works | `HIST` | D’Aubigné, Edersheim, Foxe, Luther, Wylie, Josephus, Bunyan | 27,044 |
-| Adventist Pioneers | `APL` | James White, Bates, Andrews, Uriah Smith, Loughborough, Waggoner, Jones and others: 243 books, 106 pamphlets, 39 periodicals (the *Review and Herald* 1850–1904, *The Present Truth*, the General Conference Bulletins …), letters, a sermon and study guides | 542,456 |
+| Adventist Pioneers | `APL` | James White, Bates, Andrews, Uriah Smith, Loughborough, Waggoner, Jones and others: 251 books, 107 pamphlets, 39 periodicals (the *Review and Herald* 1850–1904, *The Present Truth*, the General Conference Bulletins …), letters, a sermon and study guides | 555,465 |
 
 Searches cover the `EGW` library unless you ask for another. The index also has Webster’s 1828 Dictionary (the whole dictionary when it was built with `webster_from_cdrom.py`).
 
@@ -28,7 +28,7 @@ Searches cover the `EGW` library unless you ask for another. The index also has 
 | The current White Estate editions, books published after 2008, study guides | EGW2 (`egw2_…`) |
 | Where a compilation paragraph came from, or where a passage was reprinted | EGW2 (`egw2_from_source`) |
 | A letter or manuscript itself, read in full (Lt 70, 1891) | EGW2 |
-| The Adventist Pioneers (James White, Bates, Andrews, Uriah Smith …) | either: EGW2 (`library: APL`) or egw-research; the text and references are the same |
+| The Adventist Pioneers (James White, Bates, Andrews, Uriah Smith …) | EGW2 (`library: APL`) for the site’s newer text of the books and nine more titles; egw-research for the CD-ROM’s text. The references are the same |
 | The Topical Index, the Scripture Index, the Bibliography | egw-research |
 
 ## Getting started
@@ -191,7 +191,7 @@ Finds every paragraph that cites a passage by chapter and verse, such as “Dani
 
 Ask for “oldest first” to see the passage through her life, for “just the references” to get a compact list, or name another library (“in the research documents”). It finds only paragraphs that print the reference; a paragraph that discusses the verse without citing it won’t appear. Her comments in the *SDA Bible Commentary* are the exception: each is found under the verse it comments on (“Genesis 3:15 in the Bible Commentary”). For every page where she comments on a passage, cited or not, use the CD-ROM connector’s Scripture Index (`egw_scripture`).
 
-Citations are indexed the way their author meant them: a page or footnote number printed after a verse doesn’t count as a verse, and a few misprints whose meaning is clear are indexed as meant (Haskell’s “Rev. 0:1” is Revelation 5:1). The paragraph’s text always stays as printed. [HOW-IT-WORKS.md](HOW-IT-WORKS.md#6-bible-citations-and-webster) lists the rules.
+Citations are indexed the way their author meant them: a page or footnote number printed after a verse doesn’t count as a verse, and a few misprints whose meaning is clear are indexed as meant (Jones’s “Rom. 13:0” is Romans 13:9). The paragraph’s text always stays as printed. [HOW-IT-WORKS.md](HOW-IT-WORKS.md#6-bible-citations-and-webster) lists the rules.
 
 **Word counts: `egw2_count`**
 
@@ -255,9 +255,9 @@ Examples:
 
 ## The Adventist Pioneers
 
-The `APL` library holds the Words of the Adventist Pioneers from the EGW Research 2008 CD-ROM, converted to EPUB by `apl2epub.py`. It is searched only when you ask for it (“in the pioneers”, “by J. N. Andrews”, “in all libraries”), so Ellen White’s own writings stay the default.
+The `APL` library holds the Words of the Adventist Pioneers from the EGW Research 2008 CD-ROM, converted to EPUB by `apl2epub.py`. Their books, pamphlets and study guides then take the newer, edited text of egwwritings.org’s Adventist Pioneer Library (`aplsite2epub.py`): curly quotes and dashes, Bible books spelled out (“Exodus 24:4, 7” for “Ex.24:4,7”), small corrections. The periodicals stay as the CD-ROM has them. Nine titles come only from the site: *Waggoner on Romans* (WOR), *Daniel and the Revelation* in its 1909 edition (DAR1909, beside the CD-ROM’s 1897 DAR), *The Divine-Human Family* (DHF), *Footprints of Faith* (FF), Butler’s *Leadership* (Ldrshp), *Lessons on Faith* (LOF_ATJ), *The Story of Our Health Message* (SHM), *Passion, Purpose & Power* (PPP) and *Communion With God* (CWG). The library is searched only when you ask for it (“in the pioneers”, “by J. N. Andrews”, “in all libraries”), so Ellen White’s own writings stay the default.
 
-The Pioneers keep the CD-ROM’s references exactly: the year or date, the author’s code, the work code and page.paragraph.
+The Pioneers keep the CD-ROM’s references: the year or date, the author’s code, the work code and page.paragraph. The site’s text sits on the same pages and paragraphs, so a reference from the CD-ROM connector finds the same paragraph here.
 
 | Reference | What it is |
 | --- | --- |
@@ -267,18 +267,20 @@ The Pioneers keep the CD-ROM’s references exactly: the year or date, the autho
 | {ND JNA, DSD 4.1} | An undated work (ND = no date) |
 | {1853 SB, MWM iii.1} | A Roman front page |
 
-You can ask for them that way, or more briefly as “LOM 36.1”. Each result names the author of the paragraph, which matters in the periodicals, where it changes from article to article. The Pioneer Library’s own dedications and author biographies show as “\[no reference\]”.
+You can ask for them that way, or more briefly as “LOM 36.1”. Each result names the author of the paragraph, which matters in the periodicals, where it changes from article to article. A footnote is shown at the end of its paragraph, “\[Note: …\]”. The Pioneer Library’s own dedications and author biographies, and the book indexes the CD-ROM has and the site leaves out, show as “\[no reference\]”.
 
 Examples:
 
 | Ask | You get |
 | --- | --- |
-| “Search the pioneers for *shut door*, oldest first.” | 325 paragraphs, the first from Samuel Snow’s *Jubilee Standard*, {May 22, 1845 SSSe, JUBST 81.15} |
-| “Count *investigative judgment* in Ellen White and the pioneers.” | 276 paragraphs in 76 works; most are the pioneers’ (GCB, J. N. Andrews’ *The Judgment*, Haskell, Uriah Smith) |
+| “Search the pioneers for *shut door*, oldest first.” | 326 paragraphs, the first from Samuel Snow’s *Jubilee Standard*, {May 22, 1845 SSSe, JUBST 81.15} |
+| “Count *investigative judgment* in Ellen White and the pioneers.” | 321 paragraphs in 93 works; most are the pioneers’ (GCB, J. N. Andrews’ *The Judgment*, Haskell’s books) |
 | “List the Pioneer works by Andrews.” | 26 works, from CRBJ to HSFD and JEO |
 | “Get 1846 ORLC, LOM 36.1.” | Ellen White’s endorsement of Crosier’s article, as printed in the collection |
+| “Get CRBJ 5.2.” | {1865 JNA, CRBJ 5.2}, J. N. Andrews in the site’s text: “The Sealed Book of Daniel Opened” in curly quotes |
+| “Get WOR 4.1.” | {1896 EJW, WOR 4.1}, the opening of *Waggoner on Romans*, a title the CD-ROM lacks |
 
-The CD-ROM itself gives the same reference to 4,818 Pioneer paragraphs more than once; asking for such a reference returns each of them. Six codes name both an Ellen White work and a Pioneer work (BTS, GCB, GCDB, PUR, SSW, WLF): their references stay apart (`GCB, April 1, 1895 par. 1` against `January 1896 LTNe, GCB 650.3`), but “in GCB” covers both until you name the library.
+The CD-ROM itself gives the same reference to 4,740 Pioneer paragraphs more than once; asking for such a reference returns each of them. Six codes name both an Ellen White work and a Pioneer work (BTS, GCB, GCDB, PUR, SSW, WLF): their references stay apart (`GCB, April 1, 1895 par. 1` against `January 1896 LTNe, GCB 650.3`), but “in GCB” covers both until you name the library.
 
 ## Using it with egw-research and BibleWorks
 
@@ -287,7 +289,7 @@ All three connectors run together in Claude Desktop, so one question can draw on
 | Connector | Tools | Best for |
 | --- | --- | --- |
 | EGW2 Research | `egw2_…` | Ellen White as published today: current editions and references, post-2008 books, study guides, sources of compilation paragraphs |
-| egw-research | `egw_…` | The 2008 CD-ROM: the Topical and Scripture Indexes, the Bibliography, the full Webster 1828, and the Pioneers in the same form as EGW2 |
+| egw-research | `egw_…` | The 2008 CD-ROM: the Topical and Scripture Indexes, the Bibliography, the full Webster 1828, and the Pioneers in the CD-ROM’s own text (with the same references as EGW2) |
 | BibleWorks | `bw_…` | The Bible text in its versions, Greek and Hebrew, morphology |
 
 Workflows that use them together:
@@ -347,13 +349,14 @@ Everything lives in the project folder (for example `C:\Users\<you>\Projects\egw
 
 | File | What it is |
 | --- | --- |
-| `data\` | The EPUBs (and the five source PDFs), named `en_CODE.epub` as downloaded, the EPUBs made from the site’s text (`en_1LtMs.epub` … `en_25LtMs.epub` and 79 others) with the site’s packages in `data\ltms_json\` and `data\site_json\`, and the Pioneer EPUBs `apl_CODE.epub` |
+| `data\` | The EPUBs (and the five source PDFs), named `en_CODE.epub` as downloaded, the EPUBs made from the site’s text (`en_1LtMs.epub` … `en_25LtMs.epub` and 79 others) with the site’s packages in `data\ltms_json\` and `data\site_json\`, and the Pioneer EPUBs `apl_CODE.epub`, with the site’s Pioneer packages in `data\apl_json\` and the CD-ROM’s EPUBs they replaced in `data\apl_cdrom\` |
 | `works.json` | One entry per file: code, title, library, collection, year, author, and `skip` to leave a file out |
 | `egw2.sqlite` | The search index the connector reads (about 1.3 GB) |
 | `build_index.py` | Builds `egw2.sqlite` from `data\` and `works.json` |
 | `server.py` | The connector Claude Desktop runs |
 | `pdf2epub.py` | Rebuilds an EPUB from a White Estate PDF |
 | `apl2epub.py` | Writes the Pioneer EPUBs from the CD-ROM connector’s index |
+| `aplsite2epub.py` | Rebuilds the Pioneer books from the site’s Adventist Pioneer Library, keeping the CD-ROM’s references, and adds nine titles |
 | `ltms2epub.py` | Writes the 25 Letters and Manuscripts EPUBs from the site’s packages |
 | `site2epub.py` | Writes the site’s other titles without an EPUB from their packages |
 | `tests\` | The test suites and the comparison with the CD-ROM index |
@@ -377,16 +380,17 @@ The other titles the site shows without an EPUB are made the same way: `python s
 
 **The Pioneer EPUBs**
 
-They are made from the CD-ROM connector’s index, so make them again only if you rebuild that index: `python apl2epub.py ..\egw-research-mcp-server\egw.sqlite` (about 15 seconds), then rebuild as above. If they are missing, the index is built without the `APL` library and the build says so.
+They are made from the CD-ROM connector’s index: `python apl2epub.py ..\egw-research-mcp-server\egw.sqlite` (about 15 seconds). Then `python aplsite2epub.py --download` rebuilds the books from the site’s packages (about 57 MB into `data\apl_json\`, each checked against the site’s hash; about two minutes) and moves the CD-ROM’s EPUBs it replaces to `data\apl_cdrom\`. Run both again only if you rebuild the CD-ROM index; run `python aplsite2epub.py --catalogue --download` alone when the site’s Pioneer Library changes. Then rebuild as above. If the Pioneer EPUBs are missing, the index is built without the `APL` library and the build says so.
 
 **Checking a build**
 
 ```
 python tests\check_index.py       integrity of the index
-python tests\test_tools.py        184 checks of every tool
+python tests\test_tools.py        194 checks of every tool
 python tests\test_performance.py  worst-case speed
 python tests\compare_with_cdrom.py egw2.sqlite ..\egw-research-mcp-server\egw.sqlite
-python tests\compare_apl.py ..\egw-research-mcp-server\egw.sqlite   the Pioneers, paragraph by paragraph
+python tests\compare_apl.py ..\egw-research-mcp-server\egw.sqlite   the CD-ROM Pioneers, paragraph by paragraph
+python tests\check_aplsite.py     the Pioneers rebuilt from the site’s text
 python tests\check_ltms.py        the Letters and Manuscripts EPUBs against the site’s text
 python tests\check_site.py        the other EPUBs made from the site’s text
 ```

@@ -60,7 +60,8 @@ Filters: `works`, `section`, `year_from`, `year_to`, `include_editorial`.
 | `Source: …` | Where a compilation paragraph first appeared |
 | `[editorial / not EGW text]` | Preface, foreword or compilers' note |
 | `(unnumbered line, DA p. 282)` | A line with no paragraph number of its own |
-| `[no reference]` | A Pioneer Library note (dedication, author biography) |
+| `[no reference]` | A Pioneer Library note (dedication, author biography) or a CD-ROM book index |
+| `[Note: …]` | A Pioneer book's footnote, at the end of its paragraph |
 
 ## Not in this index (use egw-research)
 

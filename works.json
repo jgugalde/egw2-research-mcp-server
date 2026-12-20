@@ -7229,7 +7229,8 @@
   "old_code": "CRBJ",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1121, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_CRP.epub",
@@ -7242,7 +7243,8 @@
   "old_code": "CRP",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1123, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_DSD.epub",
@@ -7255,7 +7257,8 @@
   "old_code": "DSD",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1126, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_DBC.epub",
@@ -7268,7 +7271,8 @@
   "old_code": "DBC",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 991, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_ESRS.epub",
@@ -7281,7 +7285,8 @@
   "old_code": "ESRS",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 960, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_FDNS.epub",
@@ -7294,7 +7299,8 @@
   "old_code": "FDNS",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1130, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_HSFD.epub",
@@ -7307,7 +7313,8 @@
   "old_code": "HSFD",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1008, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_JEO.epub",
@@ -7320,7 +7327,8 @@
   "old_code": "JEO",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1149, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_PRL.epub",
@@ -7333,7 +7341,8 @@
   "old_code": "PRL",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1174, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_RCSK.epub",
@@ -7346,7 +7355,8 @@
   "old_code": "RCSK",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 963, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_ROSS.epub",
@@ -7359,7 +7369,8 @@
   "old_code": "ROSS",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1033, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_RRCS.epub",
@@ -7372,7 +7383,8 @@
   "old_code": "RRCS",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 967, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_RMLA.epub",
@@ -7385,7 +7397,8 @@
   "old_code": "RMLA",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1196, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_SITL.epub",
@@ -7398,7 +7411,8 @@
   "old_code": "SITL",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1197, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_SWE.epub",
@@ -7411,7 +7425,8 @@
   "old_code": "SWE",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1039, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_S23D.epub",
@@ -7424,7 +7439,8 @@
   "old_code": "S23D",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1200, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_SOTB.epub",
@@ -7437,7 +7453,8 @@
   "old_code": "SOTB",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1201, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_SOTC.epub",
@@ -7450,7 +7467,8 @@
   "old_code": "SOTC",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1040, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_SOSL.epub",
@@ -7463,7 +7481,8 @@
   "old_code": "SOSL",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1045, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_TFTC.epub",
@@ -7476,7 +7495,8 @@
   "old_code": "TFTC",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1122, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_TFC.epub",
@@ -7489,7 +7509,8 @@
   "old_code": "TFC",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1246, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_TSPL.epub",
@@ -7502,7 +7523,8 @@
   "old_code": "TSPL",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1248, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_TAR.epub",
@@ -7515,7 +7537,8 @@
   "old_code": "TAR",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1615, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_TMR.epub",
@@ -7528,7 +7551,8 @@
   "old_code": "TMR",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1240, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_TWL.epub",
@@ -7541,7 +7565,8 @@
   "old_code": "TWL",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1241, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_WDNP.epub",
@@ -7554,7 +7579,8 @@
   "old_code": "WDNP",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1244, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_AJB.epub",
@@ -7567,7 +7593,8 @@
   "old_code": "AJB",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1086, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_BP1.epub",
@@ -7580,7 +7607,8 @@
   "old_code": "BP1",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 972, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_BP2.epub",
@@ -7593,7 +7621,8 @@
   "old_code": "BP2",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 973, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_BP3.epub",
@@ -7606,7 +7635,8 @@
   "old_code": "BP3",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 974, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_SC1.epub",
@@ -7619,7 +7649,8 @@
   "old_code": "SC1",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1036, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_SC2.epub",
@@ -7632,7 +7663,8 @@
   "old_code": "SC2",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1037, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_SC3.epub",
@@ -7645,7 +7677,8 @@
   "old_code": "SC3",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1038, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_SLG.epub",
@@ -7658,7 +7691,8 @@
   "old_code": "SLG",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 957, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_ASC.epub",
@@ -7671,7 +7705,8 @@
   "old_code": "ASC",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 959, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_MWM.epub",
@@ -7684,7 +7719,8 @@
   "old_code": "MWM",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1009, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_RFOS.epub",
@@ -7697,7 +7733,8 @@
   "old_code": "RFOS",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1031, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_SLH.epub",
@@ -7710,7 +7747,8 @@
   "old_code": "SLH",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1024, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_CHS.epub",
@@ -7723,7 +7761,8 @@
   "old_code": "CHS",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1089, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_LBG.epub",
@@ -7736,7 +7775,8 @@
   "old_code": "LBG",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1150, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_RCASDA.epub",
@@ -7749,7 +7789,8 @@
   "old_code": "RCASDA",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1034, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_FT.epub",
@@ -7762,7 +7803,8 @@
   "old_code": "FT",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1632, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_MIRP.epub",
@@ -7775,7 +7817,8 @@
   "old_code": "MIRP",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1016, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_SOC.epub",
@@ -7788,7 +7831,8 @@
   "old_code": "SOC",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1235, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_BIC.epub",
@@ -7801,7 +7845,8 @@
   "old_code": "BIC",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1069, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_BOS.epub",
@@ -7814,7 +7859,8 @@
   "old_code": "BOS",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 969, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_MBSG.epub",
@@ -7827,7 +7873,8 @@
   "old_code": "MBSG",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1015, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_SGC.epub",
@@ -7840,7 +7887,8 @@
   "old_code": "SGC",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1046, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_TRU.epub",
@@ -7853,7 +7901,8 @@
   "old_code": "TRU",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1250, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_LOM.epub",
@@ -7879,7 +7928,8 @@
   "old_code": "SANC",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1198, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_COR.epub",
@@ -7892,7 +7942,8 @@
   "old_code": "COR",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 983, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_CHMP.epub",
@@ -7905,7 +7956,8 @@
   "old_code": "CHMP",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 2006, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_GGE.epub",
@@ -7918,7 +7970,8 @@
   "old_code": "GGE",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1131, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_LBH.epub",
@@ -7931,7 +7984,8 @@
   "old_code": "LBH",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1012, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_LPN.epub",
@@ -7944,7 +7998,8 @@
   "old_code": "LPN",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1014, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_LJL.epub",
@@ -7957,7 +8012,8 @@
   "old_code": "LJL",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1013, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_LCFMC.epub",
@@ -7970,7 +8026,8 @@
   "old_code": "LCFMC",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1011, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_TPG.epub",
@@ -7983,7 +8040,8 @@
   "old_code": "TPG",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1175, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_VOS.epub",
@@ -7996,7 +8054,8 @@
   "old_code": "VOS",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1259, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_WHT.epub",
@@ -8009,7 +8068,8 @@
   "old_code": "WHT",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 971, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_CEWF.epub",
@@ -8022,7 +8082,8 @@
   "old_code": "CEWF",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1116, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_HOB.epub",
@@ -8035,7 +8096,8 @@
   "old_code": "HOB",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1003, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_TSAM.epub",
@@ -8048,7 +8110,8 @@
   "old_code": "TSAM",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1203, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_BHB.epub",
@@ -8061,7 +8124,8 @@
   "old_code": "BHB",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 978, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_CIS.epub",
@@ -8074,7 +8138,8 @@
   "old_code": "CIS",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1127, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_SDP.epub",
@@ -8087,7 +8152,8 @@
   "old_code": "SDP",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1236, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_SSP.epub",
@@ -8100,7 +8166,8 @@
   "old_code": "SSP",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1237, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_ASLD.epub",
@@ -8113,7 +8180,8 @@
   "old_code": "ASLD",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1047, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_ARSH.epub",
@@ -8139,7 +8207,8 @@
   "old_code": "TAMP",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1070, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_AMS.epub",
@@ -8165,7 +8234,8 @@
   "old_code": "AUSSC",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 964, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_ATAP.epub",
@@ -8178,7 +8248,8 @@
   "old_code": "ATAP",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 965, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_ABSB.epub",
@@ -8191,7 +8262,8 @@
   "old_code": "ABSB",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 966, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_ASHL.epub",
@@ -8230,7 +8302,8 @@
   "old_code": "BQACM",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 975, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_BTS.epub",
@@ -8256,7 +8329,8 @@
   "old_code": "CAR",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1112, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_CAP.epub",
@@ -8269,7 +8343,8 @@
   "old_code": "CAP",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 981, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_CHE.epub",
@@ -8295,7 +8370,8 @@
   "old_code": "CHPA",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 982, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_TCPT.epub",
@@ -8308,7 +8384,8 @@
   "old_code": "TCPT",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1117, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_CGRAS.epub",
@@ -8321,7 +8398,8 @@
   "old_code": "CGRAS",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 984, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_CGRSL.epub",
@@ -8334,7 +8412,8 @@
   "old_code": "CGRSL",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 985, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_CGRRLL.epub",
@@ -8347,7 +8426,8 @@
   "old_code": "CGRRLL",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 987, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_CYMFC.epub",
@@ -8360,7 +8440,8 @@
   "old_code": "CYMFC",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1118, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_COML.epub",
@@ -8373,7 +8454,8 @@
   "old_code": "COML",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1120, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_CWCP.epub",
@@ -8386,7 +8468,8 @@
   "old_code": "CWCP",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1124, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_DIO.epub",
@@ -8412,7 +8495,8 @@
   "old_code": "DPL",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1994, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_EQ.epub",
@@ -8425,7 +8509,8 @@
   "old_code": "EQ",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1088, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_ECE.epub",
@@ -8438,7 +8523,8 @@
   "old_code": "ECE",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 988, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_TER.epub",
@@ -8451,7 +8537,8 @@
   "old_code": "TER",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1129, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_EB.epub",
@@ -8464,7 +8551,8 @@
   "old_code": "EB",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1133, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_EMTF.epub",
@@ -8477,7 +8565,8 @@
   "old_code": "EMTF",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 962, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_GCDB.epub",
@@ -8529,7 +8618,8 @@
   "old_code": "GEP",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1137, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_GNT.epub",
@@ -8542,7 +8632,8 @@
   "old_code": "GNT",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1136, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_HOMI.epub",
@@ -8568,7 +8659,8 @@
   "old_code": "ICM",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1147, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_IOS.epub",
@@ -8581,7 +8673,8 @@
   "old_code": "IOS",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1148, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_STSG.epub",
@@ -8594,7 +8687,8 @@
   "old_code": "STSG",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1005, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_JRLE.epub",
@@ -8607,7 +8701,8 @@
   "old_code": "JRLE",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1007, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_KCMS.epub",
@@ -8646,7 +8741,8 @@
   "old_code": "LCA",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1155, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_MON.epub",
@@ -8659,7 +8755,8 @@
   "old_code": "MON",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1156, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_MEDM.epub",
@@ -8711,7 +8808,8 @@
   "old_code": "NRA",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1017, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_NRRC.epub",
@@ -8724,7 +8822,8 @@
   "old_code": "NRRC",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1018, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_NRCSB.epub",
@@ -8737,7 +8836,8 @@
   "old_code": "NRCSB",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1021, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_NRCSS.epub",
@@ -8750,7 +8850,8 @@
   "old_code": "NRCSS",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1022, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_NRCAH.epub",
@@ -8763,7 +8864,8 @@
   "old_code": "NRCAH",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1169, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_NRP.epub",
@@ -8776,7 +8878,8 @@
   "old_code": "NRP",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1019, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_NSLRLL.epub",
@@ -8789,7 +8892,8 @@
   "old_code": "NSLRLL",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1170, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_NSLS18.epub",
@@ -8802,7 +8906,8 @@
   "old_code": "NSLS18",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1171, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_NSLS27.epub",
@@ -8815,7 +8920,8 @@
   "old_code": "NSLS27",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1167, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_OMP.epub",
@@ -8828,7 +8934,8 @@
   "old_code": "OMP",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1020, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_PUR.epub",
@@ -8854,7 +8961,8 @@
   "old_code": "RJSB",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1028, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_POTE.epub",
@@ -8867,7 +8975,8 @@
   "old_code": "POTE",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1172, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_PBE.epub",
@@ -8880,7 +8989,8 @@
   "old_code": "PBE",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1152, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_PTUK.epub",
@@ -8906,7 +9016,8 @@
   "old_code": "PSPRR",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1193, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_PSPRA.epub",
@@ -8919,7 +9030,8 @@
   "old_code": "PSPRA",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1195, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_RPS.epub",
@@ -8932,7 +9044,8 @@
   "old_code": "RPS",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1032, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_RCAAS.epub",
@@ -8958,7 +9071,8 @@
   "old_code": "ROP",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1199, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_RTPS.epub",
@@ -8971,7 +9085,8 @@
   "old_code": "RTPS",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1042, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_SITI.epub",
@@ -9049,7 +9164,8 @@
   "old_code": "SLOC",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1622, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_TDC.epub",
@@ -9075,7 +9191,8 @@
   "old_code": "TTL",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1232, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_TTR.epub",
@@ -9088,7 +9205,8 @@
   "old_code": "TTR",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1249, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_UCR.epub",
@@ -9114,7 +9232,8 @@
   "old_code": "UCS",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 2008, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_USCS.epub",
@@ -9127,7 +9246,8 @@
   "old_code": "USCS",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1257, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_VNR.epub",
@@ -9140,7 +9260,8 @@
   "old_code": "VNR",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1258, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_WWSJ.epub",
@@ -9153,7 +9274,8 @@
   "old_code": "WWSJ",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1260, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_WIP.epub",
@@ -9166,7 +9288,8 @@
   "old_code": "WIP",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1261, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_WGI.epub",
@@ -9179,7 +9302,8 @@
   "old_code": "WGI",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1245, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_APEC.epub",
@@ -9192,7 +9316,8 @@
   "old_code": "APEC",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 958, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_JUO.epub",
@@ -9205,7 +9330,8 @@
   "old_code": "JUO",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1006, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_PSC.epub",
@@ -9218,7 +9344,8 @@
   "old_code": "PSC",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1194, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_PREX1.epub",
@@ -9231,7 +9358,8 @@
   "old_code": "PREX1",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1029, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_PREX2.epub",
@@ -9244,7 +9372,8 @@
   "old_code": "PREX2",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1030, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_COOD.epub",
@@ -9257,7 +9386,8 @@
   "old_code": "COOD",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1119, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_CADI.epub",
@@ -9270,7 +9400,8 @@
   "old_code": "CADI",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 989, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_CAOI.epub",
@@ -9283,7 +9414,8 @@
   "old_code": "CAOI",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 979, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_DSQ63.epub",
@@ -9296,7 +9428,8 @@
   "old_code": "DSQ63",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 992, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_MPC.epub",
@@ -9309,7 +9442,8 @@
   "old_code": "MPC",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 961, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_GSAM.epub",
@@ -9322,7 +9456,8 @@
   "old_code": "GSAM",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1140, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_HBH.epub",
@@ -9335,7 +9470,8 @@
   "old_code": "HBH",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1631, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_HEVI.epub",
@@ -9348,7 +9484,8 @@
   "old_code": "HEVI",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1630, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_HPGO.epub",
@@ -9361,7 +9498,8 @@
   "old_code": "HPGO",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1399, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_LDT.epub",
@@ -9374,7 +9512,8 @@
   "old_code": "LDT",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1316, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_MML.epub",
@@ -9387,7 +9526,8 @@
   "old_code": "MML",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1323, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_PGGC.epub",
@@ -9400,7 +9540,8 @@
   "old_code": "PGGC",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1617, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_QSM.epub",
@@ -9413,7 +9554,8 @@
   "old_code": "QSM",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1331, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_RESO.epub",
@@ -9426,7 +9568,8 @@
   "old_code": "RESO",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1329, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_SCAM.epub",
@@ -9439,7 +9582,8 @@
   "old_code": "SCAM",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1336, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_SAIN.epub",
@@ -9452,7 +9596,8 @@
   "old_code": "SAIN",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1407, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_SGL.epub",
@@ -9465,7 +9610,8 @@
   "old_code": "SGL",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1340, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_THB.epub",
@@ -9478,7 +9624,8 @@
   "old_code": "THB",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1410, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_TBUS.epub",
@@ -9491,7 +9638,8 @@
   "old_code": "TBUS",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1418, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_PRUS.epub",
@@ -9504,7 +9652,8 @@
   "old_code": "PRUS",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1619, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_DTIS.epub",
@@ -9517,7 +9666,8 @@
   "old_code": "DTIS",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1295, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_ESH.epub",
@@ -9530,7 +9680,8 @@
   "old_code": "ESH",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1296, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_TKOG.epub",
@@ -9543,7 +9694,8 @@
   "old_code": "TKOG",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1400, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_LTSGJ.epub",
@@ -9556,7 +9708,8 @@
   "old_code": "LTSGJ",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1265, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_LJHCS.epub",
@@ -9569,7 +9722,8 @@
   "old_code": "LJHCS",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1315, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_MRSH.epub",
@@ -9582,7 +9736,8 @@
   "old_code": "MRSH",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1319, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_MWV1.epub",
@@ -9595,7 +9750,8 @@
   "old_code": "MWV1",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1320, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_MWV2.epub",
@@ -9608,7 +9764,8 @@
   "old_code": "MWV2",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1321, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_MWSV2.epub",
@@ -9634,7 +9791,8 @@
   "old_code": "MWV3",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 2007, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_RRTSE.epub",
@@ -9647,7 +9805,8 @@
   "old_code": "RRTSE",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1335, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_RDDD.epub",
@@ -9660,7 +9819,8 @@
   "old_code": "RDDD",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1334, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_WMAD.epub",
@@ -9673,7 +9833,8 @@
   "old_code": "WMAD",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1427, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_TSSD.epub",
@@ -9686,7 +9847,8 @@
   "old_code": "TSSD",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1283, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_TTA.epub",
@@ -9699,7 +9861,8 @@
   "old_code": "TTA",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1396, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_CAS.epub",
@@ -9712,7 +9875,8 @@
   "old_code": "CAS",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1291, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_THD.epub",
@@ -9725,7 +9889,8 @@
   "old_code": "THD",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1385, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_TDOC.epub",
@@ -9738,7 +9903,8 @@
   "old_code": "TDOC",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1387, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_GBJ.epub",
@@ -9764,7 +9930,8 @@
   "old_code": "SOTW",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1409, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_SPBI.epub",
@@ -9790,7 +9957,8 @@
   "old_code": "VICH",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1416, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_HHHH.epub",
@@ -9803,7 +9971,8 @@
   "old_code": "HHHH",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1309, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_PSAS.epub",
@@ -9816,7 +9985,8 @@
   "old_code": "PSAS",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1328, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_TTHDS.epub",
@@ -9829,7 +9999,8 @@
   "old_code": "TTHDS",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1343, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_AMCR.epub",
@@ -9842,7 +10013,8 @@
   "old_code": "AMCR",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1279, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_APYO.epub",
@@ -9855,7 +10027,8 @@
   "old_code": "APYO",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1280, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_BSA.epub",
@@ -9868,7 +10041,8 @@
   "old_code": "BSA",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1287, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_TBI.epub",
@@ -9881,7 +10055,8 @@
   "old_code": "TBI",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1381, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_BSSL.epub",
@@ -9894,7 +10069,8 @@
   "old_code": "BSSL",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1270, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_DAR.epub",
@@ -9920,7 +10096,8 @@
   "old_code": "DCRC",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1294, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_DJWW.epub",
@@ -9933,7 +10110,8 @@
   "old_code": "DJWW",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1386, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_FPSDA.epub",
@@ -9946,7 +10124,8 @@
   "old_code": "FPSDA",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1299, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_GRCO.epub",
@@ -9959,7 +10138,8 @@
   "old_code": "GRCO",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1392, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_GRFA.epub",
@@ -9972,7 +10152,8 @@
   "old_code": "GRFA",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1264, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_HHMLD.epub",
@@ -9985,7 +10166,8 @@
   "old_code": "HHMLD",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1311, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_IMBG.epub",
@@ -9998,7 +10180,8 @@
   "old_code": "IMBG",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1310, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_IMJW.epub",
@@ -10011,7 +10194,8 @@
   "old_code": "IMJW",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1300, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_SCSNT.epub",
@@ -10024,7 +10208,8 @@
   "old_code": "SCSNT",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1312, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_KSDPR.epub",
@@ -10037,7 +10222,8 @@
   "old_code": "KSDPR",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1313, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_KPC.epub",
@@ -10050,7 +10236,8 @@
   "old_code": "KPC",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1314, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_LUJ.epub",
@@ -10063,7 +10250,8 @@
   "old_code": "LUJ",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1317, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_MND.epub",
@@ -10076,7 +10264,8 @@
   "old_code": "MND",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1318, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_MANA.epub",
@@ -10089,7 +10278,8 @@
   "old_code": "MANA",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1621, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_MOSP.epub",
@@ -10102,7 +10292,8 @@
   "old_code": "MOSP",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1324, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_MOI.epub",
@@ -10115,7 +10306,8 @@
   "old_code": "MOI",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1301, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_PTV.epub",
@@ -10128,7 +10320,8 @@
   "old_code": "PTV",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1325, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_POUS.epub",
@@ -10141,7 +10334,8 @@
   "old_code": "POUS",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1327, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_QUAN.epub",
@@ -10154,7 +10348,8 @@
   "old_code": "QUAN",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1278, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_SBTON.epub",
@@ -10167,7 +10362,8 @@
   "old_code": "SBTON",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1337, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_STTHD.epub",
@@ -10180,7 +10376,8 @@
   "old_code": "STTHD",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1408, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_SHR.epub",
@@ -10193,7 +10390,8 @@
   "old_code": "SHR",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1411, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_SDAWK.epub",
@@ -10206,7 +10404,8 @@
   "old_code": "SDAWK",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1330, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_S144.epub",
@@ -10219,7 +10418,8 @@
   "old_code": "S144",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1282, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_SUGR.epub",
@@ -10232,7 +10432,8 @@
   "old_code": "SUGR",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1342, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_SYNPT.epub",
@@ -10245,7 +10446,8 @@
   "old_code": "SYNPT",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1345, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_TRIMM.epub",
@@ -10258,7 +10460,8 @@
   "old_code": "TRIMM",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1422, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_TTC.epub",
@@ -10271,7 +10474,8 @@
   "old_code": "TTC",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1417, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_USLP.epub",
@@ -10284,7 +10488,8 @@
   "old_code": "USLP",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1419, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_VBCJW.epub",
@@ -10297,7 +10502,8 @@
   "old_code": "VBCJW",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1423, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_VEGW.epub",
@@ -10310,7 +10516,8 @@
   "old_code": "VEGW",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1420, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_WVTP.epub",
@@ -10323,7 +10530,8 @@
   "old_code": "WVTP",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1421, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_WWNC.epub",
@@ -10336,7 +10544,8 @@
   "old_code": "WWNC",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1425, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_WCS.epub",
@@ -10349,7 +10558,8 @@
   "old_code": "WCS",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1424, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_WIEX.epub",
@@ -10362,7 +10572,8 @@
   "old_code": "WIEX",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1426, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_WFS.epub",
@@ -10375,7 +10586,8 @@
   "old_code": "WFS",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1285, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_TRMC.epub",
@@ -10401,7 +10613,8 @@
   "old_code": "ATO",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1364, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_RMLS.epub",
@@ -10414,7 +10627,8 @@
   "old_code": "RMLS",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1401, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_SSII.epub",
@@ -10427,7 +10641,8 @@
   "old_code": "SSII",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1341, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_ASUHR.epub",
@@ -10440,7 +10655,8 @@
   "old_code": "ASUHR",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1361, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_BASI.epub",
@@ -10453,7 +10669,8 @@
   "old_code": "BASI",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1284, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_BEA.epub",
@@ -10466,7 +10683,8 @@
   "old_code": "BEA",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1380, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_BSRB.epub",
@@ -10479,7 +10697,8 @@
   "old_code": "BSRB",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1339, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_BRHC99.epub",
@@ -10492,7 +10711,8 @@
   "old_code": "BRHC99",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1286, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_CWKS.epub",
@@ -10505,7 +10725,8 @@
   "old_code": "CWKS",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1289, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_CHR.epub",
@@ -10518,7 +10739,8 @@
   "old_code": "CHR",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1290, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_CDFW.epub",
@@ -10531,7 +10753,8 @@
   "old_code": "CDFW",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1382, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_CGD.epub",
@@ -10544,7 +10767,8 @@
   "old_code": "CGD",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1293, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_CSH.epub",
@@ -10557,7 +10781,8 @@
   "old_code": "CSH",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1281, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_CRCH.epub",
@@ -10570,7 +10795,8 @@
   "old_code": "CRCH",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1383, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_EVCO.epub",
@@ -10596,7 +10822,8 @@
   "old_code": "FACC",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1292, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_FOFO.epub",
@@ -10609,7 +10836,8 @@
   "old_code": "FOFO",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1298, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_FAF.epub",
@@ -10622,7 +10850,8 @@
   "old_code": "FAF",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1388, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_GTI.epub",
@@ -10635,7 +10864,8 @@
   "old_code": "GTI",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1391, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_GOSC.epub",
@@ -10648,7 +10878,8 @@
   "old_code": "GOSC",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1390, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_GBG.epub",
@@ -10661,7 +10892,8 @@
   "old_code": "GBG",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1393, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_HDTG.epub",
@@ -10674,7 +10906,8 @@
   "old_code": "HDTG",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1490, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_HTGK.epub",
@@ -10687,7 +10920,8 @@
   "old_code": "HTGK",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1457, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_LESP.epub",
@@ -10700,7 +10934,8 @@
   "old_code": "LESP",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1460, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_LIWE.epub",
@@ -10713,7 +10948,8 @@
   "old_code": "LIWE",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1493, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_LBFCG.epub",
@@ -10726,7 +10962,8 @@
   "old_code": "LBFCG",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1464, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_MMC.epub",
@@ -10752,7 +10989,8 @@
   "old_code": "NRSRP",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1466, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_POFO.epub",
@@ -10765,7 +11003,8 @@
   "old_code": "POFO",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1516, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_PROLI.epub",
@@ -10778,7 +11017,8 @@
   "old_code": "PROLI",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1474, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_RRPG.epub",
@@ -10791,7 +11031,8 @@
   "old_code": "RRPG",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1527, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_SSW.epub",
@@ -10804,7 +11045,8 @@
   "old_code": "SSW",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1528, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_SAJC.epub",
@@ -10817,7 +11059,8 @@
   "old_code": "SAJC",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1481, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_SOOCC.epub",
@@ -10830,7 +11073,8 @@
   "old_code": "SOOCC",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1484, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_SFKK.epub",
@@ -10843,7 +11087,8 @@
   "old_code": "SFKK",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1562, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_THSA.epub",
@@ -10856,7 +11101,8 @@
   "old_code": "THSA",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1568, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_WTYC.epub",
@@ -10869,7 +11115,8 @@
   "old_code": "WTYC",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1573, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_WWORL.epub",
@@ -10882,7 +11129,8 @@
   "old_code": "WWORL",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1571, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_ATNM.epub",
@@ -10895,7 +11143,8 @@
   "old_code": "ATNM",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1441, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_AERS.epub",
@@ -10908,7 +11157,8 @@
   "old_code": "AERS",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1485, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_DSQ69.epub",
@@ -10921,7 +11171,8 @@
   "old_code": "DSQ69",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1452, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_FEE.epub",
@@ -10934,7 +11185,8 @@
   "old_code": "FEE",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1453, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_JBF.epub",
@@ -10947,7 +11199,8 @@
   "old_code": "JBF",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1458, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_LTQ.epub",
@@ -10960,7 +11213,8 @@
   "old_code": "LTQ",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1494, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_MOB.epub",
@@ -10973,7 +11227,8 @@
   "old_code": "MOB",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1495, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_NTMS.epub",
@@ -10986,7 +11241,8 @@
   "old_code": "NTMS",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1511, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_OGSO.epub",
@@ -10999,7 +11255,8 @@
   "old_code": "OGSO",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1513, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_PSDS.epub",
@@ -11012,7 +11269,8 @@
   "old_code": "PSDS",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1515, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_POI.epub",
@@ -11025,7 +11283,8 @@
   "old_code": "POI",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1472, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_PNR.epub",
@@ -11038,7 +11297,8 @@
   "old_code": "PNR",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1475, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_RDAC.epub",
@@ -11051,7 +11311,8 @@
   "old_code": "RDAC",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1476, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_SDSQ.epub",
@@ -11064,7 +11325,8 @@
   "old_code": "SDSQ",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1478, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_RTSB.epub",
@@ -11077,7 +11339,8 @@
   "old_code": "RTSB",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1479, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_SGOM.epub",
@@ -11090,7 +11353,8 @@
   "old_code": "SGOM",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1561, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_TCNA.epub",
@@ -11103,7 +11367,8 @@
   "old_code": "TCNA",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1563, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_TOB.epub",
@@ -11116,7 +11381,8 @@
   "old_code": "TOB",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1567, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_TFNOS.epub",
@@ -11129,7 +11395,8 @@
   "old_code": "TFNOS",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1565, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_VDRU.epub",
@@ -11142,7 +11409,8 @@
   "old_code": "VDRU",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1569, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_WDK.epub",
@@ -11155,7 +11423,8 @@
   "old_code": "WDK",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1572, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_WDUS.epub",
@@ -11168,7 +11437,8 @@
   "old_code": "WDUS",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1446, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_HDM.epub",
@@ -11181,7 +11451,8 @@
   "old_code": "HDM",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1456, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_APIM.epub",
@@ -11194,7 +11465,8 @@
   "old_code": "APIM",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1442, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_AWMW.epub",
@@ -11207,7 +11479,8 @@
   "old_code": "AWMW",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1439, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_ARSR.epub",
@@ -11220,7 +11493,8 @@
   "old_code": "ARSR",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1443, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_BIAD.epub",
@@ -11233,7 +11507,8 @@
   "old_code": "BIAD",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1447, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_BHY.epub",
@@ -11246,7 +11521,8 @@
   "old_code": "BHY",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1448, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_BISA.epub",
@@ -11259,7 +11535,8 @@
   "old_code": "BISA",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1486, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_LSDNW.epub",
@@ -11272,7 +11549,8 @@
   "old_code": "LSDNW",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1436, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_BEARF.epub",
@@ -11285,7 +11563,8 @@
   "old_code": "BEARF",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1437, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_BMD.epub",
@@ -11298,7 +11577,8 @@
   "old_code": "BMD",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1449, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_COTSN.epub",
@@ -11311,7 +11591,8 @@
   "old_code": "COTSN",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1450, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_CCBC.epub",
@@ -11324,7 +11605,8 @@
   "old_code": "CCBC",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1438, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_DEBU.epub",
@@ -11337,7 +11619,8 @@
   "old_code": "DEBU",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1451, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_LELJB.epub",
@@ -11350,7 +11633,8 @@
   "old_code": "LELJB",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1487, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_EAAP.epub",
@@ -11363,7 +11647,8 @@
   "old_code": "EAAP",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1440, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_FUMP.epub",
@@ -11376,7 +11661,8 @@
   "old_code": "FUMP",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1488, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_GOL.epub",
@@ -11389,7 +11675,8 @@
   "old_code": "GOL",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1489, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_GOME.epub",
@@ -11402,7 +11689,8 @@
   "old_code": "GOME",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1454, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_HHTL.epub",
@@ -11415,7 +11703,8 @@
   "old_code": "HHTL",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1455, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_JGMT.epub",
@@ -11428,7 +11717,8 @@
   "old_code": "JGMT",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1491, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_LAGO.epub",
@@ -11441,7 +11731,8 @@
   "old_code": "LAGO",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1492, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_LRLFD.epub",
@@ -11467,7 +11758,8 @@
   "old_code": "LIFIN",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1462, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_LIFSK.epub",
@@ -11480,7 +11772,8 @@
   "old_code": "LIFSK",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1463, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_MLDC.epub",
@@ -11493,7 +11786,8 @@
   "old_code": "MLDC",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1465, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_OMC.epub",
@@ -11506,7 +11800,8 @@
   "old_code": "OMC",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1512, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_OFAH.epub",
@@ -11519,7 +11814,8 @@
   "old_code": "OFAH",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1468, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_OFH1.epub",
@@ -11532,7 +11828,8 @@
   "old_code": "OFH1",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1469, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_PARA.epub",
@@ -11545,7 +11842,8 @@
   "old_code": "PARA",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1514, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_PSG.epub",
@@ -11558,7 +11856,8 @@
   "old_code": "PSG",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1470, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_PERGO.epub",
@@ -11571,7 +11870,8 @@
   "old_code": "PERGO",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1471, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_PRWO.epub",
@@ -11584,7 +11884,8 @@
   "old_code": "PRWO",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1473, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_RAR.epub",
@@ -11597,7 +11898,8 @@
   "old_code": "RAR",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1526, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_RBF.epub",
@@ -11610,7 +11912,8 @@
   "old_code": "RBF",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1477, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_SATDSD.epub",
@@ -11623,7 +11926,8 @@
   "old_code": "SATDSD",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1529, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_SEADV.epub",
@@ -11636,7 +11940,8 @@
   "old_code": "SEADV",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1530, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_SCOC.epub",
@@ -11649,7 +11954,8 @@
   "old_code": "SCOC",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1531, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_SDSL.epub",
@@ -11662,7 +11968,8 @@
   "old_code": "SDSL",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1532, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_SDSNA.epub",
@@ -11675,7 +11982,8 @@
   "old_code": "SDSNA",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1533, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_ST1853.epub",
@@ -11688,7 +11996,8 @@
   "old_code": "ST1853",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1534, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_ST186x.epub",
@@ -11701,7 +12010,8 @@
   "old_code": "ST186x",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1535, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_SLWM.epub",
@@ -11714,7 +12024,8 @@
   "old_code": "SLWM",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1482, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_SFCC.epub",
@@ -11727,7 +12038,8 @@
   "old_code": "SFCC",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1483, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_SOAP.epub",
@@ -11740,7 +12052,8 @@
   "old_code": "SOAP",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1444, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_SSTR.epub",
@@ -11753,7 +12066,8 @@
   "old_code": "SSTR",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1560, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_TTAM.epub",
@@ -11766,7 +12080,8 @@
   "old_code": "TTAM",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1564, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_TTKGG.epub",
@@ -11779,7 +12094,8 @@
   "old_code": "TTKGG",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1566, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_WLF.epub",
@@ -11792,7 +12108,8 @@
   "old_code": "WLF",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1998, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_ONIN.epub",
@@ -11805,7 +12122,8 @@
   "old_code": "ONIN",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1467, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_HST.epub",
@@ -11935,7 +12253,8 @@
   "old_code": "MBC90",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 937, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_MBC94.epub",
@@ -11948,7 +12267,8 @@
   "old_code": "MBC94",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 938, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_APBP.epub",
@@ -11961,7 +12281,8 @@
   "old_code": "APBP",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 926, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_MMM.epub",
@@ -11974,7 +12295,8 @@
   "old_code": "MMM",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 936, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_SUS.epub",
@@ -11987,7 +12309,8 @@
   "old_code": "SUS",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 943, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_LD1854.epub",
@@ -12000,7 +12323,8 @@
   "old_code": "LD1854",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 935, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_FP1872.epub",
@@ -12013,7 +12337,8 @@
   "old_code": "FP1872",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 928, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_FP1889.epub",
@@ -12026,7 +12351,8 @@
   "old_code": "FP1889",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 931, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_FB1931.epub",
@@ -12039,7 +12365,8 @@
   "old_code": "FB1931",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 925, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_FB1942.epub",
@@ -12052,7 +12379,8 @@
   "old_code": "FB1942",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 927, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_FB1955.epub",
@@ -12065,7 +12393,8 @@
   "old_code": "FB1955",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 923, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_FB1965.epub",
@@ -12078,7 +12407,8 @@
   "old_code": "FB1965",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 929, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_FB1975.epub",
@@ -12091,7 +12421,8 @@
   "old_code": "FB1975",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 924, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_FB1981.epub",
@@ -12104,7 +12435,8 @@
   "old_code": "FB1981",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 930, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_HSFM.epub",
@@ -12117,7 +12449,8 @@
   "old_code": "HSFM",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 934, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_RCPKS.epub",
@@ -12130,7 +12463,8 @@
   "old_code": "RCPKS",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 941, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_FRGC.epub",
@@ -12143,7 +12477,8 @@
   "old_code": "FRGC",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 942, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_MILHA.epub",
@@ -12156,7 +12491,8 @@
   "old_code": "MILHA",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 939, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_MIM.epub",
@@ -12169,7 +12505,8 @@
   "old_code": "MIM",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 940, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_HBS.epub",
@@ -12182,7 +12519,8 @@
   "old_code": "HBS",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 932, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_SBBS.epub",
@@ -12195,7 +12533,8 @@
   "old_code": "SBBS",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 933, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_DOF.epub",
@@ -12208,7 +12547,8 @@
   "old_code": "DOF",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 951, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_JWB.epub",
@@ -12221,7 +12561,8 @@
   "old_code": "JWB",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 950, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_FSG.epub",
@@ -12234,7 +12575,8 @@
   "old_code": "FSG",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 954, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_FSDA.epub",
@@ -12247,7 +12589,8 @@
   "old_code": "FSDA",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 949, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_FOME.epub",
@@ -12260,7 +12603,8 @@
   "old_code": "FOME",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 947, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_FAFA.epub",
@@ -12273,7 +12617,8 @@
   "old_code": "FAFA",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 945, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_CFF1.epub",
@@ -12286,7 +12631,8 @@
   "old_code": "CFF1",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 953, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_CFF2.epub",
@@ -12299,7 +12645,8 @@
   "old_code": "CFF2",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 955, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_PFF1.epub",
@@ -12312,7 +12659,8 @@
   "old_code": "PFF1",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 956, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_PFF2.epub",
@@ -12325,7 +12673,8 @@
   "old_code": "PFF2",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1579, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_PFF3.epub",
@@ -12338,7 +12687,8 @@
   "old_code": "PFF3",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1582, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_PFF4.epub",
@@ -12351,7 +12701,8 @@
   "old_code": "PFF4",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 1583, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_RABV.epub",
@@ -12364,7 +12715,8 @@
   "old_code": "RABV",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 944, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_BSPC.epub",
@@ -12377,7 +12729,8 @@
   "old_code": "BSPC",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 952, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_FOPI.epub",
@@ -12390,7 +12743,8 @@
   "old_code": "FOPI",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 946, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "apl_HSPMC.epub",
@@ -12403,7 +12757,8 @@
   "old_code": "HSPMC",
   "skip": null,
   "refs": "embedded",
-  "rebuilt_from": "apl-wap.txt (EGW Research 2008 CD-ROM, via egw-research egw.sqlite)"
+  "rebuilt_from": "egwwritings.org content package, book 948, with the EGW Research 2008 CD-ROM's references (aplsite2epub.py)",
+  "notes": "inline"
  },
  {
   "file": "en_1LtMs.epub",
@@ -13835,5 +14190,131 @@
   "refs": "embedded",
   "notes": "sources",
   "rebuilt_from": "egwwritings.org content package, book 14183 (site2epub.py)"
+ },
+ {
+  "file": "apl_Ldrshp.epub",
+  "code": "Ldrshp",
+  "title": "Leadership",
+  "library": "APL",
+  "section": "PAMPHLETS",
+  "year": 1875,
+  "author": "Butler, George Ide",
+  "old_code": null,
+  "skip": null,
+  "refs": "embedded",
+  "notes": "inline",
+  "rebuilt_from": "egwwritings.org content package, book 14083 (aplsite2epub.py)"
+ },
+ {
+  "file": "apl_LOF_ATJ.epub",
+  "code": "LOF_ATJ",
+  "title": "Lessons on Faith",
+  "library": "APL",
+  "section": "BOOKS",
+  "year": 1977,
+  "author": "Jones, Alonzo Trevier",
+  "old_code": null,
+  "skip": null,
+  "refs": "embedded",
+  "notes": "inline",
+  "rebuilt_from": "egwwritings.org content package, book 11194 (aplsite2epub.py)"
+ },
+ {
+  "file": "apl_FF.epub",
+  "code": "FF",
+  "title": "Footprints of Faith",
+  "library": "APL",
+  "section": "BOOKS",
+  "year": 1921,
+  "author": "Paulson, David",
+  "old_code": null,
+  "skip": null,
+  "refs": "embedded",
+  "notes": "inline",
+  "rebuilt_from": "egwwritings.org content package, book 11270 (aplsite2epub.py)"
+ },
+ {
+  "file": "apl_DHF.epub",
+  "code": "DHF",
+  "title": "The Divine-Human Family",
+  "library": "APL",
+  "section": "BOOKS",
+  "year": 1895,
+  "author": "Prescott, William Warren",
+  "old_code": null,
+  "skip": null,
+  "refs": "embedded",
+  "notes": "inline",
+  "rebuilt_from": "egwwritings.org content package, book 14651 (aplsite2epub.py)"
+ },
+ {
+  "file": "apl_DAR1909.epub",
+  "code": "DAR1909",
+  "title": "Daniel and The Revelation",
+  "library": "APL",
+  "section": "BOOKS",
+  "year": 1909,
+  "author": "Smith, Uriah",
+  "old_code": null,
+  "skip": null,
+  "refs": "embedded",
+  "notes": "inline",
+  "rebuilt_from": "egwwritings.org content package, book 1297 (aplsite2epub.py)"
+ },
+ {
+  "file": "apl_WOR.epub",
+  "code": "WOR",
+  "title": "Waggoner on Romans",
+  "library": "APL",
+  "section": "BOOKS",
+  "year": 1896,
+  "author": "Waggoner, Ellet Joseph",
+  "old_code": null,
+  "skip": null,
+  "refs": "embedded",
+  "notes": "inline",
+  "rebuilt_from": "egwwritings.org content package, book 1613 (aplsite2epub.py)"
+ },
+ {
+  "file": "apl_CWG.epub",
+  "code": "CWG",
+  "title": "Communion With God",
+  "library": "APL",
+  "section": "BOOKS",
+  "year": 1997,
+  "author": "General Conference Ministerial Association",
+  "old_code": null,
+  "skip": null,
+  "refs": "embedded",
+  "notes": "inline",
+  "rebuilt_from": "egwwritings.org content package, book 12425 (aplsite2epub.py)"
+ },
+ {
+  "file": "apl_PPP.epub",
+  "code": "PPP",
+  "title": "Passion, Purpose & Power",
+  "library": "APL",
+  "section": "BOOKS",
+  "year": 2013,
+  "author": "Nix, James R.",
+  "old_code": null,
+  "skip": null,
+  "refs": "embedded",
+  "notes": "inline",
+  "rebuilt_from": "egwwritings.org content package, book 14121 (aplsite2epub.py)"
+ },
+ {
+  "file": "apl_SHM.epub",
+  "code": "SHM",
+  "title": "The Story of our Health Message",
+  "library": "APL",
+  "section": "BOOKS",
+  "year": 1965,
+  "author": "Robinson, Dores Eugene",
+  "old_code": null,
+  "skip": null,
+  "refs": "embedded",
+  "notes": "inline",
+  "rebuilt_from": "egwwritings.org content package, book 2738 (aplsite2epub.py)"
  }
 ]

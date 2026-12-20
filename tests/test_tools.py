@@ -322,6 +322,20 @@ has("annotated letters among the letters", s.tool("egw2_list_works", section="LE
 has("Josephus in the historical works", s.tool("egw2_list_works", library="HIST", query="Josephus"), "FJAJ", "FJWJ")
 has("about", s.tool("egw2_about"), "EGW2 Research index", "Study Guides", "egw2_from_source",
     "LETTERS AND MANUSCRIPTS: 26 works", "COUNSELS FOR YOUTH: 11 works", "ADVENTIST BELIEFS: 31 works")
+# ------------------------------------------------------------------ Pioneers refreshed from egwwritings.org (2.5.0)
+has("refreshed Pioneer keeps the CD-ROM reference", G("1865 JNA, CRBJ 5.2"), "{1865 JNA, CRBJ 5.2}",
+    "\u201cThe Sealed Book of Daniel Opened.\u201d")
+has("refreshed Pioneer by page.paragraph alone", G("CRBJ 5.2"), "{1865 JNA, CRBJ 5.2}")
+has("footnote kept in the paragraph", G("PFF3 11.2"), "{1946 LEF, PFF3 11.2}", "[Note: ")
+has("page labels like 76A", G("HEVI 76A.1"), "{1984 JNL, HEVI 76A.1}", "Assembled largely by J. N. Loughborough")
+has("new Pioneer title", G("WOR 4.1"), "{1896 EJW, WOR 4.1}", "Epistle to the Romans")
+has("new titles listed", s.tool("egw2_list_works", library="APL", query="Waggoner on Romans"), "WOR")
+has("1909 Daniel and the Revelation beside the CD-ROM's 1897", s.tool("egw2_list_works", library="APL",
+    query="Daniel and The Revelation"), "DAR1909", "DAR ")
+has("periodicals still the CD-ROM's", G("November 6, 1856 UrSe, ARSH 4.1"), "{November 6, 1856 UrSe, ARSH 4.1}")
+has("CD-ROM text the site lacks is kept", s.tool("egw2_search", query="Richard Julian Hammond", library="APL",
+    include_editorial=True, limit=2), "The Commandment to Restore and to Build Jerusalem", "[editorial]")
+has("about the Pioneers", s.tool("egw2_about"), "aplsite2epub.py", "[Note: ...]")
 s.p.stdin.close()
 s.p.wait(timeout=10)
 err = s.p.stderr.read().decode("utf8", "replace")

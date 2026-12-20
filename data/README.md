@@ -3,8 +3,8 @@
 Put the White Estate's EPUB books here, named as egwwritings.org names them:
 `en_` + the book's code + `.epub`, for example `en_AH.epub` (*The Adventist
 Home*) or `en_RH.epub` (*The Review and Herald*). The Adventist Pioneer EPUBs
-you make with `apl2epub.py` go here too, as `apl_` + code + `.epub`
-(`apl_ARSH.epub`, `apl_LOM.epub` …), and so do the Letters and Manuscripts
+you make with `apl2epub.py` and `aplsite2epub.py` go here too, as `apl_` + code
++ `.epub` (`apl_ARSH.epub`, `apl_LOM.epub` …), and so do the Letters and Manuscripts
 volumes `ltms2epub.py` makes (`en_1LtMs.epub` … `en_25LtMs.epub`, with the
 site's packages they come from in `ltms_json/`).
 
@@ -14,9 +14,9 @@ use only, and must not be committed.
 
 ## Which files
 
-`works.json` in the project folder lists every file the index expects (1,158
+`works.json` in the project folder lists every file the index expects (1,167
 entries: 655 White Estate EPUBs to download, the 25 Letters and Manuscripts
-volumes and 79 other titles made from the site's text, and 399 Pioneer works), with its code, title,
+volumes and 79 other titles made from the site's text, and 408 Pioneer works), with its code, title,
 library and collection. A file that is not
 listed there is not indexed; add an entry for it to include it.
 
@@ -92,9 +92,32 @@ python apl2epub.py ../egw-research-mcp-server/egw.sqlite
 
 It writes 399 files (about 100 MB) in about 15 seconds. Each paragraph carries
 the CD-ROM's own reference, date, author and headings, so the index cites the
-Pioneers exactly as the CD-ROM does (`{1846 ORLC, LOM 36.1}`). The files open
-in any EPUB reader too. They are © the Adventist Pioneer Library in form and
-format and, like the CD-ROM, for your personal use.
+Pioneers as the CD-ROM does (`{1846 ORLC, LOM 36.1}`).
+
+The site's Adventist Pioneer Library has the same books and pamphlets in a
+newer, edited form (typographic quotes and dashes, Bible books spelled out,
+footnotes as notes, small corrections) on the same pages, and nine titles the
+CD-ROM lacks. Its reader downloads each title as a package of the site's text,
+and `aplsite2epub.py` rebuilds the CD-ROM's books and pamphlets from them,
+keeping the CD-ROM's references, and adds the nine:
+
+```
+python aplsite2epub.py --catalogue --download
+```
+
+`--catalogue` reads the site's list of the library again (`apl_json/catalogue.json`
+holds it); `--download` fetches the packages into `apl_json/` (about 57 MB),
+each checked against the site's hash. It writes 364 EPUBs in about two minutes
+and moves the CD-ROM EPUBs they replace to `apl_cdrom/` (31 MB). Each reference
+takes its year and author from the CD-ROM paragraph with the same page and
+paragraph (`{1865 JNA, CRBJ 5.2}`); paragraphs of the CD-ROM edition the site
+lacks (book indexes, the CD-ROM's author biographies) are kept. The periodicals
+and five other titles stay the CD-ROM's (see the top of the script). Run it
+again after `apl2epub.py`. `python tests/check_aplsite.py` checks the EPUBs
+against the packages and the CD-ROM edition.
+
+The files open in any EPUB reader too. They are © the Adventist Pioneer Library
+in form and format and, like the CD-ROM, for your personal use.
 
 ## Empty EPUBs
 

@@ -20,7 +20,7 @@ import traceback
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 DB_PATH = os.environ.get("EGW2_DB", os.path.join(HERE, "egw2.sqlite"))
-SERVER_INFO = {"name": "egw2-research", "version": "2.4.0"}
+SERVER_INFO = {"name": "egw2-research", "version": "2.5.0"}
 PROTOCOLS = ["2025-06-18", "2025-03-26", "2024-11-05"]
 MAX_OUT = 60000          # characters per tool result
 
@@ -923,9 +923,11 @@ def t_about(a):
             "The letters and manuscripts were made into EPUBs by ltms2epub.py from the White Estate's own "
             "content packages, which the site offers instead of EPUBs. Paragraphs of compilations "
             "show their original source when the book gives one; egw2_from_source searches those." +
-            ("\nThe Words of the Adventist Pioneers come from the EGW Research 2008 CD-ROM (converted to EPUB by "
-             "apl2epub.py) and keep the CD-ROM's references: year or date, author, work code and page.paragraph, "
-             "e.g. {1846 ORLC, LOM 36.1} or {November 6, 1856 UrSe, ARSH 4.1}."
+            ("\nThe Words of the Adventist Pioneers keep the EGW Research 2008 CD-ROM's references: year or date, "
+             "author, work code and page.paragraph, e.g. {1846 ORLC, LOM 36.1} or {November 6, 1856 UrSe, ARSH 4.1}. "
+             "Their books and pamphlets have egwwritings.org's newer, edited text (aplsite2epub.py), with each "
+             "footnote at the end of its paragraph as [Note: ...]; the periodicals and five titles are the "
+             "CD-ROM's own (apl2epub.py)."
              if db().execute("SELECT 1 FROM works WHERE library='APL' LIMIT 1").fetchone() else ""))
 
 

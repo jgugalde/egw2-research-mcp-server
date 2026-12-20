@@ -208,7 +208,9 @@ def is_editorial_text(content):
 
 
 # ---------------------------------------------------------------- one title
-def write_epub(dst, info, order, cover, meta):
+def write_epub(dst, info, order, cover, meta, fix=None, extra=None):
+    """fix(p, attrs) -> attrs may rewrite a paragraph's attributes; extra(p) -> [(attrs, text)] gives
+    paragraphs to add after element p (aplsite2epub.py uses both for the Adventist Pioneers)."""
     code, title = info["code"], info["title"]
     periodical = info.get("type") == "periodical"
     files, cur = [], []
@@ -221,6 +223,12 @@ def write_epub(dst, info, order, cover, meta):
 
     def body_count():
         return sum(1 for x in cur if x[0] == "p")
+
+    def add_extra(p):
+        for xa, xtext in (extra(p) if extra else ()):
+            a = "".join(' %s="%s"' % (k, esc(str(v))) for k, v in xa.items() if v not in (None, ""))
+            cur.append(("p", '<p class="standard-indented"%s>%s</p>' % (a, esc(xtext)), []))
+            stats["paras"] += 1
 
     for p in order:
         et, st = p["element_type"], p["element_subtype"] or ""
@@ -247,6 +255,7 @@ def write_epub(dst, info, order, cover, meta):
                 nav.append([lvl, text, len(files), hid])
             cls = ' class="%s"' % st if st else ""
             cur.append(("h", '<%s id="%s"%s>%s</%s>' % (et, hid, cls, body, et), notes))
+            add_extra(p)
             continue
         # paragraphs, tables and lists
         chapter = " — ".join(heads[k] for k in sorted(heads) if 2 <= k <= 3) or None
@@ -264,6 +273,8 @@ def write_epub(dst, info, order, cover, meta):
         attrs.update({"data-heading": chapter, "data-sub": sub, "data-main": str(main)})
         if periodical and issue_date:
             attrs.setdefault("data-date", issue_date)
+        if fix:
+            attrs = fix(p, attrs)
         a = "".join(' %s="%s"' % (k, esc(v)) for k, v in attrs.items() if v not in (None, ""))
         cls = st or "standard-indented"
         if et == "table":
@@ -282,6 +293,7 @@ def write_epub(dst, info, order, cover, meta):
         else:
             cur.append(("p", '<p class="%s"%s>%s</p>' % (cls, a, body), notes))
         stats["paras"] += 1
+        add_extra(p)
     if cur:
         files.append(cur)
 
