@@ -183,6 +183,8 @@ Finds every paragraph that cites a passage by chapter and verse, such as “Dani
 
 Ask for “oldest first” to see the passage through her life, for “just the references” to get a compact list, or name another library (“in the research documents”). It finds only paragraphs that print the reference; a paragraph that discusses the verse without citing it won’t appear. For every page where she comments on a passage, cited or not, use the CD-ROM connector’s Scripture Index (`egw_scripture`).
 
+Citations are indexed the way their author meant them: a page or footnote number printed after a verse doesn’t count as a verse, and a few misprints whose meaning is clear are indexed as meant (Haskell’s “Rev. 0:1” is Revelation 5:1). The paragraph’s text always stays as printed. [HOW-IT-WORKS.md](HOW-IT-WORKS.md#6-bible-citations-and-webster) lists the rules.
+
 **Word counts: `egw2_count`**
 
 Shows how often a word or phrase occurs, by work and by collection, and by decade on request. *Health reform* as a phrase: 2,079 paragraphs in 181 works, led by *Testimony Studies on Diet and Foods* (276) and *Counsels on Diet and Foods* (237).
