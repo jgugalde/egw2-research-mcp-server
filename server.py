@@ -874,6 +874,30 @@ def t_about(a):
              if db().execute("SELECT 1 FROM works WHERE library='APL' LIMIT 1").fetchone() else ""))
 
 
+FROM_CODE_RE = re.compile(r"^\s*(\d{0,2})([A-Za-z][A-Za-z]{0,6})\s+(\d+[a-z]?)(?:\.\d+)?\s*$")
+FROM_STOP = {"the", "of", "and", "for", "to", "in", "a", "an", "on", "p", "pp", "page", "pages", "vol", "no", "par"}
+
+
+def expand_source_code(q):
+    """'7T 14' -> 'Testimonies for the Church 7:14'; 'MH 349' -> 'The Ministry of Healing, 349'."""
+    m = FROM_CODE_RE.match(q)
+    if not m:
+        return None
+    vol, code, page = m.groups()
+    if vol and code == "T":
+        return "Testimonies for the Church %s:%s" % (vol, page)
+    if vol and code == "SM":
+        return "Selected Messages %s:%s" % (vol, page)
+    if vol and code == "MR":
+        return "Manuscript Releases %s:%s" % (vol, page)
+    row = db().execute("SELECT title FROM works WHERE code=? AND library='EGW'", (vol + code,)).fetchone()
+    if not row:
+        return None
+    title = re.sub(r"\s*\[[^\]]*\]", "", row["title"])
+    title = re.sub(r"\s*\((?:c\. ?)?\d{4}[^)]*\)", "", title).strip()
+    return "%s, %s" % (title, page)
+
+
 def t_from_source(a):
     """Paragraphs of compilations whose printed source matches, e.g. 'Ministry of Healing, 349' or 'RH June 10, 1902'."""
     q = (a.get("source") or "").strip()
@@ -882,38 +906,56 @@ def t_from_source(a):
     limit = arg_int(a, "limit", 30, 1, 100)
     offset = arg_int(a, "offset", 0, 0)
     ids = find_work_ids(arg_list(a, "works"))
-    # 1. the citation as written (punctuation and a leading "The" ignored), e.g. "Review and Herald, July 9, 1901"
-    phrase = re.sub(r"^the\s+", "", re.sub(r"[\s,.;:]+", " ", q).strip(), flags=re.I)
-    norm = ("replace(replace(replace(replace(' ' || p.source || ' ', ',', ' '), '.', ' '), ';', ' '), ':', ' ')")
-    where, params = ["p.source IS NOT NULL", "replace(replace(%s, '  ', ' '), '  ', ' ') LIKE ?" % norm],  \
-        ["% " + phrase + " %"]
-    how = "the citation"
-    if ids:
-        where.append("p.work_id IN (%s)" % ",".join("?" * len(ids)))
-        params += ids
-    frm = "FROM paras p JOIN works w ON w.id=p.work_id WHERE " + " AND ".join(where)
-    total = db().execute("SELECT count(*) " + frm, params).fetchone()[0]
-    if not total:
-        # 2. otherwise every word somewhere in the source notes
-        words = [w_ for w_ in re.split(r"[\s,.;:]+", q) if w_]
-        where, params = ["p.source IS NOT NULL"], []
-        for w_ in words:
-            where.append("p.source LIKE ?")
-            params.append("%" + w_ + "%")
+    asked = q
+    read_as = expand_source_code(q)
+    if read_as:
+        q = read_as
+    q = q.replace("\u2019", "'")
+    # the source note with punctuation turned to spaces, padded, so " 7 14 " finds "7:14" but not "5:146"
+    norm = ("(' ' || replace(replace(replace(replace(replace(replace(replace(replace(p.source, char(8217), char(39)), "
+            "',', ' '), '.', ' '), ';', ' '),"
+            " ':', ' '), '(', ' '), ')', ' '), '  ', ' ') || ' ')")
+    norm = "replace(replace(%s, '  ', ' '), '  ', ' ')" % norm
+
+    def run(conds, params):
+        where = ["p.source IS NOT NULL"] + conds
         if ids:
             where.append("p.work_id IN (%s)" % ",".join("?" * len(ids)))
-            params += ids
+            params = params + ids
         frm = "FROM paras p JOIN works w ON w.id=p.work_id WHERE " + " AND ".join(where)
-        total = db().execute("SELECT count(*) " + frm, params).fetchone()[0]
+        return frm, params, db().execute("SELECT count(*) " + frm, params).fetchone()[0]
+
+    # 1. the citation as written (punctuation and a leading "The" ignored), e.g. "Review and Herald, July 9, 1901"
+    phrase = re.sub(r"^the\s+", "", re.sub(r"[\s,.;:()]+", " ", q).strip(), flags=re.I)
+    frm, params, total = run([norm + " LIKE ?"], ["% " + phrase + " %"])
+    how = "the citation"
+    if not total:
+        # 2. every word, and every number as a whole number: "7:14" stays volume 7, page 14
+        conds, params2 = [], []
+        for num in re.findall(r"\d+(?:\s*:\s*\d+)?", q):
+            # a whole number, colon kept: "7:14" finds "7:14 (1902)" and "7:14, 15", not "5:146" or "Dec. 7, 14"
+            conds.append("(' ' || p.source || ' ') GLOB ?")
+            params2.append("*[^0-9]" + re.sub(r"\s*:\s*", ":", num) + "[^0-9]*")
+        for word in re.findall(r"[^\W\d_][\w\u2019'.-]*", q):
+            word = word.strip(".")
+            if word.lower() in FROM_STOP or len(word) < 2:
+                continue
+            conds.append(norm + " LIKE ?")
+            params2.append("% " + word + "%")
+        if conds:
+            frm, params, total = run(conds, params2)
         how = "all the words"
     if not total:
-        return "No paragraph gives a source matching %r." % q
+        return "No paragraph gives a source matching %r%s." % (asked, " (read as %r)" % read_as if read_as else "")
     rows = db().execute("SELECT p.*, w.code AS wcode, w.title, w.year, w.section, w.library, w.author AS wauthor "
                         + frm + " ORDER BY p.id LIMIT ? OFFSET ?", params + [limit, offset]).fetchall()
     full = arg_bool(a, "full_text", True)
+    parts = (["read as %r" % read_as] if read_as else []) + \
+        (["the citation"] if how == "the citation" else
+         ["no note gives that citation exactly, so these are notes that contain all its words, and its numbers "
+          "as written (7:14 is volume 7, page 14)"])
     out = ["%d paragraphs give a source matching %r (%s; showing %d-%d)."
-           % (total, q, how if how == "the citation" else "no exact citation, so any source note containing all the words",
-              offset + 1, offset + len(rows))]
+           % (total, asked, "; ".join(parts), offset + 1, offset + len(rows))]
     for r in rows:
         out.append(fmt_para(r) if full else "%s\n   Source: %s" % (cite(r), r["source"]))
     if total > offset + len(rows):
@@ -1029,9 +1071,10 @@ TOOLS = [
     ("egw2_from_source", t_from_source,
      "Find the paragraphs of compilations that were drawn from a given original, using the source each "
      "paragraph cites, e.g. 'The Ministry of Healing, 349', 'Review and Herald, June 10, 1902', 'Manuscript 12, 1894'. "
-     "The exact citation is matched first; if none, any source note containing all the words. Shows where a "
-     "passage was reprinted. Sources printed inside the text itself (as in the Manuscript Releases) are found "
-     "with egw2_search instead.",
+     "The exact citation is matched first; if none, any source note containing all its words and its numbers "
+     "as written ('7:14' is volume 7, page 14, never 5:146). Shows where a passage was reprinted. A source "
+     "printed at the end of the paragraph itself ('...\u2014Testimonies for the Church 7:14 (1902).') counts "
+     "too. A book code with a page, such as '7T 14' or 'MH 349', is read as its title.",
      {"source": dict(STR, description="Words of the source, e.g. 'Signs of the Times, August 5, 1875'."),
       "works": WORKS, "full_text": dict(BOOL, description="Whole paragraphs (default true) or just references."),
       "limit": dict(INT, description="1-100, default 30."),

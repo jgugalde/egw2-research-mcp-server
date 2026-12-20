@@ -165,9 +165,12 @@ How it matches:
 - **The citation as written comes first.** Punctuation and a leading “The” don’t matter, so “Ministry of Healing 349” finds “The Ministry of Healing, 349.”. August 5, 1875 does not match August 19, 1875.
 - **If no source has that exact citation,** it falls back to any source note containing all your words, and says so at the top of the result. That catches citations written differently (“Review Herald 1901 July”), at the cost of some loose matches.
 
-Two limits:
+- **Numbers stay whole in the fallback.** “7:14” is volume 7, page 14: it never matches “5:146” or “7:140”.
+- **Book codes work.** “7T 14”, “1SM 67” or “MH 349” are read as “Testimonies for the Church 7:14”, “Selected Messages 1:67” and “The Ministry of Healing, 349”.
 
-- Only sources printed as *notes* are covered. Where a book prints the source inside the text, as the Manuscript Releases do (“…—Letter 86, 1906, pp. 1, 2, 4”), use an ordinary search for the letter or manuscript number instead.
+Sources printed inside the text count too: where a compilation ends a paragraph with its source (“…—Testimonies for the Church 7:14 (1902).”, or “…—Letter 86, 1906, pp. 1, 2, 4” in the Manuscript Releases), that citation is the paragraph’s source.
+
+One limit:
 - Reference works and research papers use the same notes for their own footnotes, so their “sources” may be secondary works rather than Ellen White originals.
 
 ## Bible passages, word counts and Webster 1828

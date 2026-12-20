@@ -156,7 +156,7 @@ Also takes the [common filters](#common-filters).
 
 ## `egw2_from_source`
 
-Find the paragraphs of compilations that were drawn from a given original, using the source each paragraph cites, e.g. 'The Ministry of Healing, 349', 'Review and Herald, June 10, 1902', 'Manuscript 12, 1894'. The exact citation is matched first; if none, any source note containing all the words. Shows where a passage was reprinted. Sources printed inside the text itself (as in the Manuscript Releases) are found with egw2_search instead.
+Find the paragraphs of compilations that were drawn from a given original, using the source each paragraph cites, e.g. 'The Ministry of Healing, 349', 'Review and Herald, June 10, 1902', 'Manuscript 12, 1894'. The exact citation is matched first; if none, any source note containing all its words and its numbers as written ('7:14' is volume 7, page 14, never 5:146). Shows where a passage was reprinted. A source printed at the end of the paragraph itself ('...—Testimonies for the Church 7:14 (1902).') counts too. A book code with a page, such as '7T 14' or 'MH 349', is read as its title.
 
 | Parameter | Type | Required | Meaning |
 |---|---|---|---|

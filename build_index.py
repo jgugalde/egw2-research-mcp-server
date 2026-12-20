@@ -557,6 +557,102 @@ def parse_embedded(w, blocks, writer, wid):
 
 
 # ---------------------------------------------------------------- one work
+# ---------------------------------------------------------------- sources printed in the text
+# Compilations often print the source at the end of the paragraph itself, after a dash:
+# "...the steady tread of the events.—Testimonies for the Church 7:14 (1902)." The EPUB then has
+# no separate source note, so the trailing citation is taken as the paragraph's source.
+SRC_TAIL_RE = re.compile(r"(?:\u2014|--)\s*([^\u2014]{3,220}?)[\s.]*$")
+SRC_HEADS_FIXED = [
+    "Letter", "Lt", "Manuscript", "Ms", "MS", "Testimonies", "Testimony", "Selected Messages",
+    "Manuscript Releases", "Unpublished Testimonies", "Special Testimonies", "The S.D.A. Bible Commentary",
+    "S.D.A. Bible Commentary", "SDA Bible Commentary", "The SDA Bible Commentary",
+    "The Seventh-day Adventist Bible Commentary", "Seventh-day Adventist Bible Commentary",
+    "Review and Herald", "The Review and Herald", "Advent Review", "Signs of the Times",
+    "The Signs of the Times", "Youth's Instructor", "The Youth's Instructor", "Bible Echo", "The Bible Echo",
+    "General Conference Bulletin", "General Conference Daily Bulletin", "The General Conference Bulletin",
+    "Pacific Union Recorder", "Australasian Union Conference Record", "Union Conference Record",
+    "Southern Watchman", "The Southern Watchman", "Health Reformer", "The Health Reformer",
+    "Medical Missionary", "The Medical Missionary", "Christian Educator", "The Christian Educator",
+    "Gospel Herald", "The Gospel Herald", "Atlantic Union Gleaner", "Lake Union Herald", "Present Truth",
+    "The Present Truth", "Sermons and Talks", "Diary", "Spalding and Magan", "Notebook Leaflets",
+    "The Paulson Collection", "Paulson Collection", "Life Sketches", "Historical Sketches", "Spiritual Gifts",
+    "Spirit of Prophecy", "The Spirit of Prophecy", "Testimonies to Ministers", "Ellen G. White Letter",
+    "Ellen G. White Manuscript", "Pamphlet", "Special Instruction", "The Watchman", "Indiana Reporter",
+    "Kansas Worker", "Southern Review", "Northern Union Reporter", "Canadian Union Messenger",
+    "Pacific Health Journal", "Good Health", "Life and Health", "The Church Officers' Gazette",
+    "How to Live", "Mount of Blessing", "Thoughts From the Mount of Blessing", "Counsels to Teachers",
+    "Counsels to Editors", "Sabbath-School Worker", "The Sabbath-School Worker", "Unpub.", "Unpublished",
+    "R. & H.", "R. and H.", "R. & H", "Review", "Signs", "Y. I.", "P.C.", "Paulson", "\u201cTestimony",
+    "Redemption", "Educational Messenger", "The Educational Messenger", "Bible Training School",
+    "Christian Education", "Special Testimonies to Ministers", "General Conference Daily Bulletin",
+    "Australasian) Union Conference Record",
+]
+SRC_HEADS = set()
+SRC_HEADS_SORTED = []
+SRC_CODES = set()
+BIBLE_HEAD_RE = None
+
+
+def setup_inline_sources(catalog):
+    """Book titles and codes from works.json that a printed source can start with."""
+    global BIBLE_HEAD_RE
+    heads = set(SRC_HEADS_FIXED)
+    for e in catalog:
+        if e.get("library") != "EGW":
+            continue
+        t = e.get("title") or ""
+        t = re.sub(r"\s*\[[^\]]*\]", "", t)
+        t = re.sub(r"\s*\((?:\d{4}|c\. ?\d{4})[^)]*\)", "", t).strip()
+        t = t.replace("\u2019", "'")
+        if len(t) >= 4:
+            heads.add(t)
+            if t.startswith("The "):
+                heads.add(t[4:])
+            else:
+                heads.add("The " + t)
+            heads.add(re.sub(r",? vol(?:ume)?\.? .*$", "", t, flags=re.I))
+        if e.get("code") and re.search(r"[A-Za-z]", e["code"]):
+            SRC_CODES.add(e["code"])
+    SRC_HEADS.clear()
+    SRC_HEADS.update(h.lower() for h in heads if len(h) >= 4 or h in ("Lt", "Ms", "MS"))
+    SRC_HEADS_SORTED[:] = sorted(SRC_HEADS, key=len, reverse=True)
+    names = sorted({n for _, al in BOOKS for n in al}, key=len, reverse=True)
+    BIBLE_HEAD_RE = re.compile(r"^(?:See |Compare |Cf\. )?(?:%s)\.? \d" % "|".join(re.escape(n) for n in names))
+
+
+def inline_source(text):
+    """The source printed after a dash at the end of a paragraph, or None."""
+    if "\u2014" not in text and "--" not in text:
+        return None
+    m = SRC_TAIL_RE.search(text)
+    if not m:
+        return None
+    tail = m.group(1).strip()
+    if tail.startswith("(") and tail.endswith(")"):
+        tail = tail[1:-1].strip()
+    tail = tail.rstrip(" .")
+    if not re.search(r"\d", tail) or len(tail) > 200:
+        return None
+    if tail.count("(") != tail.count(")") or tail.count("[") != tail.count("]"):
+        return None
+    norm = tail.replace("\u2019", "'")
+    norm = re.sub(r"^(?:1[89]\d\d|19\d\d), ", "", norm)      # "1904, Testimonies for the Church 8:174"
+    norm = norm.lstrip("[(")                                 # "[Christian Temperance ..., 41] Counsels on Health, 107"
+    norm = re.sub(r"^From ", "", norm)                       # "From The Review and Herald, August 21, 1894"
+    if not norm[:1].isupper() and not norm[:1].isdigit() and not norm.startswith("\u201c"):
+        return None
+    if BIBLE_HEAD_RE is not None and BIBLE_HEAD_RE.match(norm):
+        return None
+    cm = re.match(r"^(\d?[A-Za-z][A-Za-z0-9]{0,6}),? \d", norm)
+    if cm and cm.group(1) in SRC_CODES:
+        return tail
+    low = norm.lower()
+    for h in SRC_HEADS_SORTED:
+        if low.startswith(h) and (len(low) == len(h) or h.endswith(".") or low[len(h)] in " ,.:;\u201d\"]"):
+            return tail
+    return None
+
+
 def parse_work(w, path, writer, wid, warn):
     z = zipfile.ZipFile(path)
     spine, page_ids = epub_spine(z)
@@ -715,7 +811,8 @@ def parse_work(w, path, writer, wid, warn):
             if has_pages:
                 plabel = it["page"]
                 pg = int(plabel) if plabel.isdigit() else None
-        src = ("cls=%s" % it["cls"]) if DEBUG_CLS else it["src"]
+        src = ("cls=%s" % it["cls"]) if DEBUG_CLS else \
+            (it["src"] or (inline_source(it["text"]) if egw_lib and it["main"] else None))
         writer.add(wid, seq, ref, rcode, pg, plabel, para, it["pdate"], it["heading"], it["sub"],
                    it["main"], None, it["text"], src)
     return sum(1 for it in items if it["numbered"]), has_pages
@@ -910,6 +1007,7 @@ def main(argv):
     if "--out" in argv:
         out = argv[argv.index("--out") + 1]
     cat = json.load(open(os.path.join(HERE, "works.json"), encoding="utf8"))
+    setup_inline_sources(cat)
     tmp = out + ".new"
     w = Writer(tmp)
     warn, t0 = [], time.time()

@@ -122,10 +122,16 @@ of searches unless `include_editorial` is set.
 
 Chapter and book endnotes are the sources of compilation paragraphs. Each is
 matched to the paragraph whose note marker points to it, by its `id`, and
-kept in the `source` column: 15,764 paragraphs carry one. `egw2_from_source`
-searches that column: first for the citation as written (punctuation and a
-leading "The" ignored), then, if nothing matches, for all the words anywhere
-in the source notes.
+kept in the `source` column. Many compilations print the source inside the
+paragraph instead, after a dash at its end ("...—Testimonies for the Church
+7:14 (1902)."). `build_index.py` takes such a trailing citation as the
+source when it starts with an Ellen White title or code, a letter or
+manuscript number or a periodical, and is not a Bible reference: about
+28,000 paragraphs, beside the 15,764 with notes. `egw2_from_source` searches
+the column: first for the citation as written (punctuation and a leading
+"The" ignored; a book code with a page, "7T 14" or "MH 349", is read as its
+title), then, if nothing matches, for notes with all the words and every
+number whole, colon kept, so "7:14" never matches "5:146".
 
 ## 6. Bible citations and Webster
 
