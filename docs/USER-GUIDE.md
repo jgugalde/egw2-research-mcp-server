@@ -1,6 +1,6 @@
 # EGW2 Research connector: user guide
 
-For version 2.2.0. Tool parameters are in [TOOLS.md](TOOLS.md), the build and reference rules in [HOW-IT-WORKS.md](HOW-IT-WORKS.md), and a one-page summary in [QUICK-REFERENCE.md](QUICK-REFERENCE.md).
+For version 2.3.0. Tool parameters are in [TOOLS.md](TOOLS.md), the build and reference rules in [HOW-IT-WORKS.md](HOW-IT-WORKS.md), and a one-page summary in [QUICK-REFERENCE.md](QUICK-REFERENCE.md).
 
 ## What the connector is
 

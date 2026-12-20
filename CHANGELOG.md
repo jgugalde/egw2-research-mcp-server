@@ -1,5 +1,37 @@
 # Changelog
 
+## 2.3.0 — 2026-12-20
+
+Fixes for the differences found comparing this index with egw-research.
+
+- **Webster's 1828, A to Z.** `webster_from_cdrom.py` copies the CD-ROM's whole
+  dictionary (70,568 entries) from the egw-research index to
+  `data/webster1828.jsonl.gz`; `build_index.py` loads it in place of the
+  EPUB, which ends at EXISTENCE (22,927 entries). Without it the index is as
+  before, and `egw2_define` says when a word after E is missing for that reason.
+- **Sources printed in the text.** A citation after a dash at the end of a
+  paragraph ("...—Testimonies for the Church 7:14 (1902).") is now the
+  paragraph's source when it starts with an Ellen White title or code, a
+  letter or manuscript number or a periodical, and is not a Bible reference:
+  28,000 more paragraphs in 140 works (Evangelism, Last Day Events, Mind,
+  Character, and Personality, the Manuscript Releases ...), beside the
+  15,764 with source notes.
+- **`egw2_from_source`.** The fallback keeps numbers whole, colon and all:
+  "7:14" finds "7:14 (1902)" and "7:14, 15" but no longer "5:146, 147" or
+  "Dec. 7, 14". A book code with a page is read as its title ("7T 14" ->
+  "Testimonies for the Church 7:14", "MH 349" -> "The Ministry of Healing,
+  349"). Typographic and plain apostrophes match each other.
+- **`works.json`.** Publication years for the 31 Ellen White books that had
+  none (from the White Estate's title pages and the books' forewords), so
+  year filters and chronological order include them. Modern adaptations
+  (Humble Hero, Love Under Fire, Steps to Jesus, True Education ...),
+  condensations (From Eternity Past, From Here to Forever ...) and the
+  devotionals with inclusive wording (Homeward Bound, From the Heart) say so
+  in brackets after their title, as their forewords do. *A Call to Stand
+  Apart* is two works: `AC` is the paraphrase in today's language and `CSA`
+  Ellen White's original wording; their titles now say which is which.
+- Tests: `tests/test_tools.py` 154 checks.
+
 ## 2.2.0 — 2026-12-20
 
 Nine more Ellen White books, found missing by comparing `data/` with the
