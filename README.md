@@ -45,7 +45,7 @@ Searches cover Ellen White's writings unless you name another library, so the
 Pioneers appear only when you ask for them (`library: "APL"`, "pioneers", or
 `all`).
 
-Plus 114,227 Bible citations (for `egw2_scripture`) and Webster's 1828
+Plus 114,246 Bible citations (for `egw2_scripture`) and Webster's 1828
 Dictionary, **A to E only** (the White Estate's EPUB ends at EXISTENCE).
 
 ## Tools
@@ -159,7 +159,7 @@ and an MCP client such as [Claude Desktop](https://claude.ai/download).
 
 ```
 python tests/check_index.py        # integrity of egw2.sqlite
-python tests/test_tools.py         # 137 checks over stdio: protocol, every tool, every reference format
+python tests/test_tools.py         # 140 checks over stdio: protocol, every tool, every reference format
 python tests/test_quick.py         # 20 quick end-to-end checks
 python tests/test_performance.py   # worst-case timings
 python tests/compare_with_cdrom.py egw2.sqlite ../egw-research-mcp-server/egw.sqlite

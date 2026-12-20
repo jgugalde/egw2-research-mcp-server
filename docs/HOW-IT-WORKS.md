@@ -130,9 +130,29 @@ in the source notes.
 
 Bible references written as book chapter:verse ("John 3:16", "Isaiah 58:13,
 14", "Rev. 14:6-12") are detected in every paragraph by the same code as in
-egw-research and stored in the `scripture` table: 114,227 citations, 62,594
-of them in the Pioneers. Misprints with chapter or verse 0 ("Rev. 0:1") are
-dropped.
+egw-research and stored in the `scripture` table: 114,246 citations, 62,599
+of them in the Pioneers.
+
+Each citation is checked against the number of verses in its chapter (KJV
+versification, built into `build_index.py`), which settles how the printed
+digits are read:
+
+| As printed | Indexed as | Why |
+|---|---|---|
+| `Ex. 20:18, 241` | Exodus 20:18 | a verse list stops at the chapter's last verse; 241 is a page or note number |
+| `Ex. 20:18-241` | Exodus 20:18-24 | a footnote digit stuck to the end of a range |
+| `2 Kings 6:24-720` | 2 Kings 6:24-33 and 7:1-20 | a range into the next chapter whose colon was lost |
+| `John 19:3414` | John 19:34 | footnote 14 run into the verse (three or more digits) |
+| `Matthew 28:99` | Matthew 28:9 | the same with two digits, only in *The Cross and its Shadow* (CIS), which prints its notes that way |
+
+Four misprints in the Pioneers are corrected by hand in `SCRIPTURE_FIXES`, with
+the evidence for each: `Rev. 0:1` (SSP 101.2) is Revelation 5:1, `Joel 3:0=16`
+(ARSH 824.2) is Joel 3:9-16, `Rom. 13:0` (AMS 27.10) is Romans 13:9 as Jones
+printed the same sentence in *The Two Laws* (TTL 1.13), and `Heb. 9:0` (SITI
+441.17) is Hebrews 9:9. Only the citation index uses a correction: the text
+stays as printed. 316 citations name a chapter or a first verse that does not
+exist ("Jer. 16:48" for Ezekiel, "Ps. 36:16" for Psalm 37:16); they are the
+authors' own slips, kept as printed, and match no search.
 
 Webster's 1828 Dictionary (`en_NWAD.epub`) has one entry per heading; the
 headword is split from its definition. The White Estate's EPUB ends at
@@ -237,6 +257,6 @@ effect at the next start. Results are cut at 60,000 characters. Set
   page, paragraph number, author, headings and editorial flag. All 542,456
   match; the only change is one stray form feed in *American Sentinel*, which
   becomes a space.
-- **The test suites** in `tests/`: integrity of the index, 137 checks of
+- **The test suites** in `tests/`: integrity of the index, 140 checks of
   every tool over stdio, and worst-case timings (every call under 3 seconds,
 most well under 1).

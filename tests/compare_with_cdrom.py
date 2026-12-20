@@ -21,10 +21,10 @@ rows=[]
 tot=[0,0,0]
 for code,lib,cb in new.execute("SELECT code,library,cited_by FROM works"):
     if only and code not in only: continue
-    if cb=="paragraph": continue
+    if cb in ("paragraph", "embedded"): continue   # the Pioneers: tests/compare_apl.py
     o=[x for x in old.execute("SELECT ref,text,main FROM paras p JOIN works w ON w.id=p.work_id WHERE p.ref_code=? AND w.library=? AND p.ref IS NOT NULL",(code,lib)).fetchall() if "\u00b6" not in x[0]]
     if not o: continue
-    nw={r:t for r,t in new.execute("SELECT ref,text FROM paras WHERE ref_code=?",(code,))}
+    nw={r:t for r,t in new.execute("SELECT p.ref,p.text FROM paras p JOIN works w ON w.id=p.work_id WHERE p.ref_code=? AND w.library=?",(code,lib))}
     ok=miss=bad=0; ex=[]
     for r,t,m in o:
         r2=r

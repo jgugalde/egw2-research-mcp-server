@@ -1,5 +1,29 @@
 # Changelog
 
+## 2.1.1 — 2026-12-19
+
+Bible citations (`build_index.py`):
+- The four misprinted citations in the Pioneers that 2.1.0 dropped are now
+  indexed as meant (`SCRIPTURE_FIXES`): Revelation 5:1 (SSP 101.2), Joel 3:9-16
+  (ARSH 824.2), Romans 13:9 (AMS 27.10) and Hebrews 9:9 (SITI 441.17).
+- Citations are checked against the verses in each chapter. A verse list no
+  longer takes a following page or note number as a verse ("Ex. 20:18, 241"),
+  a range drops a stuck-on footnote digit or ends with its chapter, a range
+  into the next chapter with its colon lost is split ("2 Kings 6:24-720" =
+  6:24-7:20), and a footnote number run into a verse is removed ("John
+  19:3414"). Before, 412 citations ran past their chapter's last verse and
+  showed up for verses they never cited; now none do, and 480 citations that
+  pointed at no verse now point at the right one.
+- 114,246 citations in all, 62,599 in the Pioneers (the CD-ROM index has
+  62,598). 316 authors' slips that name no real verse are kept as printed.
+
+EPUBs (`apl2epub.py`): characters XML forbids are written as spaces, so every
+Pioneer EPUB is valid XML (`apl_AMS.epub` had one form feed).
+
+Tests: `tests/check_index.py` checks citation ranges and the four corrections;
+`tests/test_tools.py` 140 checks; `tests/compare_with_cdrom.py` leaves the
+Pioneers to `tests/compare_apl.py`.
+
 ## 2.1.0 — 2026-12-19
 
 The Words of the Adventist Pioneers are now in the index.
@@ -15,7 +39,7 @@ The Words of the Adventist Pioneers are now in the index.
   stray form feed in *American Sentinel* becomes a space. Missing Pioneer
   EPUBs are reported in one line, and the index builds without them.
 - Bible citations with chapter or verse 0 (misprints such as "Rev. 0:1") are
-  dropped. 114,227 citations in all, 62,594 of them in the Pioneers.
+  dropped. 114,227 citations in all, 62,594 of them in the Pioneers (see 2.1.1).
 - `server.py` 2.1.0: library `APL` (also "pioneers") in every tool;
   `egw2_get` and `egw2_context` read the CD-ROM's references
   (`1846 ORLC, LOM 36.1`, `November 6, 1856 UrSe, ARSH 4.1-3`,

@@ -1,6 +1,6 @@
 # EGW2 Research connector: user guide
 
-For version 2.1.0. Tool parameters are in [TOOLS.md](TOOLS.md), the build and reference rules in [HOW-IT-WORKS.md](HOW-IT-WORKS.md), and a one-page summary in [QUICK-REFERENCE.md](QUICK-REFERENCE.md).
+For version 2.1.1. Tool parameters are in [TOOLS.md](TOOLS.md), the build and reference rules in [HOW-IT-WORKS.md](HOW-IT-WORKS.md), and a one-page summary in [QUICK-REFERENCE.md](QUICK-REFERENCE.md).
 
 ## What the connector is
 
@@ -313,7 +313,7 @@ They are made from the CD-ROM connector’s index, so make them again only if yo
 
 ```
 python tests\check_index.py       integrity of the index
-python tests\test_tools.py        137 checks of every tool
+python tests\test_tools.py        140 checks of every tool
 python tests\test_performance.py  worst-case speed
 python tests\compare_with_cdrom.py egw2.sqlite ..\egw-research-mcp-server\egw.sqlite
 python tests\compare_apl.py ..\egw-research-mcp-server\egw.sqlite   the Pioneers, paragraph by paragraph

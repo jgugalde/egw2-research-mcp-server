@@ -30,8 +30,12 @@ CONTAINER = """<?xml version="1.0"?>
 </container>"""
 
 
+XML_BAD = re.compile("[\x00-\x08\x0b\x0c\x0e-\x1f\ufffe\uffff]")   # not allowed in XML 1.0
+
+
 def esc(s):
-    return html.escape(s or "", quote=True)
+    """Escape for XHTML; characters XML forbids (one form feed in AMS) become spaces."""
+    return html.escape(XML_BAD.sub(" ", s or ""), quote=True)
 
 
 def safe_name(code):

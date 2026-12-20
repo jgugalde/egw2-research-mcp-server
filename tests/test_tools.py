@@ -183,6 +183,12 @@ has("outline pioneer periodical", s.tool("egw2_outline", work="ARSH", year=1856,
 has("context pioneer", s.tool("egw2_context", ref="1846 ORLC, LOM 36.2", before=1, after=1),
     "\u25b6 {1846 ORLC, LOM 36.2}", "{1846 ORLC, LOM 36.1}")
 has("scripture in pioneers", s.tool("egw2_scripture", reference="Daniel 8:14", library="APL", limit=3), "{")
+has("misprinted citation indexed as meant (Rev. 0:1 -> 5:1)",
+    s.tool("egw2_scripture", reference="Revelation 5:1", library="APL", full_text=False, limit=100), "SSP 101.2")
+has("misprinted citation indexed as meant (Joel 3:0=16 -> 3:9-16)",
+    s.tool("egw2_scripture", reference="Joel 3:12", library="APL", full_text=False, limit=100), "ARSH 824.2")
+has("range across chapters with its colon lost (2 Kings 6:24-720 = 6:24-7:20)",
+    s.tool("egw2_scripture", reference="2 Kings 7:16", library="HIST", full_text=False, limit=100), "BHOTV6 p. 153")
 has("about lists the pioneers", s.tool("egw2_about"), "Words of the Adventist Pioneers (library=APL)")
 
 # ------------------------------------------------------------------ other tools

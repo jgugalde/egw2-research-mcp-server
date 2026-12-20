@@ -26,7 +26,7 @@ def call(method, params):
 call("initialize", {"protocolVersion": "2025-06-18"})
 print("start-up and initialize: %.2f s" % (time.time() - t0))
 CASES = [
-    ("first tool call (opens the 450 MB index)", "egw2_about", {}),
+    ("first tool call (opens the index)", "egw2_about", {}),
     ("search a very common word", "egw2_search", {"query": "the", "limit": 100}),
     ("search common word, every library, by date", "egw2_search", {"query": "God", "library": "all",
                                                                     "sort": "chronological", "limit": 100}),

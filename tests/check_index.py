@@ -73,6 +73,20 @@ check("scripture rows pointing at missing paragraphs",
 check("scripture rows with impossible verses (v2<v1 or 0)",
       "SELECT para_id, book, chapter, v1, v2 FROM scripture WHERE v2<v1 OR v1<1 OR chapter<1")
 check("works without library or section", "SELECT code FROM works WHERE library IS NULL OR section IS NULL")
+sys.path.insert(0, HERE)
+sys.dont_write_bytecode = True
+from build_index import last_verse, SCRIPTURE_FIXES   # noqa: E402
+db.create_function("LASTV", 2, last_verse, deterministic=True)
+check("Bible citations whose range runs past the chapter's last verse",
+      "SELECT p.ref, s.book, s.chapter, s.v1, s.v2 FROM scripture s JOIN paras p ON p.id=s.para_id "
+      "WHERE LASTV(s.book, s.chapter) IS NOT NULL AND s.v1 <= LASTV(s.book, s.chapter) AND s.v2 > LASTV(s.book, s.chapter)")
+check("misprinted citations corrected (SCRIPTURE_FIXES) that are not in the index",
+      "SELECT ref FROM paras WHERE ref IN (%s) AND id NOT IN (SELECT para_id FROM scripture s WHERE "
+      "(s.book, s.chapter, s.v1) IN (('Revelation',5,1),('Joel',3,9),('Romans',13,9),('Hebrews',9,9)))"
+      % ",".join("'%s'" % r for r in SCRIPTURE_FIXES))
+check("(info) citations left as printed: a chapter or first verse that does not exist (the author's slip)",
+      "SELECT p.ref FROM scripture s JOIN paras p ON p.id=s.para_id "
+      "WHERE LASTV(s.book, s.chapter) IS NULL OR s.v1 > LASTV(s.book, s.chapter)", expect_zero=False, show=0)
 check("(info) note numbers left in text (e.g. 'Live.588 H')",
       "SELECT ref, text FROM paras WHERE source IS NOT NULL AND text REGEXP '[a-z][.,;”][0-9]{1,3}( |$)'",
       expect_zero=False, show=0)
