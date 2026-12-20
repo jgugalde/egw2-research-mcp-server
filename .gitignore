@@ -1,0 +1,18 @@
+# The books and the index you build from them: personal-use licence, never commit
+data/*
+!data/README.md
+*.sqlite
+*.sqlite.new
+*.sqlite-journal
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,323 @@
+# EGW2 Research connector: user guide
+
+For version 2.0.0. Tool parameters are in [TOOLS.md](TOOLS.md), the build and reference rules in [HOW-IT-WORKS.md](HOW-IT-WORKS.md), and a one-page summary in [QUICK-REFERENCE.md](QUICK-REFERENCE.md).
+
+## What the connector is
+
+EGW2 Research lets Claude search, read and quote Ellen G. White’s writings as the White Estate publishes them today on egwwritings.org. It runs on your own computer from 642 EPUB books and sends nothing over the network.
+
+It is the companion of the **egw-research** connector ([egw-research-mcp-server](https://github.com/jgugalde/egw-research-mcp-server)), which is built from the EGW Research 2008 CD-ROM. Both can run at once: the new tools are named `egw2_…`, the old ones `egw_…`.
+
+| Library | Code | What it holds | Paragraphs |
+| --- | --- | --- | --- |
+| Ellen G. White writings | `EGW` | Books, 67 periodicals, pamphlets, the original Testimony pamphlets, Manuscript Releases, collections, modern adaptations | 306,515 |
+| Biography | `BIO` | A. L. White’s six volumes, *Woman of Vision*, *EGW in Europe* | 21,772 |
+| Reference works | `REF` | *Messenger of the Lord*, *Ellen G. White and Her Critics* and others | 22,081 |
+| Research documents | `DOC` | White Estate papers on the sanctuary, 1888, tithe, the shut door and more | 16,250 |
+| Stories | `STOR` | Stories about Ellen White | 4,337 |
+| Study guides | `SG` | Study guides to 29 of her books | 12,081 |
+| Historical works | `HIST` | D’Aubigné, Edersheim, Foxe, Luther, Wylie | 22,729 |
+
+Searches cover the `EGW` library unless you ask for another. The index also has Webster’s 1828 Dictionary for the letters A to E.
+
+**Which connector to use**
+
+| You want | Use |
+| --- | --- |
+| The current White Estate editions, books published after 2008, study guides | EGW2 (`egw2_…`) |
+| Where a compilation paragraph came from, or where a passage was reprinted | EGW2 (`egw2_from_source`) |
+| The Adventist Pioneers (James White, Bates, Andrews, Uriah Smith …) | egw-research (`egw_…`) |
+| The Topical Index, the Scripture Index, the Bibliography | egw-research |
+| Webster’s 1828 for words after E | egw-research (`egw_define`) |
+
+## Getting started
+
+You don’t call the tools yourself: ask Claude in plain words, and it picks the tool. Naming the connector (“using EGW2”) makes sure Claude uses this one rather than the CD-ROM connector.
+
+Good first questions:
+
+- “Using EGW2, what does the index contain?” (runs `egw2_about`; a quick check that the connector is running)
+- “Using EGW2, find where Ellen White uses the phrase *righteousness by faith*.”
+- “Give me the exact text of AH 21.3 and where it was first published.”
+- “Show RH, February 27, 1866 par. 1 with the paragraphs around it.”
+- “Which compilations reprint *The Ministry of Healing*, page 349?”
+- “How often does she use *health reform* in the Review and Herald, by decade?”
+
+Tips that make answers better:
+
+- **Ask for references.** Every paragraph comes back with its reference in braces, such as {AH 21.3}. Ask Claude to quote only text the tool returned and to give that reference.
+- **Name the library when it isn’t Ellen White’s own writing:** “in the biography”, “in the research documents”, “in the historical works”, or “in all libraries”.
+- **Narrow early.** A book code (“in *Steps to Christ*”), a collection (“in the periodicals”) or a year range turns thousands of hits into a few dozen.
+- **Ask for whole paragraphs** when you want to read rather than scan; searches show short snippets unless you do.
+
+## Searching
+
+`egw2_search` finds paragraphs by their words and returns each with its reference, its place in the book and, for compilations, its original source. Results come 20 at a time (up to 100), best match first.
+
+**How words are matched**
+
+| Mode | Finds | Example request | Example result |
+| --- | --- | --- | --- |
+| all words (default) | Paragraphs containing every word, in any order | “Waldenses Piedmont in the historical works” | 40 paragraphs, e.g. {FBOM 61.3} |
+| phrase | The exact words in order | “the phrase *righteousness by faith*” | 56 paragraphs |
+| any word | Paragraphs with at least one of the words | “sanctify or justify” |  |
+| near | All the words within a set distance | “*faith* within 5 words of *obedience*” |  |
+| prefix `*` | Every word starting with it | “*sanctif\** in Steps to Christ” | sanctify, sanctified, sanctifying: {SC 101.2}, {SC 78.2} |
+| advanced | SQLite FTS5 syntax, e.g. `faith NOT works` |  |  |
+
+Accents and capital letters don’t matter: *Aubigne* finds *D’Aubigné*. A phrase in quotation marks inside an ordinary search is kept together: `"the third angel" Sabbath`.
+
+**Narrowing a search**
+
+| Filter | What it does | Example |
+| --- | --- | --- |
+| Library | Which library: `EGW` (default), `BIO`, `REF`, `DOC`, `STOR`, `SG`, `HIST`, or `all`; several with commas | “in the biography”, `library=EGW,HIST` |
+| Works | Only these book codes | “in DA and GC” |
+| Collection | `BOOKS`, `PERIODICALS`, `PAMPHLETS`, `MANUSCRIPT RELEASES`, `MISCELLANEOUS COLLECTIONS` and the other libraries’ collections | “only in the periodicals” |
+| Years | Issue year for periodicals, otherwise the book’s publication year | “from 1888 to 1890” |
+| Editorial text | Forewords, prefaces and compilers’ notes are left out unless you ask | “include editorial text” |
+
+**Order and paging**
+
+- *relevance* (default): the best matches first.
+- *chronological*: oldest first, by issue date or publication year. “*health reform* in the Review, oldest first” starts at {RH, February 20, 1866 par. 20}.
+- *canonical*: in book order, as the paragraphs stand in each work.
+- Ask for “the next 20” (or “results 41 to 60”) to page on; the result says when there are more.
+
+One thing to know about years: compilations carry their compilation year, not the year she wrote each passage. *The Adventist Home* counts as 1952 even where a paragraph comes from 1875.
+
+## Looking up references
+
+`egw2_get` returns the exact text for a reference, which makes it the tool for checking a quotation before you use it. Write references the way they are printed; braces, capital letters and dashes don’t matter.
+
+| You write | You get |
+| --- | --- |
+| `AH 21.3` | One paragraph: page 21, paragraph 3 |
+| `{AH 21.3}` | The same; braces copied from a citation are fine |
+| `AH 21.2-4` | Paragraphs 2 to 4 of page 21 |
+| `AH 21` | The whole page |
+| `SC 57-58` | Pages 57 and 58 |
+| `SC 57.2-58.1` | From one paragraph to another, across pages |
+| `DA 281-3` | Index shorthand for pages 281 to 283 |
+| `DA 123:2`, `da 123.2` | A colon or lower case works too |
+| `ApM iii.2` | Roman-numbered front pages (marked editorial when not her text) |
+| `1MR 45.1`, `3T 296.1`, `1BIO 52.3` | Volume numbers are part of the code |
+| `RH, November 21, 1907 par. 3` | A periodical paragraph, as printed |
+| `RH Nov. 21, 1907 par. 3` | The same with a short month; “par” with or without the dot |
+| `RH Nov 21 1907` | The whole issue |
+| `RH, November 21, 1907 par. 2-3` | A range within an issue |
+| `ST 1893-01-02 par 1` | A periodical by ISO date |
+| `IRI ¶1` | The few works without printed pages are numbered by paragraph |
+| `PP 317, 320-1; 3T 296` | A Topical-Index style list: several pages and works at once |
+
+Separate several references with semicolons. A reference that doesn’t exist comes back as “not found”, so a wrong or misremembered citation shows up at once.
+
+**What a result shows**
+
+```
+{AH 21.3} — The Adventist Home (1952) · Chapter 2—Fundamentals of True Homemaking
+Clean, Neat, Orderly—Cleanliness, neatness, and order are indispensable ...
+   Source: The Signs of the Times, August 5, 1875.
+```
+
+- the reference, in braces
+- the work, its year and the chapter (for periodicals, the issue date and article title)
+- the author, for works not by Ellen White (“White, Arthur L.”, “Foxe, John”)
+- the source line, when a compilation names where the paragraph first appeared
+- *\[editorial / not EGW text\]* on prefaces, forewords and compilers’ notes
+
+A very long answer stops at about 60,000 characters with a note; ask for a smaller range to continue.
+
+## Reading in context and whole works
+
+Four tools help you read rather than search. Claude chooses among them when you ask in plain words.
+
+| Tool | Ask for | Example |
+| --- | --- | --- |
+| `egw2_context` | The paragraphs before and after a reference, to read a quotation in its setting. The paragraph asked for is marked ▶. Default 3 each side, up to 40. | “Show SC 57.2 with two paragraphs either side.” |
+| `egw2_read` | A work read in order: from a chapter or article heading, from a reference, or from the start. 25 paragraphs at a time, up to 80; each answer ends with how to continue. | “Read the chapter *Faith and Acceptance* in Steps to Christ.” |
+| `egw2_outline` | A book’s chapters, or a periodical’s articles, each with the reference it starts at. Filter by year (periodicals) or by words in the heading. | “Which chapter of DA is about Gethsemane?” → Chapter 74, starting {DA 685.1} |
+| `egw2_list_works` | Works and their codes, grouped by library and collection; search by title, code or author. | “List the works with *Testimonies* in the title.” → 45 works, from 1T to SpTB16 |
+
+Useful combinations:
+
+- **Find, then read around it:** search for a phrase, then ask for the context of the best hit.
+- **Browse a periodical year:** “Outline the Review and Herald for 1888” lists its 49 articles with their first references; then read any one by its title.
+- **Find a book’s code:** ask for the list of works matching a title or author (“works by Wylie” lists HOPV1 to HOPV3 and HOW). Codes are the White Estate’s own, as on egwwritings.org.
+
+The original *Testimony for the Church* pamphlets (T01 to T33) are listed under Pamphlets with the title “Testimony for the Church — No. 1” and so on.
+
+## Sources and reprints
+
+Compilations such as *The Adventist Home* and *Child Guidance* end each passage with the place it was first published. The connector keeps that note with the paragraph, so every result from those books shows its source: 15,764 paragraphs carry one.
+
+`egw2_from_source` works the other way round: give it an original and it lists every compilation paragraph drawn from it.
+
+| Ask | Finds |
+| --- | --- |
+| “Which paragraphs come from *The Ministry of Healing*, page 349?” | {AH 15.1} and {MOL 367.7} |
+| “What was reprinted from the Review and Herald of July 9, 1901?” | 8 paragraphs: 3 in AH, 5 in CG |
+| “What comes from Signs of the Times, August 5, 1875?” | {AH 21.3}, {CG 171.2}, {CG 563.3} |
+| “…only in Child Guidance” | the same search limited to CG |
+
+How it matches:
+
+- **The citation as written comes first.** Punctuation and a leading “The” don’t matter, so “Ministry of Healing 349” finds “The Ministry of Healing, 349.”. August 5, 1875 does not match August 19, 1875.
+- **If no source has that exact citation,** it falls back to any source note containing all your words, and says so at the top of the result. That catches citations written differently (“Review Herald 1901 July”), at the cost of some loose matches.
+
+Two limits:
+
+- Only sources printed as *notes* are covered. Where a book prints the source inside the text, as the Manuscript Releases do (“…—Letter 86, 1906, pp. 1, 2, 4”), use an ordinary search for the letter or manuscript number instead.
+- Reference works and research papers use the same notes for their own footnotes, so their “sources” may be secondary works rather than Ellen White originals.
+
+## Bible passages, word counts and Webster 1828
+
+**Bible passages: `egw2_scripture`**
+
+Finds every paragraph that cites a passage by chapter and verse, such as “Daniel 8:14” (82 paragraphs, starting in *Testimonies* vol. 1). It accepts:
+
+- a verse or range: `John 3:16`, `Rev 14:6-12`
+- a whole chapter: `Daniel 8`
+- short and Roman forms: `Jn 3:16`, `I John 4:8`
+
+Ask for “oldest first” to see the passage through her life, for “just the references” to get a compact list, or name another library (“in the research documents”). It finds only paragraphs that print the reference; a paragraph that discusses the verse without citing it won’t appear. For every page where she comments on a passage, cited or not, use the CD-ROM connector’s Scripture Index (`egw_scripture`).
+
+**Word counts: `egw2_count`**
+
+Shows how often a word or phrase occurs, by work and by collection, and by decade on request. *Health reform* as a phrase: 2,079 paragraphs in 181 works, led by *Testimony Studies on Diet and Foods* (276) and *Counsels on Diet and Foods* (237).
+
+Read the decades with care. Periodicals count by issue date, but a compilation counts by its compilation year: most of the 393 hits for the 1920s are compilations of earlier writing. For when she actually wrote about something, limit the count to the periodicals or to the books published in her lifetime.
+
+**Webster 1828: `egw2_define`**
+
+Gives Noah Webster’s 1828 definition: the sense a word had in her day. *Conversation*, for instance, is first “general course of manners; behavior; deportment”, the sense of Philippians 1:27. You can also search inside definitions (“words defined as *deportment*”).
+
+The White Estate’s EPUB of the dictionary stops at *EXISTENCE*, so this covers A to E only. For any later word, use the CD-ROM connector’s `egw_define`.
+
+## Using it with egw-research and BibleWorks
+
+All three connectors run together in Claude Desktop, so one question can draw on all of them. Say which you want when it matters (“in EGW2”, “in the CD-ROM index”, “in BibleWorks”); otherwise Claude chooses.
+
+| Connector | Tools | Best for |
+| --- | --- | --- |
+| EGW2 Research | `egw2_…` | Ellen White as published today: current editions and references, post-2008 books, study guides, sources of compilation paragraphs |
+| egw-research | `egw_…` | The 2008 CD-ROM: the Adventist Pioneers, the Topical and Scripture Indexes, the Bibliography, the full Webster 1828 |
+| BibleWorks | `bw_…` | The Bible text in its versions, Greek and Hebrew, morphology |
+
+Workflows that use them together:
+
+1. **Check a citation against both editions.** “Get DA 123.2 from EGW2 and from the CD-ROM index and tell me if the text differs.” Most references agree; where the White Estate has re-edited a book, you’ll see it.
+2. **Topic study.** Use the CD-ROM’s Topical Index to find the pages (“Topical Index entries for *Sabbath, change of*”), then read them in their current form with EGW2.
+3. **Ellen White and the pioneers.** Search a phrase in EGW2, then the same phrase in the CD-ROM’s Pioneer library, to see who used it first.
+4. **A verse in depth.** Ask BibleWorks for the Greek or Hebrew of a verse, then `egw2_scripture` for where she cites it and the CD-ROM’s Scripture Index for every page where she comments on it.
+5. **Trace a reprint.** Find a compilation paragraph’s source with EGW2, then read the original article in full with `egw2_get` (“RH Jul 9 1901”).
+
+A reference from one connector usually works in the other for Ellen White’s books and periodicals. Codes for research documents, reference works and historical works often differ: the CD-ROM’s *The Predictions of the 1856 Vision* is PRVI, EGW2’s is 1856V. When a code isn’t found, ask for the list of works matching the title.
+
+## How references are made, and their limits
+
+The EPUBs carry the printed page breaks, so references are rebuilt the White Estate’s way: a paragraph takes the page it *begins* on, and paragraphs are numbered within each page. A paragraph that runs from page 21 onto page 22 is still 21.n.
+
+| Kind of work | Reference | Example |
+| --- | --- | --- |
+| Books, pamphlets, Manuscript Releases, biography, reference works, research papers with page numbers | code page.paragraph | {AH 21.3}, {1BIO 52.3}, {MOL 145.2} |
+| Front matter | Roman page, marked editorial | {ApM iii.2} |
+| Periodicals | code, date par. n, numbered within each issue | {RH, November 21, 1907 par. 3} |
+| The few works without page numbers | code ¶n | {IRI ¶1} |
+
+**Unnumbered lines.** Some lines carry no paragraph number in the printed reference system, so they show as “(unnumbered line, DA p. 282)”. They are still in the text and searchable:
+
+- centred editorial lines such as “(Concluded.)” or “\[Reported for the Review.\]”
+- letter headings (place, date, addressee) and signatures
+- the reference printed under a quoted psalm or poem, e.g. “Psalm 92:4, 5.” on DA 282
+- the passage line at the head of a devotional reading
+- chapter headings that appear in the text, and tables
+
+These can come first in a relevance search, because short lines rank high. Cite the numbered paragraph next to them, not the line itself.
+
+**How accurate are the references?** For the 382 works also in the CD-ROM index, 94.9% of its 264,506 references point to the same paragraph here. The rules were checked against the references printed on egwwritings.org. Most of the remaining differences come from editions, not errors:
+
+- the White Estate has re-edited some books since 2008
+- the CD-ROM files *Present Truth* items under the code RH
+- a few codes name different works in the two collections: FBM is *The First Battle of Manassas* here but *Fox’s Book of Martyrs* on the CD-ROM; SW is *The Southern Watchman* here
+
+For a reference you will publish, check it on egwwritings.org.
+
+**What is not in the index**
+
+- the Adventist Pioneers (use the CD-ROM connector)
+- the Topical Index, the Scripture Index and the Bibliography
+- Webster’s 1828 after the letter E
+- *IC* and Edersheim’s list of abbreviations, whose EPUBs are empty
+
+Five pamphlets whose EPUBs came out empty were rebuilt from the White Estate’s PDFs: PH045, PH083, PH088, PH141 and PH153. Their references match the CD-ROM index for 138 of 139 paragraphs.
+
+## Keeping it up to date
+
+Everything lives in the project folder (for example `C:\Users\<you>\Projects\egw2-research-mcp-server`). Run these commands from that folder in a terminal.
+
+| File | What it is |
+| --- | --- |
+| `data\` | The EPUBs (and the five source PDFs), named `en_CODE.epub` as downloaded |
+| `works.json` | One entry per file: code, title, library, collection, year, author, and `skip` to leave a file out |
+| `egw2.sqlite` | The search index the connector reads (about 450 MB) |
+| `build_index.py` | Builds `egw2.sqlite` from `data\` and `works.json` |
+| `server.py` | The connector Claude Desktop runs |
+| `pdf2epub.py` | Rebuilds an EPUB from a White Estate PDF |
+| `tests\` | The test suites and the comparison with the CD-ROM index |
+
+**Adding or replacing a book**
+
+1. Download its EPUB from egwwritings.org into `data\`, keeping the name `en_CODE.epub`.
+2. A replacement needs nothing else. For a new book, add an entry to `works.json`: copy one of the same kind and change `file`, `code`, `title` and `year`.
+3. Rebuild: `python build_index.py --out egw2.sqlite.new` (about 40 seconds).
+4. Restart Claude Desktop. The connector swaps in `egw2.sqlite.new` when it starts; the old index stays in use until then.
+
+**A book whose EPUB is empty**
+
+Download its PDF instead and run `python pdf2epub.py --reference ..\egw-research-mcp-server\egw.sqlite data\en_CODE.pdf`, then rebuild. This needs the free Poppler tools (`pdftotext`) on your PATH; Claude can also run it for you. The `--reference` part lets the CD-ROM index settle page turns the PDF leaves unclear.
+
+**Checking a build**
+
+```
+python tests\check_index.py       integrity of the index
+python tests\test_tools.py        122 checks of every tool
+python tests\test_performance.py  worst-case speed
+python tests\compare_with_cdrom.py egw2.sqlite ..\egw-research-mcp-server\egw.sqlite
+```
+
+Each prints PASS or FAIL lines and ends with the number of failures. After a change to `server.py`, restart Claude Desktop so it loads the new code.
+
+The EPUBs are licensed for your personal use: keep `data\` and `egw2.sqlite` on your own computer, and don’t share or publish them.
+
+## Troubleshooting
+
+| Problem | What to do |
+| --- | --- |
+| Claude doesn’t seem to have the EGW2 tools | Quit Claude Desktop from the system tray (right-click the icon, **Quit**) and open it again. Then ask “Using EGW2, what does the index contain?” |
+| None of your connectors load after editing the config | The config file has a JSON error, often an extra comma after the last entry. Check `%APPDATA%\Claude\claude_desktop_config.json`. |
+| “Index not found” | `egw2.sqlite` is missing from the project folder: rebuild it with `python build_index.py`. |
+| “not found” for a reference | Check the code with the list of works; codes for research and reference works can differ from the CD-ROM’s. A page may also start no paragraph (it holds only the end of one). |
+| “No work with code …” | The code is misspelt or the book isn’t in the index; ask for the list of works matching its title. |
+| “Search syntax problem” | Advanced mode was used with unbalanced brackets or quotes; ask for an ordinary words or phrase search. |
+| Too many results | Add a book, collection, library or year range, or switch to phrase mode. |
+| A result ends “Output cut at 60000 characters” | Ask for fewer results, a smaller range, or the next page. |
+| A rebuilt index isn’t being used | The connector swaps in `egw2.sqlite.new` only when it starts: restart Claude Desktop. |
+
+## Quick reference
+
+| Tool | Use it to | Example request |
+| --- | --- | --- |
+| `egw2_search` | Find paragraphs by words | “*righteousness by faith* as a phrase, oldest first” |
+| `egw2_get` | Get exact text by reference | “AH 21.3; RH Nov 21 1907 par. 3” |
+| `egw2_context` | Read around a reference | “SC 57.2 with three paragraphs either side” |
+| `egw2_read` | Read a work in order | “read the chapter *Gethsemane* in DA” |
+| `egw2_outline` | List chapters or articles | “the Review’s articles in 1888” |
+| `egw2_list_works` | Find works and codes | “works by Wylie” |
+| `egw2_count` | Count a word or phrase | “*health reform* by decade” |
+| `egw2_scripture` | Find paragraphs citing a passage | “Daniel 8:14, references only” |
+| `egw2_from_source` | Find reprints of an original | “*Ministry of Healing*, 349” |
+| `egw2_define` | Webster 1828, A to E | “define *conversation*” |
+| `egw2_about` | Show what the index holds | “what does EGW2 contain?” |
+
+Libraries: `EGW` Ellen White (default) · `BIO` biography · `REF` reference works · `DOC` research documents · `STOR` stories · `SG` study guides · `HIST` historical works · `all`.

@@ -1,0 +1,197 @@
+# How it works
+
+`build_index.py` reads the White Estate's EPUB books in `data/` and writes one
+SQLite full-text index, `egw2.sqlite`. `server.py` serves that index to Claude
+over the Model Context Protocol. Both use only the Python standard library.
+
+```
+data/en_CODE.epub ─┐
+works.json ────────┼─> build_index.py ──> egw2.sqlite ──> server.py ──> Claude Desktop
+data/en_CODE.pdf ──┘  (via pdf2epub.py)                    (stdio)
+```
+
+## 1. The catalogue: `works.json`
+
+Every EPUB has one entry:
+
+```json
+{"file": "en_AH.epub", "code": "AH", "title": "The Adventist Home (1952)",
+ "library": "EGW", "section": "BOOKS", "year": 1952, "author": "Ellen G. White",
+ "old_code": "AH", "skip": null}
+```
+
+| Field | Meaning |
+|---|---|
+| `file`, `code` | The file in `data/` and its White Estate code, taken from the name `en_CODE.epub` |
+| `title`, `year`, `author` | Shown with every result |
+| `library`, `section` | `EGW`, `BIO`, `REF`, `DOC`, `STOR`, `SG` or `HIST`, and the collection within it |
+| `old_code` | The same work's code in the CD-ROM index, where the two agree (used only by the comparison test) |
+| `skip` | A reason to leave the file out (an empty EPUB, an index rather than text) |
+| `rebuilt_from` | For EPUBs rebuilt from a PDF, the PDF's name |
+
+The EPUBs' own metadata can't be trusted for this: research papers and even
+Edersheim are credited to "Ellen G. White", and some have no author at all.
+The catalogue was therefore made once by matching each code, then each title,
+against the EGW Research 2008 CD-ROM index, and by rule for the rest
+(historical works, the original Testimony pamphlets, periodicals, study
+guides). A code is only taken over when the titles agree: `FBM` is *The First
+Battle of Manassas* here but *Fox's Book of Martyrs* on the CD-ROM.
+
+Only files listed in `works.json` are indexed. Edit it to correct a
+classification or to add a book.
+
+## 2. Reading an EPUB
+
+1. `META-INF/container.xml` names the package file; its spine gives the
+   reading order. The cover, title page, contents and "Information about this
+   Book" are skipped.
+2. Each chapter file is parsed with `html.parser` into blocks: headings,
+   paragraphs, tables, and page breaks.
+3. Page breaks come in two styles, both handled:
+   - `<span epub:type="pagebreak" id="p22" title="22">[22]</span>` (newer XHTML files)
+   - `<span class="pagebreak">[22]</span>` (older HTML files)
+
+   Anchors listed in `page-map.xml` count as page breaks too. The `[22]` text
+   is removed from the paragraph.
+4. Note markers (`<sup class="chapterendnote">`, `bookendnote`, `footnote`)
+   are removed from the text, and the note they point to is kept.
+
+## 3. Paragraphs and their references
+
+A paragraph takes the page it **begins** on, and paragraphs are numbered
+within each page, so a paragraph that runs from page 21 onto page 22 is still
+21.n. Text before the first page marker belongs to the page before it: front
+matter ahead of `[iv]` is page `iii`.
+
+| Kind of work | Reference |
+|---|---|
+| Works with page markers | `CODE page.paragraph`: `{AH 21.3}`, `{ApM iii.2}` |
+| Periodicals | `CODE, Month D, YYYY par. n`, numbered within each issue |
+| Works without page markers (3 of them) | `CODE ¶n` |
+
+Not every line in an EPUB is a numbered paragraph. Which classes get a number
+was measured against the CD-ROM index: for each class, the share of its lines
+that the CD-ROM numbers, across the 377 works in both collections. The share
+was then checked against the references printed on egwwritings.org.
+
+| Treatment | Classes | Numbered on the CD-ROM |
+|---|---|---|
+| Numbered paragraph | `standard-indented`, `blockquote-indented`, `devotionaltext` and others | 95–97% |
+| Kept and searchable, **no number** | `center`, `right`, `bibletext`, `poem-source`, `signaturesource`, `introquote`, tables; letter lines `date`, `place`, `addressee`, `signatureline`, `egwsignatureline`, `signaturedate`, `signatureplace`; a devotional's passage line ("Genesis 1:26-31") | 0–30% |
+| **Joined** to the paragraph before | `standard-noindent`, `poem-noindent`, `poem-indented`, `blockquote-noindent`; a lone source line such as "Letter 18, 1907. (To ...)" | 8–28% |
+| Joined to the **next** paragraph | `salutation` ("Dear Brother:") | |
+| Not text | `chapterendnote`, `bookendnote`, `footnote` (kept as sources), `thoughtbreak`, `picture`, periodical author lines | |
+
+Two cases matter most:
+
+- **Paragraphs split by a page.** Where a paragraph runs over a page break,
+  the EPUB ends it at the bottom of the page ("... But, in"), inserts the
+  footnotes and the marker, and continues it in a `standard-noindent`
+  paragraph ("order to do this ..."). The two halves are joined, and the
+  paragraph keeps its first page's reference. In the biography,
+  `standard-noindent` paragraphs are real paragraphs and are not joined.
+- **Centred lines in periodicals.** "(Concluded.)", "(Continued.)" and
+  "[Reported for the Review.]" have no number on egwwritings.org: RH,
+  February 27, 1866 par. 1 is the first paragraph of the article, after
+  "(Concluded.)".
+
+Unnumbered lines are stored with an empty reference and their page, and show
+as `(unnumbered line, DA p. 282)`.
+
+## 4. Periodicals
+
+A periodical's EPUB has one `<h1>` per issue date, then each article's title
+(`h2`–`h4`) and subheading (`h5`–`h6`). The date heading starts a new issue
+and restarts the paragraph count; every paragraph carries the ISO date
+(`1907-11-21`) for date filters and chronological sorting. Paragraphs before
+the first issue, such as the White Estate's foreword to *The Signs of the
+Times*, are editorial.
+
+## 5. Editorial text and sources
+
+A paragraph is marked editorial (`main = 0`) when it stands under a
+Foreword, Preface, Introduction or similar heading, or when the White Estate
+marked all of its text as `non-egw-comment`. Editorial paragraphs are left out
+of searches unless `include_editorial` is set.
+
+Chapter and book endnotes are the sources of compilation paragraphs. Each is
+matched to the paragraph whose note marker points to it, by its `id`, and
+kept in the `source` column: 15,764 paragraphs carry one. `egw2_from_source`
+searches that column: first for the citation as written (punctuation and a
+leading "The" ignored), then, if nothing matches, for all the words anywhere
+in the source notes.
+
+## 6. Bible citations and Webster
+
+Bible references written as book chapter:verse ("John 3:16", "Isaiah 58:13,
+14", "Rev. 14:6-12") are detected in every paragraph by the same code as in
+egw-research and stored in the `scripture` table: 51,633 citations.
+
+Webster's 1828 Dictionary (`en_NWAD.epub`) has one entry per heading; the
+headword is split from its definition. The White Estate's EPUB ends at
+EXISTENCE, so the dictionary covers A to E: 22,927 entries.
+
+## 7. The database
+
+`egw2.sqlite` uses the egw-research schema, so the two servers share most of
+their code.
+
+| Table | Holds |
+|---|---|
+| `works` | One row per work: code, title, year, section, library, author, number of paragraphs, file, `cited_by` (`page`, `date` or `paragraph`) |
+| `paras` | One row per paragraph or unnumbered line: reference, code, page, page label, paragraph number, date, heading, subheading, `main` (0 = editorial), text, `source` |
+| `paras_fts` | FTS5 full-text index of `paras.text` (`unicode61`, diacritics removed) |
+| `scripture` | Bible citations: paragraph, book, chapter, first and last verse |
+| `webster`, `webster_fts` | Webster's 1828 entries and their full-text index |
+| `meta` | Build date, source and schema (`5-epub`) |
+| `topics`, `topic_lines`, `sindex`, `biblio` | Present for compatibility with the egw-research schema; empty |
+
+A build takes about 40 seconds and writes `egw2.sqlite.new` first, then
+renames it.
+
+## 8. Books rebuilt from PDFs
+
+Five pamphlets (PH045, PH083, PH088, PH141, PH153) came from egwwritings.org
+as EPUBs with no text. `pdf2epub.py` rebuilds them from the White Estate's
+PDFs, which carry the printed page numbers as margin markers:
+
+1. `pdftotext -layout` gives each page with its indents.
+2. The title page, "Information about this Book", the contents, running heads
+   (page number and title, which wrap onto two lines for long titles) and
+   footers are dropped.
+3. A first-line indent starts a paragraph; a centred line is a heading,
+   byline or signature.
+4. A line-end hyphen is joined when the vocabulary of the existing index
+   knows the joined word better than the hyphenated one ("unques-tioning" →
+   "unquestioning"; "self-denial" stays).
+5. The result is written as an EPUB in the White Estate's own layout, so
+   `build_index.py` reads it like the others.
+
+A marker on a paragraph's first line is ambiguous: the page turned either at
+the start of that line (the paragraph begins on the new page) or inside it
+(it begins on the page before). The pamphlets do both. `--reference` names an
+index of the same work, the CD-ROM's `egw.sqlite`, to settle each case;
+without one the paragraph is taken to begin on the new page. With it, 138 of
+the 139 references match the CD-ROM.
+
+## 9. The server
+
+`server.py` speaks JSON-RPC over standard input and output (protocol versions
+2025-06-18, 2025-03-26 and 2024-11-05). It opens the index read-only. If
+`egw2.sqlite.new` exists when it starts, it renames it to `egw2.sqlite`
+first, so a rebuild can be made while Claude Desktop is running and takes
+effect at the next start. Results are cut at 60,000 characters. Set
+`EGW2_DB` to use an index elsewhere.
+
+## 10. How it was verified
+
+- **Against the CD-ROM index.** For the 382 works in both collections, 94.9%
+  of the CD-ROM's 264,506 references point to the same paragraph
+  (`tests/compare_with_cdrom.py`). Most of the rest are edition differences:
+  the White Estate has re-edited some books since 2008, the CD-ROM files
+  *Present Truth* items under RH, and a few codes name different works.
+- **Against egwwritings.org.** The disputed rules (letter lines, source lines
+  in Manuscript Releases, "(Concluded.)" in periodicals) were checked against
+  the references the site prints.
+- **The test suites** in `tests/`: integrity of the index, 122 checks of
+  every tool over stdio, and worst-case timings (every call under 2 seconds).

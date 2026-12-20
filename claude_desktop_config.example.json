@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "egw2-research": {
+      "command": "C:\\Program Files\\Python313\\python.exe",
+      "args": ["C:\\Users\\<you>\\Projects\\egw2-research-mcp-server\\server.py"]
+    }
+  }
+}

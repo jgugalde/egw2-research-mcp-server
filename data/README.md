@@ -1,0 +1,43 @@
+# data/
+
+Put the White Estate's EPUB books here, named as egwwritings.org names them:
+`en_` + the book's code + `.epub`, for example `en_AH.epub` (*The Adventist
+Home*) or `en_RH.epub` (*The Review and Herald*).
+
+Everything in this folder except this README is git-ignored. The books are
+© Ellen G. White Estate, Inc. and their publishers, licensed for your personal
+use only, and must not be committed.
+
+## Which files
+
+`works.json` in the project folder lists every file the index expects (646
+entries), with its code, title, library and collection. A file that is not
+listed there is not indexed; add an entry for it to include it.
+
+## Downloading
+
+1. Open a book on [egwwritings.org](https://egwwritings.org), or find it in
+   the White Estate's [online books collection](https://egwwritings.org/ebooks).
+2. Choose the **EPUB** download. Keep the file name it is given
+   (`en_CODE.epub`).
+3. Save it in this folder.
+
+A duplicate download named like `en_CODE (1).epub` can be deleted.
+
+## Empty EPUBs
+
+A few EPUBs on egwwritings.org contain only a cover and a table of contents.
+`build_index.py` skips them and says so. Download the book's **PDF** instead,
+put it here as `en_CODE.pdf`, and rebuild the EPUB from it:
+
+```
+python pdf2epub.py --reference ../egw-research-mcp-server/egw.sqlite data/en_CODE.pdf
+```
+
+This needs `pdftotext` from [Poppler](https://poppler.freedesktop.org/) on the
+PATH. `--reference` is optional: it lets the CD-ROM index settle page turns
+the PDF leaves unclear. Then clear the file's `skip` in `works.json` and
+rebuild the index.
+
+The five pamphlets rebuilt this way are PH045, PH083, PH088, PH141 and PH153.
+`IC` and `LTJML` are empty and have no PDF.
