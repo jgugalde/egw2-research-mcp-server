@@ -99,9 +99,12 @@ and an MCP client such as [Claude Desktop](https://claude.ai/download).
    cd egw2-research-mcp-server
    ```
 
-2. **Download the EPUBs** from egwwritings.org into `data/`, keeping their
-   names (`en_AH.epub`, `en_RH.epub` …). `works.json` lists the 646 files the
-   index expects; [data/README.md](data/README.md) explains.
+2. **Download the EPUBs** into `data/`, keeping their names (`en_AH.epub`,
+   `en_RH.epub` …). The White Estate's full collection, with an EPUB download
+   for each book, is at
+   [egwwritings.org/allCollection/en](https://egwwritings.org/allCollection/en).
+   `works.json` lists the 646 files the index expects;
+   [data/README.md](data/README.md) explains.
 
 3. **Make the Pioneer EPUBs** (optional). If you also have
    [egw-research-mcp-server](https://github.com/jgugalde/egw-research-mcp-server)

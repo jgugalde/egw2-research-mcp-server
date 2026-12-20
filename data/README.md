@@ -19,8 +19,9 @@ listed there is not indexed; add an entry for it to include it.
 
 ## Downloading
 
-1. Open a book on [egwwritings.org](https://egwwritings.org), or find it in
-   the White Estate's [online books collection](https://egwwritings.org/ebooks).
+1. Find the book in the White Estate's full collection at
+   [egwwritings.org/allCollection/en](https://egwwritings.org/allCollection/en),
+   or open it on [egwwritings.org](https://egwwritings.org).
 2. Choose the **EPUB** download. Keep the file name it is given
    (`en_CODE.epub`).
 3. Save it in this folder.
