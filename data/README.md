@@ -4,7 +4,9 @@ Put the White Estate's EPUB books here, named as egwwritings.org names them:
 `en_` + the book's code + `.epub`, for example `en_AH.epub` (*The Adventist
 Home*) or `en_RH.epub` (*The Review and Herald*). The Adventist Pioneer EPUBs
 you make with `apl2epub.py` go here too, as `apl_` + code + `.epub`
-(`apl_ARSH.epub`, `apl_LOM.epub` …).
+(`apl_ARSH.epub`, `apl_LOM.epub` …), and so do the Letters and Manuscripts
+volumes `ltms2epub.py` makes (`en_1LtMs.epub` … `en_25LtMs.epub`, with the
+site's packages they come from in `ltms_json/`).
 
 Everything in this folder except this README is git-ignored. The books are
 © Ellen G. White Estate, Inc. and their publishers, licensed for your personal
@@ -12,8 +14,9 @@ use only, and must not be committed.
 
 ## Which files
 
-`works.json` in the project folder lists every file the index expects (1,054
-entries: 655 White Estate EPUBs and 399 Pioneer works), with its code, title,
+`works.json` in the project folder lists every file the index expects (1,158
+entries: 655 White Estate EPUBs to download, the 25 Letters and Manuscripts
+volumes and 79 other titles made from the site's text, and 399 Pioneer works), with its code, title,
 library and collection. A file that is not
 listed there is not indexed; add an entry for it to include it.
 
@@ -35,6 +38,46 @@ Two books sit outside the EGW Writings collection or under another name:
 - **Christian Service** is listed as `1ChS`, but its download link fails; the file
   is served under its old name, `en_ChS.epub`
   ([direct link](https://media2.egwwritings.org/epub/en_ChS.epub)).
+
+## Letters and Manuscripts
+
+The White Estate's 25 bound volumes of Ellen White's letters and manuscripts
+(*Letters and Manuscripts — Volume 1 (1844 - 1868)* … *Volume 25 (1910 - 1915)*,
+in EGW Writings › Letters & Manuscripts › Bound Volumes) can be read on
+egwwritings.org but have no EPUB. Their reader downloads each volume as a
+package of the site's own text and references, and `ltms2epub.py` turns the 25
+packages into EPUBs:
+
+```
+python ltms2epub.py --download
+```
+
+`--download` fetches the packages into `ltms_json/` (about 50 MB) and checks
+each against the hash the site gives for it; without it the packages already
+there are used. It then writes `en_1LtMs.epub` … `en_25LtMs.epub` (36 MB) in
+about 15 seconds. Each numbered paragraph keeps the site's reference
+(`{7LtMs, Lt 70, 1891, par. 1}`); the addressee, place, date and "Copied from"
+lines stay in the text, as on the site, and the site's notes become footnotes.
+`python tests/check_ltms.py` checks the EPUBs against the packages. The text is
+© Ellen G. White Estate, Inc., for your personal use like the other books.
+
+## Other titles without an EPUB
+
+The same goes for 79 more titles of the site's **EGW Writings** and
+**Reference** collections, from *Principles for Christian Leaders* and *The
+Conflict* series to *Counsels for Youth*, *My Journey to Life*, research
+documents, the Topical Index and Josephus. `site2epub.py` lists them from the
+site's catalogue, fetches their packages into `site_json/` (about 54 MB) and
+writes `en_CODE.epub`:
+
+```
+python site2epub.py --catalogue --download
+```
+
+`--catalogue` reads the list again from the site (`site_json/catalogue.json`
+holds it); without it the saved list is used. Titles the site sells or keeps
+for signed-in users are left out. `python tests/check_site.py` checks the EPUBs
+against the packages.
 
 ## The Adventist Pioneers
 

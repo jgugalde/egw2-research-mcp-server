@@ -267,7 +267,61 @@ has("define prevent: the 1828 sense", s.tool("egw2_define", word="prevent"), "PR
 has("define unknown word", s.tool("egw2_define", word="qwzxjkv"), "not in Webster")
 has("define search", s.tool("egw2_define", search="behavior deportment", limit=2), "Definitions containing")
 has("define nothing -> error", s.tool("egw2_define"), "Give a word", error=True)
-has("about", s.tool("egw2_about"), "EGW2 Research index", "Study Guides", "egw2_from_source")
+# ------------------------------------------------------------------ Letters and Manuscripts (2.4.0)
+G = lambda refs: s.tool("egw2_get", refs=refs)                                       # noqa: E731
+has("letter by reference", G("Lt 70, 1891, par. 1"), "{7LtMs, Lt 70, 1891, par. 1}", "Petoskey, Michigan",
+    "Letters and Manuscripts — Volume 7")
+has("letter with its volume", G("7LtMs, Lt 70, 1891, par. 2"), "{7LtMs, Lt 70, 1891, par. 2}", "Our trunks")
+has("letter as {cited}", G("{7LtMs, Lt 70, 1891, par. 2}"), "{7LtMs, Lt 70, 1891, par. 2}")
+has("manuscript paragraph range", G("Ms 75, 1897, pars. 2-3"), "{12LtMs, Ms 75, 1897, par. 2}",
+    "{12LtMs, Ms 75, 1897, par. 3}", "The Position God’s People Should Occupy", absent=("par. 4}",))
+has("Letter/Manuscript spelled out", G("Manuscript 75, 1897, par. 2"), "{12LtMs, Ms 75, 1897, par. 2}")
+has("whole document", G("Letter 86, 1906"), "{21LtMs, Lt 86, 1906, par. 1}", "{21LtMs, Lt 86, 1906, par. 9}",
+    "Butler, G. I.", absent=("par. 10}",))
+has("compilation-style page number shows the whole document", G("Letter 86, 1906, 3"),
+    "the number after the year is a page of the original letter", "{21LtMs, Lt 86, 1906, par. 1}")
+has("a letter suffix (Lt 2a)", G("Lt 2a, 1856, par. 1"), "{1LtMs, Lt 2a, 1856, par. 1}")
+has("letters mixed with other references", G("Lt 70, 1891, par. 1; DA 123.2"), "{7LtMs, Lt 70, 1891, par. 1}",
+    "{DA 123.2}")
+has("year outside the volumes", G("Lt 1, 1843"), "run from 1844 to 1915")
+has("letter not found", G("Lt 9999, 1891"), "not found")
+has("context of a letter: the addressee lines are editorial", s.tool("egw2_context", ref="Lt 3, 1847, par. 1",
+    before=3, after=0), "Bates, Joseph", "[editorial / not EGW text]", "▶ {1LtMs, Lt 3, 1847, par. 1}")
+has("read a letter by its heading", s.tool("egw2_read", work="7LtMs", heading="Lt 70, 1891", count=6),
+    "## Lt 70, 1891 — White, W. C. — Petoskey, Michigan — May 1891", "{7LtMs, Lt 70, 1891, par. 1}")
+has("letters searched by default", s.tool("egw2_search", query="has instructed me that the Message must go",
+    limit=3, full_text=True), "{1LtMs, Ms 1, 1851, par. 3}", "<has instructed>")
+has("letter dates for year filters", s.tool("egw2_search", query="nest of dry goods boxes", year_from=1891,
+    year_to=1891, limit=2), "{7LtMs, Lt 70, 1891, par. 1}")
+has("letters sorted by their own date", s.tool("egw2_search", query="vision", works=["1LtMs"],
+    sort="chronological", limit=1), "{1LtMs, Lt 3, 1847, par. 3}")
+has("notes are not paragraphs", s.tool("egw2_search", query='"handwritten interlineations which may be viewed"',
+    include_editorial=True, works=["14LtMs"]), "No paragraphs match")
+has("count by collection shows the letters", s.tool("egw2_count", query="righteousness by faith", limit=3),
+    "LETTERS AND MANUSCRIPTS")
+has("list the 25 volumes", s.tool("egw2_list_works", section="LETTERS AND MANUSCRIPTS", limit=30),
+    "1LtMs", "25LtMs - Letters and Manuscripts — Volume 25 (1910 - 1915)")
+has("Bible citations in the letters", s.tool("egw2_scripture", reference="Matthew 4:10", works=["1LtMs"],
+    full_text=False, limit=20), "1LtMs, Lt 15, 1859, par. 7")
+# ------------------------------------------------------------------ titles made by site2epub.py (2.4.0)
+has("site title by page.paragraph", G("CR 5.5"), "{CR 5.5}", "Counsels on Relationships", "Stay Positive")
+has("compilation endnote kept as the source", G("PCL 20.1"), "{PCL 20.1}", "Source: PP 190, 191 (1890)")
+has("from_source finds the new compilations", s.tool("egw2_from_source", source="Letter 26, 1900", full_text=False,
+    limit=50), "{PCL 20.3}")
+has("dictionary entry by its headword", G("EGWD abstemious.2"), "{EGWD abstemious.2}", "abstemiousness")
+has("adaptation labeled", s.tool("egw2_list_works", query="The Hero"), "Adaptation in today's language of The "
+    "Desire of Ages - not her exact words")
+has("Counsels for Youth collection", s.tool("egw2_list_works", library="REF", section="COUNSELS FOR YOUTH",
+    limit=20), "11 works", "CR - Counsels on Relationships")
+has("Adventist Beliefs collection", s.tool("egw2_list_works", library="REF", section="ADVENTIST BELIEFS",
+    limit=40), "31 works", "JTL28")
+has("letters file index searchable", s.tool("egw2_search", query="Belden", library="REF", works=["LtsIdx"],
+    limit=2), "Letters File Index", "File #")
+has("annotated letters among the letters", s.tool("egw2_list_works", section="LETTERS AND MANUSCRIPTS",
+    limit=30), "26 works", "1EGWLM")
+has("Josephus in the historical works", s.tool("egw2_list_works", library="HIST", query="Josephus"), "FJAJ", "FJWJ")
+has("about", s.tool("egw2_about"), "EGW2 Research index", "Study Guides", "egw2_from_source",
+    "LETTERS AND MANUSCRIPTS: 26 works", "COUNSELS FOR YOUTH: 11 works", "ADVENTIST BELIEFS: 31 works")
 s.p.stdin.close()
 s.p.wait(timeout=10)
 err = s.p.stderr.read().decode("utf8", "replace")

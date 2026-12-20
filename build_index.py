@@ -534,12 +534,18 @@ def collect_notes(blocks):
 # ---------------------------------------------------------------- works with embedded references
 def parse_embedded(w, blocks, writer, wid):
     """Works whose paragraphs carry their own reference and fields as data attributes
-    (the Adventist Pioneers, written by apl2epub.py from the CD-ROM index)."""
+    (the Adventist Pioneers, written by apl2epub.py from the CD-ROM index, and Ellen White's
+    Letters and Manuscripts, written by ltms2epub.py from the White Estate's content packages).
+    Footnotes (class "footnote") are notes on a paragraph, not paragraphs of their own. Works marked
+    "notes": "sources" (the White Estate's titles written by site2epub.py) take their notes as the
+    paragraph's source, as section 5's books do, and Ellen White's text its printed source too."""
     def num(v):
         return int(v) if v not in (None, "") and str(v).lstrip("-").isdigit() else None
+    notes = collect_notes(blocks) if w.get("notes") == "sources" else {}
+    egw_lib = w.get("library") == "EGW"
     seq = n = 0
     for b in blocks:
-        if not isinstance(b, Block) or b.kind != "para":
+        if not isinstance(b, Block) or b.kind != "para" or b.cls in NOTE_CLASSES:
             continue
         text = block_text(b.parts)
         if not text:
@@ -547,11 +553,16 @@ def parse_embedded(w, blocks, writer, wid):
         a = b.attrs
         seq += 1
         ref = a.get("data-ref") or None
+        main = num(a.get("data-main")) if a.get("data-main") not in (None, "") else 1
+        src = None
+        if notes:
+            src = "; ".join(dict.fromkeys(notes[i] for i in b.notes if i in notes)) or None
+            if not src and egw_lib and main:
+                src = inline_source(text)
         writer.add(wid, seq, ref, a.get("data-code") or (w["code"] if ref else None), num(a.get("data-page")),
                    a.get("data-plabel") or None, num(a.get("data-para")), a.get("data-date") or None,
-                   a.get("data-heading") or None, a.get("data-sub") or None,
-                   num(a.get("data-main")) if a.get("data-main") not in (None, "") else 1,
-                   a.get("data-author") or None, text, None)
+                   a.get("data-heading") or None, a.get("data-sub") or None, main,
+                   a.get("data-author") or None, text, src)
         n += 1 if ref else 0
     return n
 
@@ -1012,7 +1023,7 @@ def main(argv):
     w = Writer(tmp)
     warn, t0 = [], time.time()
     stats = Counter()
-    skipped, missing_apl = [], 0
+    skipped, missing_apl, missing_ltms = [], 0, 0
     for e in cat:
         if only and e["code"] not in only:
             continue
@@ -1031,8 +1042,10 @@ def main(argv):
             skipped.append("%s (%s)" % (e["file"], e["skip"]))
             continue
         if not os.path.exists(path):
-            if e.get("refs") == "embedded":
+            if e.get("refs") == "embedded" and e.get("library") == "APL":
                 missing_apl += 1
+            elif e.get("refs") == "embedded":
+                missing_ltms += 1
             else:
                 skipped.append("%s (file missing)" % e["file"])
             continue
@@ -1062,6 +1075,9 @@ def main(argv):
     print("Built %s in %.0fs" % (out, time.time() - t0))
     for k, v in sorted(stats.items()):
         print("  %-5s %8d paragraphs" % (k, v))
+    if missing_ltms:
+        print("Not built: %d volumes of Letters and Manuscripts (en_NLtMs.epub) are not in data/. Make them "
+              "with: python ltms2epub.py --download" % missing_ltms)
     if missing_apl:
         print("Not built: %d Adventist Pioneer EPUBs (apl_*.epub) are not in data/. Make them from the "
               "egw-research index with: python apl2epub.py ../egw-research-mcp-server/egw.sqlite" % missing_apl)

@@ -1,22 +1,22 @@
 # EGW2 Research connector: user guide
 
-For version 2.3.0. Tool parameters are in [TOOLS.md](TOOLS.md), the build and reference rules in [HOW-IT-WORKS.md](HOW-IT-WORKS.md), and a one-page summary in [QUICK-REFERENCE.md](QUICK-REFERENCE.md).
+For version 2.4.0. Tool parameters are in [TOOLS.md](TOOLS.md), the build and reference rules in [HOW-IT-WORKS.md](HOW-IT-WORKS.md), and a one-page summary in [QUICK-REFERENCE.md](QUICK-REFERENCE.md).
 
 ## What the connector is
 
-EGW2 Research lets Claude search, read and quote Ellen G. White’s writings as the White Estate publishes them today on egwwritings.org. It also holds the Words of the Adventist Pioneers, converted from the EGW Research 2008 CD-ROM. It runs on your own computer from 651 White Estate EPUB books and 399 Pioneer works, and sends nothing over the network.
+EGW2 Research lets Claude search, read and quote Ellen G. White’s writings as the White Estate publishes them today on egwwritings.org. It also holds her letters and manuscripts, the White Estate’s 25 bound volumes from 1844 to 1915, and the Words of the Adventist Pioneers, converted from the EGW Research 2008 CD-ROM. It runs on your own computer from 651 White Estate EPUB books, 103 more that the site shows without an EPUB (the 25 volumes of *Letters and Manuscripts*, *Principles for Christian Leaders*, *Counsels for Youth* and others, made into EPUBs from the site’s own text) and 399 Pioneer works, and sends nothing over the network.
 
 It is the companion of the **egw-research** connector ([egw-research-mcp-server](https://github.com/jgugalde/egw-research-mcp-server)), which is built from the EGW Research 2008 CD-ROM. Both can run at once: the new tools are named `egw2_…`, the old ones `egw_…`.
 
 | Library | Code | What it holds | Paragraphs |
 | --- | --- | --- | --- |
-| Ellen G. White writings | `EGW` | Books, her comments in the *SDA Bible Commentary*, 67 periodicals, pamphlets, the original Testimony pamphlets, Manuscript Releases, collections, modern adaptations | 311,603 |
+| Ellen G. White writings | `EGW` | Books, her comments in the *SDA Bible Commentary*, 67 periodicals, pamphlets, the original Testimony pamphlets, Manuscript Releases, her letters and manuscripts (9,373 documents, 1844–1915), collections, modern adaptations | 535,859 |
 | Biography | `BIO` | A. L. White’s six volumes, *Woman of Vision*, *EGW in Europe* | 21,772 |
-| Reference works | `REF` | *Messenger of the Lord*, *Ellen G. White and Her Critics* and others | 22,081 |
-| Research documents | `DOC` | White Estate papers on the sanctuary, 1888, tithe, the shut door and more | 16,250 |
+| Reference works | `REF` | *Messenger of the Lord*, *Ellen G. White and Her Critics*, *The Pocket Ellen G. White Dictionary*, the letters and manuscripts file indexes, *Counsels for Youth*, *My Journey to Life* and others | 57,352 |
+| Research documents | `DOC` | White Estate papers on the sanctuary, 1888, tithe, the shut door and more | 17,194 |
 | Stories | `STOR` | Stories about Ellen White | 4,337 |
 | Study guides | `SG` | Study guides to 29 of her books | 12,081 |
-| Historical works | `HIST` | D’Aubigné, Edersheim, Foxe, Luther, Wylie | 22,729 |
+| Historical works | `HIST` | D’Aubigné, Edersheim, Foxe, Luther, Wylie, Josephus, Bunyan | 27,044 |
 | Adventist Pioneers | `APL` | James White, Bates, Andrews, Uriah Smith, Loughborough, Waggoner, Jones and others: 243 books, 106 pamphlets, 39 periodicals (the *Review and Herald* 1850–1904, *The Present Truth*, the General Conference Bulletins …), letters, a sermon and study guides | 542,456 |
 
 Searches cover the `EGW` library unless you ask for another. The index also has Webster’s 1828 Dictionary (the whole dictionary when it was built with `webster_from_cdrom.py`).
@@ -27,6 +27,7 @@ Searches cover the `EGW` library unless you ask for another. The index also has 
 | --- | --- |
 | The current White Estate editions, books published after 2008, study guides | EGW2 (`egw2_…`) |
 | Where a compilation paragraph came from, or where a passage was reprinted | EGW2 (`egw2_from_source`) |
+| A letter or manuscript itself, read in full (Lt 70, 1891) | EGW2 |
 | The Adventist Pioneers (James White, Bates, Andrews, Uriah Smith …) | either: EGW2 (`library: APL`) or egw-research; the text and references are the same |
 | The Topical Index, the Scripture Index, the Bibliography | egw-research |
 
@@ -73,8 +74,8 @@ Accents and capital letters don’t matter: *Aubigne* finds *D’Aubigné*. A ph
 | --- | --- | --- |
 | Library | Which library: `EGW` (default), `BIO`, `REF`, `DOC`, `STOR`, `SG`, `HIST`, `APL`, or `all`; several with commas | “in the biography”, “in the pioneers”, `library=EGW,APL` |
 | Works | Only these book codes | “in DA and GC” |
-| Collection | `BOOKS`, `PERIODICALS`, `PAMPHLETS`, `MANUSCRIPT RELEASES`, `MISCELLANEOUS COLLECTIONS` and the other libraries’ collections | “only in the periodicals” |
-| Years | Issue year for periodicals, otherwise the book’s publication year | “from 1888 to 1890” |
+| Collection | `BOOKS`, `PERIODICALS`, `PAMPHLETS`, `MANUSCRIPT RELEASES`, `LETTERS AND MANUSCRIPTS`, `MISCELLANEOUS COLLECTIONS` and the other libraries’ collections | “only in the periodicals” |
+| Years | Issue year for periodicals, the date of a letter or manuscript, otherwise the book’s publication year | “from 1888 to 1890” |
 | Editorial text | Forewords, prefaces and compilers’ notes are left out unless you ask | “include editorial text” |
 
 **Order and paging**
@@ -86,7 +87,7 @@ Accents and capital letters don’t matter: *Aubigne* finds *D’Aubigné*. A ph
 
 One thing to know about years: compilations carry their compilation year, not the year she wrote each passage. *The Adventist Home* counts as 1952 even where a paragraph comes from 1875.
 
-Another, about wording: some books are not her exact words, and say so in brackets after their title in every result. Adaptations in today’s language (*Humble Hero*, *Love Under Fire*, *Steps to Jesus* …) are marked “not her exact words”, condensations (*From Eternity Past*, *From Here to Forever* …) “her words, abridged”, and devotionals with inclusive wording (*Homeward Bound*, *From the Heart* …) “Gender Neutral - See FOREWORD”. *A Call to Stand Apart* comes twice: `AC` is the paraphrase, `CSA` her original wording. Quote from the original book.
+Another, about wording: some books are not her exact words, and say so in brackets after their title in every result. Adaptations in today’s language (*Humble Hero*, *Love Under Fire*, *Steps to Jesus*, *The Conflict* series …) are marked “not her exact words”, condensations (*From Eternity Past*, *From Here to Forever* …) “her words, abridged”, and devotionals with inclusive wording (*Homeward Bound*, *From the Heart* …) “Gender Neutral - See FOREWORD”. *A Call to Stand Apart* comes twice: `AC` is the paraphrase, `CSA` her original wording. Quote from the original book.
 
 ## Looking up references
 
@@ -110,7 +111,10 @@ Another, about wording: some books are not her exact words, and say so in bracke
 | `RH, November 21, 1907 par. 2-3` | A range within an issue |
 | `ST 1893-01-02 par 1` | A periodical by ISO date |
 | `IRI ¶1` | The few works without printed pages are numbered by paragraph |
+| `Lt 70, 1891, par. 1` · `Ms 75, 1897, pars. 2-4` | A letter or manuscript paragraph; “Letter” and “Manuscript” work too, and `7LtMs, Lt 70, 1891, par. 1` as the site cites it (see [Letters and Manuscripts](#letters-and-manuscripts) below) |
+| `Letter 86, 1906` | The whole letter |
 | `PP 317, 320-1; 3T 296` | A Topical-Index style list: several pages and works at once |
+| `1846 ORLC, LOM 36.1` · `LOM 36.1` | An Adventist Pioneer paragraph, as the CD-ROM cites it or briefly (see [The Adventist Pioneers](#the-adventist-pioneers) below) |
 
 Separate several references with semicolons. A reference that doesn’t exist comes back as “not found”, so a wrong or misremembered citation shows up at once.
 
@@ -193,13 +197,61 @@ Citations are indexed the way their author meant them: a page or footnote number
 
 Shows how often a word or phrase occurs, by work and by collection, and by decade on request. *Health reform* as a phrase: 2,087 paragraphs in 182 works, led by *Testimony Studies on Diet and Foods* (276) and *Counsels on Diet and Foods* (237).
 
-Read the decades with care. Periodicals count by issue date, but a compilation counts by its compilation year: most of the 393 hits for the 1920s are compilations of earlier writing. For when she actually wrote about something, limit the count to the periodicals or to the books published in her lifetime.
+Read the decades with care. Periodicals count by issue date, but a compilation counts by its compilation year: most of the 393 hits for the 1920s are compilations of earlier writing. For when she actually wrote about something, limit the count to the periodicals, to the letters and manuscripts (each dated), or to the books published in her lifetime.
 
 **Webster 1828: `egw2_define`**
 
 Gives Noah Webster’s 1828 definition: the sense a word had in her day. *Conversation*, for instance, is first “general course of manners; behavior; deportment”, the sense of Philippians 1:27. You can also search inside definitions (“words defined as *deportment*”).
 
 The White Estate’s EPUB of the dictionary stops at *EXISTENCE*. Built with `webster_from_cdrom.py`, the index has the CD-ROM’s whole dictionary instead; otherwise use the CD-ROM connector’s `egw_define` for words after E.
+
+## Letters and Manuscripts
+
+The `EGW` library includes the White Estate’s 25 bound volumes of *Letters and Manuscripts*: 9,373 letters and manuscripts from 1844 to 1915. egwwritings.org has no EPUB of them, so `ltms2epub.py` makes the EPUBs from the text and references the site itself shows. They are searched with her other writings unless you name a collection.
+
+Each paragraph is cited the way the site cites it, numbered within its document:
+
+| Reference | What it is |
+| --- | --- |
+| {7LtMs, Lt 70, 1891, par. 1} | Volume 7, Letter 70 of 1891, paragraph 1 |
+| {12LtMs, Ms 75, 1897, par. 2} | Volume 12, Manuscript 75 of 1897, paragraph 2 |
+
+You can leave out the volume (“Lt 70, 1891, par. 1”): the year names it. Ask for a whole document with “Letter 86, 1906”. Each result names the document with its addressee or title, place and date (“Lt 70, 1891 — White, W. C. — Petoskey, Michigan — May 1891”). The addressee, place, date and “Copied from …” lines at the head of each document stay in the text without a number, marked editorial, as on the site.
+
+Compilations cite these documents by the pages of the original: “Letter 86, 1906, pp. 1, 2, 4”. The bound volumes number paragraphs instead, so for such a citation `egw2_get` returns the whole document and says why. `egw2_from_source` and `egw2_get` work together here: find where a compilation got a passage, then read the letter it came from.
+
+Words she wrote in between the lines are printed in angle brackets, as on the site: “The Lord &lt;has instructed&gt; me”.
+
+Examples:
+
+| Ask | You get |
+| --- | --- |
+| “Get Lt 70, 1891, par. 1.” | Her letter to W. C. White from Petoskey, Michigan, May 1891, {7LtMs, Lt 70, 1891, par. 1} |
+| “Which compilations quote Letter 86, 1906? Then show me the letter.” | 10 paragraphs give it as their source, among them {3SM 36.3} and {10MR 344.2}; the letter is to G. I. Butler, St. Helena, March 8, 1906, 9 paragraphs |
+| “Search the letters and manuscripts for *righteousness by faith* as a phrase, oldest first.” | 10 paragraphs, the first in her diary of February 27, 1891, {7LtMs, Ms 21, 1891, par. 31} |
+| “Read Lt 70, 1891 in 7LtMs.” | The letter from its heading on |
+
+## Other titles from the site’s text
+
+79 more titles that egwwritings.org shows without an EPUB are made the same way, by `site2epub.py`, and keep the site’s references (`{CR 5.2}`):
+
+| Library | Collection | Titles |
+| --- | --- | --- |
+| `EGW` | Books, pamphlets, periodicals | *Christian Service*, vol. 2; *Principles for Christian Leaders*; *The Three Angels’ Messages*; *Jesus, Name Above All Names*; *Story of Hope*; *Story of Redemption* (Easy English); *The Conflict* series (*The Attack* … *The Victory*, adaptations in today’s language); T21, T25, PH077; *The Life Boat* |
+| `EGW` | Letters and manuscripts | *The Ellen G. White Letters and Manuscripts*, vol. 1, with its annotations |
+| `REF` | Counsels for Youth, Adventist Beliefs, reference works | *Counsels for Youth* (11 volumes), *My Journey to Life*, *28 Fundamental Beliefs*, *The Pocket Ellen G. White Dictionary*, two *The Gift of Prophecy* books, the Letters File Index and Manuscript File Index |
+| `DOC` · `HIST` | Research documents · historical works | 12 White Estate papers · Josephus, *Antiquities* and *Wars of the Jews*; *The Pilgrim’s Progress* |
+
+The compilations’ notes are kept as each paragraph’s source, so `egw2_from_source` finds them with the other books. Dictionary entries are cited by headword (`{EGWD abstemious.2}`). The site numbers no paragraph of *The Life Boat* or of the two file indexes, so they are searchable but have no references.
+
+Examples:
+
+| Ask | You get |
+| --- | --- |
+| “Which compilations quote Letter 26, 1900?” | 12 paragraphs, among them {3SM 17.1}, {4MR 16.3} and {PCL 20.3} |
+| “Count *anxiety* in Counsels for Youth.” | 215 paragraphs in all 11 volumes, 89 of them in *Counsels on Mental Health* |
+| “Search the Letters File Index for Bates.” | 5 entries, each with the letter’s file number and date |
+| “Get EGWD abstemious.2.” | The *Pocket Ellen G. White Dictionary*’s entry for “abstemious” |
 
 ## The Adventist Pioneers
 
@@ -257,7 +309,9 @@ The EPUBs carry the printed page breaks, so references are rebuilt the White Est
 | Books, pamphlets, Manuscript Releases, biography, reference works, research papers with page numbers | code page.paragraph | {AH 21.3}, {1BIO 52.3}, {MOL 145.2} |
 | Front matter | Roman page, marked editorial | {ApM iii.2} |
 | Periodicals | code, date par. n, numbered within each issue | {RH, November 21, 1907 par. 3} |
+| Letters and manuscripts | volume, document, par. n, numbered within each document | {7LtMs, Lt 70, 1891, par. 1} |
 | The few works without page numbers | code ¶n | {IRI ¶1} |
+| Dictionary entries | code headword.n | {EGWD abstemious.2} |
 
 **Unnumbered lines.** Some lines carry no paragraph number in the printed reference system, so they show as “(unnumbered line, DA p. 282)”. They are still in the text and searchable:
 
@@ -282,6 +336,8 @@ For a reference you will publish, check it on egwwritings.org.
 - the Topical Index, the Scripture Index and the Bibliography
 - Webster’s 1828 after the letter E, unless built with `webster_from_cdrom.py`
 - *IC* and Edersheim’s list of abbreviations, whose EPUBs are empty
+- *Christ Our Saviour*, which on the site only points to *The Story of Jesus*, and the titles the site sells or keeps for signed-in users
+- the site’s Topical Index: it is made as an EPUB but, being an index, it is not searched as text
 
 Five pamphlets whose EPUBs came out empty were rebuilt from the White Estate’s PDFs: PH045, PH083, PH088, PH141 and PH153. Their references match the CD-ROM index for 138 of 139 paragraphs.
 
@@ -291,25 +347,33 @@ Everything lives in the project folder (for example `C:\Users\<you>\Projects\egw
 
 | File | What it is |
 | --- | --- |
-| `data\` | The EPUBs (and the five source PDFs), named `en_CODE.epub` as downloaded, and the Pioneer EPUBs `apl_CODE.epub` |
+| `data\` | The EPUBs (and the five source PDFs), named `en_CODE.epub` as downloaded, the EPUBs made from the site’s text (`en_1LtMs.epub` … `en_25LtMs.epub` and 79 others) with the site’s packages in `data\ltms_json\` and `data\site_json\`, and the Pioneer EPUBs `apl_CODE.epub` |
 | `works.json` | One entry per file: code, title, library, collection, year, author, and `skip` to leave a file out |
-| `egw2.sqlite` | The search index the connector reads (about 1 GB) |
+| `egw2.sqlite` | The search index the connector reads (about 1.3 GB) |
 | `build_index.py` | Builds `egw2.sqlite` from `data\` and `works.json` |
 | `server.py` | The connector Claude Desktop runs |
 | `pdf2epub.py` | Rebuilds an EPUB from a White Estate PDF |
 | `apl2epub.py` | Writes the Pioneer EPUBs from the CD-ROM connector’s index |
+| `ltms2epub.py` | Writes the 25 Letters and Manuscripts EPUBs from the site’s packages |
+| `site2epub.py` | Writes the site’s other titles without an EPUB from their packages |
 | `tests\` | The test suites and the comparison with the CD-ROM index |
 
 **Adding or replacing a book**
 
 1. Download its EPUB from egwwritings.org into `data\`, keeping the name `en_CODE.epub`.
 2. A replacement needs nothing else. For a new book, add an entry to `works.json`: copy one of the same kind and change `file`, `code`, `title` and `year`.
-3. Rebuild: `python build_index.py --out egw2.sqlite.new` (about 80 seconds).
+3. Rebuild: `python build_index.py --out egw2.sqlite.new` (about 90 seconds).
 4. Restart Claude Desktop. The connector swaps in `egw2.sqlite.new` when it starts; the old index stays in use until then.
 
 **A book whose EPUB is empty**
 
 Download its PDF instead and run `python pdf2epub.py --reference ..\egw-research-mcp-server\egw.sqlite data\en_CODE.pdf`, then rebuild. This needs the free Poppler tools (`pdftotext`) on your PATH; Claude can also run it for you. The `--reference` part lets the CD-ROM index settle page turns the PDF leaves unclear.
+
+**The Letters and Manuscripts EPUBs**
+
+They are made from the packages egwwritings.org’s reader downloads: `python ltms2epub.py --download` fetches the 25 packages again (about 50 MB, each checked against the site’s hash) and rewrites the EPUBs in about 15 seconds; without `--download` it uses the packages already in `data\ltms_json\`. Then rebuild as above. If the EPUBs are missing, the index is built without them and the build says so.
+
+The other titles the site shows without an EPUB are made the same way: `python site2epub.py --catalogue --download` reads the site’s list again, fetches the packages into `data\site_json\` and rewrites the EPUBs in about 25 seconds. Then rebuild.
 
 **The Pioneer EPUBs**
 
@@ -319,10 +383,12 @@ They are made from the CD-ROM connector’s index, so make them again only if yo
 
 ```
 python tests\check_index.py       integrity of the index
-python tests\test_tools.py        145 checks of every tool
+python tests\test_tools.py        184 checks of every tool
 python tests\test_performance.py  worst-case speed
 python tests\compare_with_cdrom.py egw2.sqlite ..\egw-research-mcp-server\egw.sqlite
 python tests\compare_apl.py ..\egw-research-mcp-server\egw.sqlite   the Pioneers, paragraph by paragraph
+python tests\check_ltms.py        the Letters and Manuscripts EPUBs against the site’s text
+python tests\check_site.py        the other EPUBs made from the site’s text
 ```
 
 Each prints PASS or FAIL lines and ends with the number of failures. After a change to `server.py`, restart Claude Desktop so it loads the new code.
@@ -348,7 +414,7 @@ The EPUBs, like the CD-ROM the Pioneer files come from, are licensed for your pe
 | Tool | Use it to | Example request |
 | --- | --- | --- |
 | `egw2_search` | Find paragraphs by words | “*righteousness by faith* as a phrase, oldest first” |
-| `egw2_get` | Get exact text by reference | “AH 21.3; RH Nov 21 1907 par. 3” |
+| `egw2_get` | Get exact text by reference | “AH 21.3; RH Nov 21 1907 par. 3; Lt 70, 1891, par. 1” |
 | `egw2_context` | Read around a reference | “SC 57.2 with three paragraphs either side” |
 | `egw2_read` | Read a work in order | “read the chapter *Gethsemane* in DA” |
 | `egw2_outline` | List chapters or articles | “the Review’s articles in 1888” |

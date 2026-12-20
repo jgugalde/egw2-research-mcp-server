@@ -32,13 +32,13 @@ with a note saying how to page on.
 
 | `library` | Contents | Reference form |
 |---|---|---|
-| `EGW` (default) | Ellen G. White: books, periodicals, pamphlets, Manuscript Releases, miscellaneous collections | `{DA 123.2}`, `{RH, November 21, 1907 par. 3}` |
+| `EGW` (default) | Ellen G. White: books, periodicals, pamphlets, Manuscript Releases, letters and manuscripts (25 volumes, 1844–1915), miscellaneous collections | `{DA 123.2}`, `{RH, November 21, 1907 par. 3}`, `{7LtMs, Lt 70, 1891, par. 1}` |
 | `BIO` | Biography: A. L. White's six volumes, *Woman of Vision*, *Ellen G. White in Europe*, the *Life Sketches* manuscript | `{1BIO 52.3}` |
-| `REF` | Reference works about her ministry | `{MOL 145.2}` |
+| `REF` | Reference works about her ministry, *Counsels for Youth*, *My Journey to Life* | `{MOL 145.2}`, `{CR 5.2}`, `{EGWD abstemious.2}` |
 | `DOC` | White Estate research documents | `{1856V 3.1}`, `{IRI ¶1}` |
 | `STOR` | Stories about Ellen G. White | `{AOT 12.1}` |
 | `SG` | Study guides to her books | `{DA-SG 5.1}` |
-| `HIST` | Historical works: D'Aubigné, Edersheim, Foxe, Luther, Wylie | `{FBOM 61.3}` |
+| `HIST` | Historical works: D'Aubigné, Edersheim, Foxe, Luther, Wylie, Josephus, Bunyan | `{FBOM 61.3}` |
 | `APL` | Words of the Adventist Pioneers (from the EGW Research 2008 CD-ROM), with the CD-ROM's references | `{1846 ORLC, LOM 36.1}` |
 
 `all` searches every library; several may be comma-separated (`"EGW,BIO"`).
@@ -51,11 +51,11 @@ Aliases: `white`, `writings`, `biography`, `reference works`, `documents`,
 
 | Parameter | Type | Meaning |
 |---|---|---|
-| `library` | string | Which writings: EGW = Ellen G. White (default; books, her SDA Bible Commentary comments, periodicals, pamphlets, Manuscript Releases, the original Testimony pamphlets and modern adaptations); BIO = her biography (A. L. White's 6 volumes, Woman of Vision, EGW in Europe); REF = reference works about her ministry (Messenger of the Lord, Her Critics ...); DOC = White Estate research documents (sanctuary, 1888, tithe, shut door ...); STOR = stories about her; SG = study guides to her books; APL = Words of the Adventist Pioneers (James White, Bates, Andrews, Uriah Smith, Loughborough, Waggoner, Jones and others, with the Review and Herald, Signs and other early periodicals); HIST = Historical Reference Works (D'Aubigne, Edersheim, Foxe, Luther, Wylie); or all. Several may be comma-separated, e.g. "EGW,BIO". When works are given, the default is every library those works belong to. |
+| `library` | string | Which writings: EGW = Ellen G. White (default; books, her SDA Bible Commentary comments, periodicals, pamphlets, Manuscript Releases, her letters and manuscripts 1844-1915 (the 25 bound volumes), the original Testimony pamphlets, the annotated Letters and Manuscripts and modern adaptations); BIO = her biography (A. L. White's 6 volumes, Woman of Vision, EGW in Europe); REF = reference works about her ministry (Messenger of the Lord, Her Critics, the Pocket EGW Dictionary, the letters and manuscripts file indexes ...), the White Estate's Adventist Beliefs studies (My Journey to Life) and Counsels for Youth; DOC = White Estate research documents (sanctuary, 1888, tithe, shut door ...); STOR = stories about her; SG = study guides to her books; APL = Words of the Adventist Pioneers (James White, Bates, Andrews, Uriah Smith, Loughborough, Waggoner, Jones and others, with the Review and Herald, Signs and other early periodicals); HIST = Historical Reference Works (D'Aubigne, Edersheim, Foxe, Luther, Wylie); or all. Several may be comma-separated, e.g. "EGW,BIO". When works are given, the default is every library those works belong to. |
 | `works` | array of strings | Limit to these work codes, e.g. ["DA","GC","RH"]. |
-| `section` | string | Collection within a library: BOOKS, PERIODICALS, PAMPHLETS, MANUSCRIPT RELEASES, MISCELLANEOUS COLLECTIONS (Ellen White); BIOGRAPHY; REFERENCE WORKS; RESEARCH DOCUMENTS; STORIES; STUDY GUIDES; HISTORICAL WORKS; and for the pioneers BOOKS, PAMPHLETS, PERIODICALS, LETTERS, SERMONS, STUDY GUIDES. |
-| `year_from` | integer | Periodical date year, else the work's publication year. |
-| `year_to` | integer | Up to this year (periodical date, else the work's publication year). |
+| `section` | string | Collection within a library: BOOKS, PERIODICALS, PAMPHLETS, MANUSCRIPT RELEASES, LETTERS AND MANUSCRIPTS, MISCELLANEOUS COLLECTIONS (Ellen White); BIOGRAPHY; REFERENCE WORKS, ADVENTIST BELIEFS, COUNSELS FOR YOUTH; RESEARCH DOCUMENTS; STORIES; STUDY GUIDES; HISTORICAL WORKS; and for the pioneers BOOKS, PAMPHLETS, PERIODICALS, LETTERS, SERMONS, STUDY GUIDES. |
+| `year_from` | integer | Year of a periodical issue, letter or manuscript, else the work's publication year. |
+| `year_to` | integer | Up to this year (periodical issue, letter or manuscript, else the work's publication year). |
 | `include_editorial` | boolean | Also search prefaces, forewords and compilers' notes (default false). |
 
 ## `egw2_search`
@@ -76,7 +76,7 @@ Also takes the [common filters](#common-filters).
 
 ## `egw2_get`
 
-Get the exact text of paragraphs by reference: 'DA 123.2', 'DA 123.2-4', 'DA 123' (whole page), 'DA 123-125', 'DA 123.2-124.1', '1MR 45.3', 'RH, November 21, 1907 par. 3', 'ST Jan 2 1893' (whole article). Biography as '1BIO 123.4'; research documents and reference works by page too, e.g. 'MOL 145.2'; the few works without page numbers as 'IRI ¶1'. Adventist Pioneers as the CD-ROM cites them, '1846 ORLC, LOM 36.1' or 'November 6, 1856 UrSe, ARSH 4.1', or simply 'LOM 36.1'. Index-style lists such as 'PP 317, 320-3; 3T 296' work too. Separate several refs with ';'. Use this to verify a quotation.
+Get the exact text of paragraphs by reference: 'DA 123.2', 'DA 123.2-4', 'DA 123' (whole page), 'DA 123-125', 'DA 123.2-124.1', '1MR 45.3', 'RH, November 21, 1907 par. 3', 'ST Jan 2 1893' (whole article). Biography as '1BIO 123.4'; research documents and reference works by page too, e.g. 'MOL 145.2'; the few works without page numbers as 'IRI ¶1'; the Pocket EGW Dictionary by headword, 'EGWD abstemious.2'. Adventist Pioneers as the CD-ROM cites them, '1846 ORLC, LOM 36.1' or 'November 6, 1856 UrSe, ARSH 4.1', or simply 'LOM 36.1'. Ellen White's letters and manuscripts as 'Lt 70, 1891, par. 1', 'Ms 75, 1897, pars. 2-4' or 'Lt 70, 1891' (the whole document), with or without the volume ('7LtMs, Lt 70, 1891, par. 1'). Index-style lists such as 'PP 317, 320-3; 3T 296' work too. Separate several refs with ';'. Use this to verify a quotation.
 
 | Parameter | Type | Required | Meaning |
 |---|---|---|---|

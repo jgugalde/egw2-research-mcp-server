@@ -31,9 +31,10 @@ Every EPUB has one entry:
 | `library`, `section` | `EGW`, `BIO`, `REF`, `DOC`, `STOR`, `SG`, `HIST` or `APL`, and the collection within it |
 | `old_code` | The same work's code in the CD-ROM index, where the two agree (used only by the comparison test) |
 | `skip` | A reason to leave the file out (an empty EPUB, an index rather than text) |
-| `rebuilt_from` | For EPUBs rebuilt from a PDF, the PDF's name; for the Pioneers, the CD-ROM export |
+| `rebuilt_from` | For EPUBs rebuilt from a PDF, the PDF's name; for the Pioneers, the CD-ROM export; for the Letters and Manuscripts, the site's content package |
 | `headings` | `section+chapter` where chapters restart in every section, as in the *SDA Bible Commentary*: headings read "Genesis, Chapter 3" and comments are indexed by verse (section 6) |
-| `refs` | `embedded` for the Pioneers: each paragraph carries its reference (section 8b) |
+| `refs` | `embedded` for the Pioneers, the Letters and Manuscripts and the other titles made from the site's text: each paragraph carries its reference (sections 8b–8d) |
+| `notes` | `sources` for the titles made by `site2epub.py`: their notes are the paragraphs' sources (section 8d) |
 
 The EPUBs' own metadata can't be trusted for this: research papers and even
 Edersheim are credited to "Ellen G. White", and some have no author at all.
@@ -189,9 +190,10 @@ their code.
 | `meta` | Build date, source and schema (`5-epub`) |
 | `topics`, `topic_lines`, `sindex`, `biblio` | Present for compatibility with the egw-research schema; empty |
 
-A build takes about 80 seconds (40 without the Pioneers) and writes
-`egw2.sqlite.new` first, then renames it. With the Pioneers the index is about
-1 GB: 1,050 works and 953,309 paragraphs, 930,959 of them with references.
+A build takes about 90 seconds and writes `egw2.sqlite.new` first, then
+renames it. With everything the index is about 1.3 GB: 1,153 works and
+1,218,095 paragraphs, 1,133,443 of them with references, and 172,093 Bible
+citations.
 
 ## 8. Books rebuilt from PDFs
 
@@ -249,6 +251,87 @@ CD-ROM uses works, including an issue known only by month (`February 1851
 JWe, ARSH 41.2`) and the occasional space before the comma (`April 1896 ,
 GCB 730.4`). `LOM 36.1` works too.
 
+## 8c. Letters and Manuscripts
+
+The White Estate's 25 bound volumes of Ellen White's letters and manuscripts
+(`1LtMs` … `25LtMs`, 1844–1915) can be read on egwwritings.org but have no
+EPUB. The site's reader downloads each volume as a ZIP of JSON files (one per
+chapter, every paragraph with its type, class and reference), from the link
+the catalogue gives as `download` (`/content/books/13961/download`, which
+redirects to a file named with its MD5 hash). `ltms2epub.py --download`
+fetches the 25 packages into `data/ltms_json/` and checks each against that
+hash; then it follows each volume's chain of paragraphs (`id_next`) and
+writes `data/en_NLtMs.epub`.
+
+A volume is laid out by year (`h2`), then Letters and Manuscripts (`h3`), then
+document (`h4`, "Lt 70, 1891"). Each document opens with unnumbered lines
+(addressee or title, place, date, and a note on where it was copied from or
+published), then her numbered paragraphs. The site's reference is per
+document, `7LtMs, Lt 70, 1891, par. 1`, so it is carried as attributes, as for
+the Pioneers:
+
+```html
+<p class="standard-indented" data-ref="7LtMs, Lt 70, 1891, par. 1" data-code="7LtMs"
+   data-para="1" data-doc="Lt 70, 1891" data-date="1891-05"
+   data-heading="Lt 70, 1891 — White, W. C. — Petoskey, Michigan — May 1891"
+   data-main="1">[First four pages missing.] Today I am not feeling very well ...</p>
+```
+
+| From the package | In the EPUB and the index |
+|---|---|
+| Numbered paragraph (`refcode_short` ends in `par. N`) | `data-ref`, `data-para`; her text (`main` = 1) |
+| Addressee, title, place, date, "Copied from" line, `*****` | Unnumbered, editorial (`main` = 0), searched with `include_editorial` |
+| Section heading inside a document (`h5`, `h6`) | The subheading of the paragraphs under it; it shares its paragraph number with the paragraph after it, so it is not numbered itself |
+| The document's date (`start` of its date line) | `data-date` as ISO (`1891-05`, `1891-05-27`): year filters and date order use it. Undated documents ("ND") take the year they are filed under |
+| Notes (`<sup class="footnote">`) | EPUB footnotes, not indexed as paragraphs |
+| Links to books and the Bible | Kept as spans with their title; the site's internal ids are dropped |
+| Words written in between the lines, in angle brackets | Kept as printed: “The Lord &lt;has instructed&gt; me” |
+
+`tests/check_ltms.py` reads every EPUB with the indexer's own reader and
+compares it with the packages: all 200,768 paragraphs in order with the same
+text, all 150,059 references, all 2,003 notes and all 9,373 document headings.
+A sample of paragraphs was also compared with the live site.
+
+`server.py` reads `Lt 70, 1891, par. 1`, `Ms 75, 1897, pars. 2-4`,
+`Letter 86, 1906` (the whole document) and `7LtMs, Lt 70, 1891, par. 1`; the
+year names the volume. Compilations cite these documents by the pages of the
+original ("Letter 86, 1906, 3"), which the volumes do not number, so that form
+returns the whole document with a note saying so.
+
+## 8d. Other titles from the site's text
+
+`site2epub.py` does the same for the rest of the site's English titles that
+have no EPUB. It reads the site's catalogue (`/content/books?lang=en`, 1,505
+titles, and the folder tree), keeps the titles of the EGW Writings and
+Reference collections that anyone may download (80), and writes each as
+`data/en_CODE.epub`, with every paragraph's reference as attributes, as in
+section 8c. The packages have the same layout as the letters', so the same
+cleaner reads them.
+
+| From the package | In the EPUB and the index |
+|---|---|
+| `refcode_short` `CR 5.2`, `FJAJ i.3` | `data-ref`, page and paragraph |
+| `EGWD abstemious.2` (a dictionary entry) | `data-ref`, the headword as the page label |
+| A heading's reference (`CR 5`), `PH077 .0`, `LtsIdx` | No reference: the site numbers no paragraph there |
+| `LifeBoat September 1,  1909.0` | No reference: every paragraph of *The Life Boat* is paragraph 0 on the site |
+| `h2`–`h3` · `h4`–`h6` | The paragraph's heading · subheading |
+| Under a Preface, Foreword, Introduction ...; wholly in `non-egw-*` spans | Editorial (`main` = 0), as in section 5 |
+| `<sup class="footnote">`, `"chapterendnote"` | EPUB footnotes and endnotes; the index keeps them as the paragraph's source (`"notes": "sources"` in `works.json`), and finds a source printed in Ellen White's text as in section 5 |
+| Lists (`ul`, `ol`) | One block per item, the list's reference on its first |
+
+`works.json` gets each title in its library and collection (`PLACE` in the
+script) and labels the adaptations as their forewords do: *The Conflict*
+series (2024) adapts *Patriarchs and Prophets*, *Prophets and Kings*, *The
+Desire of Ages*, *The Acts of the Apostles* and *The Great Controversy* "in
+today's language". *Christ Our Saviour* gets no EPUB: its only text is "Please
+see Story of Jesus". The Topical Index is written as an EPUB (301,539 lines)
+but skipped by the index, like the Scripture Index: it is an index, not text.
+
+`tests/check_site.py` reads every EPUB with the indexer's reader and compares
+it with its package: all 365,579 paragraphs, 353,983 references and 8,753
+notes. Ten paragraphs from different titles were also compared with the live
+site.
+
 ## 9. The server
 
 `server.py` speaks JSON-RPC over standard input and output (protocol versions
@@ -273,6 +356,11 @@ effect at the next start. Results are cut at 60,000 characters. Set
   page, paragraph number, author, headings and editorial flag. All 542,456
   match; the only change is one stray form feed in *American Sentinel*, which
   becomes a space.
-- **The test suites** in `tests/`: integrity of the index, 145 checks of
+- **The EPUBs made from the site's text against the site.** `tests/check_ltms.py`
+  and `tests/check_site.py` read every EPUB with the indexer's reader and
+  compare it with the site's packages: all 566,347 paragraphs, 504,042
+  references and 10,756 notes match. The packages match the site's hashes,
+  and 15 paragraphs sampled from them match the live site.
+- **The test suites** in `tests/`: integrity of the index, 184 checks of
   every tool over stdio, and worst-case timings (every call under 3 seconds,
 most well under 1).

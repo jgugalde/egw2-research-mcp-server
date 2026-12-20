@@ -5,7 +5,7 @@
 | Tool | Use it to | Example request |
 |---|---|---|
 | `egw2_search` | Find paragraphs by words | "*righteousness by faith* as a phrase, oldest first" |
-| `egw2_get` | Get exact text by reference | "AH 21.3; RH Nov 21 1907 par. 3" |
+| `egw2_get` | Get exact text by reference | "AH 21.3; RH Nov 21 1907 par. 3; Lt 70, 1891, par. 1" |
 | `egw2_context` | Read around a reference | "SC 57.2 with three paragraphs either side" |
 | `egw2_read` | Read a work in order | "read the chapter *Gethsemane* in DA" |
 | `egw2_outline` | List chapters or articles | "the Review's articles in 1888" |
@@ -18,7 +18,8 @@
 
 ## Libraries
 
-`EGW` Ellen White (default) · `BIO` biography · `REF` reference works ·
+`EGW` Ellen White (default) · `BIO` biography · `REF` reference works,
+Counsels for Youth, Adventist Beliefs ·
 `DOC` research documents · `STOR` stories · `SG` study guides ·
 `HIST` historical works · `APL` Adventist Pioneers · `all`
 
@@ -36,6 +37,9 @@ Searches cover `EGW` unless you name a library.
 | `RH, November 21, 1907 par. 3` · `RH Nov. 21, 1907 par 3` | A periodical paragraph |
 | `RH Nov 21 1907` · `ST 1893-01-02 par 1` | A whole issue · an ISO date |
 | `IRI ¶1` | Works without page numbers |
+| `EGWD abstemious.2` | A dictionary entry, by headword |
+| `Lt 70, 1891, par. 1` · `Ms 75, 1897, pars. 2-4` · `7LtMs, Lt 70, 1891, par. 1` | Letters and Manuscripts (the year names the volume) |
+| `Letter 86, 1906` · `Letter 86, 1906, 3` | A whole letter · a compilation's page citation (returns the whole letter) |
 | `PP 317, 320-1; 3T 296` | Topical-Index style lists |
 | `1846 ORLC, LOM 36.1` · `November 6, 1856 UrSe, ARSH 4.1-3` | Adventist Pioneers, as the CD-ROM cites them |
 | `LOM 36.1` · `ND JNA, DSD 4.1` | A Pioneer page.paragraph · an undated Pioneer work |

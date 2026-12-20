@@ -20,7 +20,7 @@ import traceback
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 DB_PATH = os.environ.get("EGW2_DB", os.path.join(HERE, "egw2.sqlite"))
-SERVER_INFO = {"name": "egw2-research", "version": "2.3.0"}
+SERVER_INFO = {"name": "egw2-research", "version": "2.4.0"}
 PROTOCOLS = ["2025-06-18", "2025-03-26", "2024-11-05"]
 MAX_OUT = 60000          # characters per tool result
 
@@ -277,11 +277,53 @@ REF_SPLIT = re.compile(r"[;\n]+")
 APL_REF = re.compile(r"^(.*\S) ?, ([A-Za-z][\w/]*) ([0-9A-Za-z]{1,6})(?:[.:](\d+)(?: ?- ?(\d+))?)?$")
 
 
+# Letters and Manuscripts, the 25 bound volumes: "Lt 70, 1891, par. 1", "Ms 75, 1897, pars. 2-4",
+# "Letter 86, 1906" (the whole document), "7LtMs, Lt 70, 1891, par. 1" (the volume is optional: the year
+# names it). Compilations cite "Letter 86, 1906, 3" or "Ms 75, 1897, pp. 1, 2": there the number after
+# the year is the page of the original, which these volumes do not number, so the whole document is shown.
+LTMS_REF = re.compile(
+    r"^(?:(\d{1,2}) ?LtMs,? )?(Lt|Ltr|Letter|Ms|MS|Manuscript)\.? (\d+[A-Za-z]?),? (\d{4})"
+    r"(?:(?:,? ?(?:pars?\.?|paragraphs?|\u00b6) ?(\d+)(?: ?- ?(\d+))?)|(,? ?(?:pp?\.? ?)?\d+(?:(?: ?- ?|, ?)\d+)*))?\.?$",
+    re.I)
+LTMS_VOLUMES = [(1, 1844, 1868), (2, 1869, 1875), (3, 1876, 1882), (4, 1883, 1886), (5, 1887, 1888),
+                (6, 1889, 1890), (7, 1891, 1892)] + [(v, 1885 + v, 1885 + v) for v in range(8, 25)] + \
+               [(25, 1910, 1915)]
+
+
+def ltms_parse(s):
+    """(volume code, document "Lt 70, 1891", par1, par2, page_note) for a Letters and Manuscripts reference."""
+    m = LTMS_REF.match(s)
+    if not m:
+        return None
+    vol, kind, num, year, p1, p2, pages = m.groups()
+    kind = "Lt" if kind.lower().startswith("l") else "Ms"
+    y = int(year)
+    if vol is None:
+        vol = next((v for v, a, b in LTMS_VOLUMES if a <= y <= b), None)
+        if vol is None:
+            raise ValueError("%s: Ellen White's letters and manuscripts run from 1844 to 1915; no volume "
+                             "covers %d." % (s, y))
+    return "%sLtMs" % int(vol), "%s %s, %d" % (kind, num.lower(), y), p1, p2, bool(pages)
+
+
+def ltms_where(parsed):
+    code, doc, p1, p2, _ = parsed
+    prefix = "%s, %s, par. " % (code, doc)
+    where, params = "p.ref_code=? AND p.ref >= ? AND p.ref < ?", [code, prefix, prefix + "\uffff"]
+    if p1:
+        where += " AND p.para BETWEEN ? AND ?"
+        params += [int(p1), int(p2 or p1)]
+    return where, params, "letter"
+
+
 def ref_where(ref):
     """Turn one user reference into (where, params, kind)."""
     s = ref.strip().strip("{}").strip()
     s = s.replace("\u2013", "-").replace("\u2014", "-")
     s = re.sub(r"\s+", " ", s)
+    lt = ltms_parse(s)
+    if lt:
+        return ltms_where(lt)
     # Periodical: "RH, November 21, 1907 par. 3" / "RH Nov 21 1907" / "RH, Nov. 21, 1907, par 3-5"
     m = re.match(r"^(.+?),? ([A-Za-z]{3,9})\.? (\d{1,2}),? (\d{4})(?:,? ?(?:par\.?|p\.?|¶) ?(\d+)(?: ?- ?(\d+))?)?$", s)
     if m and m.group(2)[:3].lower() in MON_ABBR:
@@ -350,6 +392,10 @@ def expand_refs(text):
     for part in REF_SPLIT.split(text):
         part = part.strip().strip(".")
         if not part:
+            continue
+        if LTMS_REF.match(re.sub(r"\s+", " ", part.strip("{}").replace("\u2013", "-"))):   # "Lt 70, 1891": one reference
+            out.append(part)
+            code = None
             continue
         if code and re.match(r"^\d[\dk\-\u2013:.]*(?:,\s*\d[\dk\-\u2013:.]*)*$", part):   # pages only
             part = code + " " + part
@@ -446,7 +492,7 @@ def t_count(a):
     if arg_bool(a, "by_decade"):
         dec = run_fts("SELECT (" + YEAR + "/10)*10 d, count(*) n " + frm +
                       " GROUP BY d ORDER BY d", params).fetchall()
-        out.append("By decade (periodical date, else the work's publication year): " +
+        out.append("By decade (the date of a periodical issue, letter or manuscript, else the work's publication year): " +
                    ", ".join("%ss %d" % (r["d"], r["n"]) for r in dec if r["d"]))
         out.append("Note: compilations carry their compilation year, not the year she wrote the passage.")
     return "\n".join(out)
@@ -470,6 +516,12 @@ def t_get(a):
             out.append("%s: not found. Check the work code with egw2_list_works, or search for the words."
                        % ref.strip())
             continue
+        lt = ltms_parse(re.sub(r"\s+", " ", ref.strip().strip("{}").replace("\u2013", "-")))
+        if lt and lt[4]:
+            out.append("Note: in \u201c%s\u201d the number after the year is a page of the original %s, which "
+                       "Letters and Manuscripts does not number; here is the whole document (%d paragraphs). "
+                       "Search within it for the words to find the passage." % (ref.strip(), lt[1].split()[0] == "Lt"
+                                                                             and "letter" or "manuscript", len(rows)))
         out += [fmt_para(r) for r in rows]
         if len(rows) >= 300:
             out.append("(Stopped at 300 paragraphs.)")
@@ -865,8 +917,11 @@ def t_about(a):
     return ("\n".join(out) + "\n\nSearches cover the Ellen White writings unless library is set." +
             "\nSource: EPUB books of the Ellen G. White Estate (egwwritings.org). Cite quotations by the "
             "{reference} shown with each paragraph: page.paragraph as printed ({AH 21.3}), date and "
-            "paragraph for periodicals ({RH, November 21, 1907 par. 3}), or work code and paragraph "
-            "number for the few works without page numbers ({HRSC \u00b612}). Paragraphs of compilations "
+            "paragraph for periodicals ({RH, November 21, 1907 par. 3}), document and paragraph for her "
+            "letters and manuscripts ({7LtMs, Lt 70, 1891, par. 1}; 'Lt 70, 1891, par. 1' finds it too), or "
+            "work code and paragraph number for the few works without page numbers ({HRSC \u00b612}). "
+            "The letters and manuscripts were made into EPUBs by ltms2epub.py from the White Estate's own "
+            "content packages, which the site offers instead of EPUBs. Paragraphs of compilations "
             "show their original source when the book gives one; egw2_from_source searches those." +
             ("\nThe Words of the Adventist Pioneers come from the EGW Research 2008 CD-ROM (converted to EPUB by "
              "apl2epub.py) and keep the CD-ROM's references: year or date, author, work code and page.paragraph, "
@@ -967,14 +1022,18 @@ STR, INT, BOOL = {"type": "string"}, {"type": "integer"}, {"type": "boolean"}
 WORKS = {"type": "array", "items": {"type": "string"},
          "description": "Limit to these work codes, e.g. [\"DA\",\"GC\",\"RH\"]."}
 SECTION = dict(STR, description="Collection within a library: BOOKS, PERIODICALS, PAMPHLETS, MANUSCRIPT RELEASES, "
-                                 "MISCELLANEOUS COLLECTIONS (Ellen White); BIOGRAPHY; REFERENCE WORKS; RESEARCH "
+                                 "LETTERS AND MANUSCRIPTS, MISCELLANEOUS COLLECTIONS (Ellen White); BIOGRAPHY; REFERENCE WORKS, "
+                                 "ADVENTIST BELIEFS, COUNSELS FOR YOUTH; RESEARCH "
                                  "DOCUMENTS; STORIES; STUDY GUIDES; HISTORICAL WORKS; and for the pioneers BOOKS, "
                                  "PAMPHLETS, PERIODICALS, LETTERS, SERMONS, STUDY GUIDES.")
 LIBRARY = dict(STR, description="Which writings: EGW = Ellen G. White (default; books, her SDA Bible Commentary "
                                 "comments, periodicals, pamphlets, "
-                                "Manuscript Releases, the original Testimony pamphlets and modern adaptations); BIO = "
+                                "Manuscript Releases, her letters and manuscripts 1844-1915 (the 25 bound volumes), the original "
+                                "Testimony pamphlets, the annotated Letters and Manuscripts and modern adaptations); BIO = "
                                 "her biography (A. L. White's 6 volumes, Woman of Vision, EGW in Europe); REF = "
-                                "reference works about her ministry (Messenger of the Lord, Her Critics ...); DOC = "
+                                "reference works about her ministry (Messenger of the Lord, Her Critics, the Pocket EGW "
+                                "Dictionary, the letters and manuscripts file indexes ...), the White Estate's Adventist "
+                                "Beliefs studies (My Journey to Life) and Counsels for Youth; DOC = "
                                 "White Estate research documents (sanctuary, 1888, tithe, shut door ...); STOR = "
                                 "stories about her; SG = study guides to her books; APL = Words of the Adventist Pioneers "
                                 "(James White, Bates, Andrews, Uriah Smith, Loughborough, Waggoner, Jones and others, "
@@ -983,8 +1042,8 @@ LIBRARY = dict(STR, description="Which writings: EGW = Ellen G. White (default; 
                                 "e.g. \"EGW,BIO\". When works are given, the default is every library those works "
                                 "belong to.")
 COMMON = {"library": LIBRARY, "works": WORKS, "section": SECTION,
-          "year_from": dict(INT, description="Periodical date year, else the work's publication year."),
-          "year_to": dict(INT, description="Up to this year (periodical date, else the work's publication year)."),
+          "year_from": dict(INT, description="Year of a periodical issue, letter or manuscript, else the work's publication year."),
+          "year_to": dict(INT, description="Up to this year (periodical issue, letter or manuscript, else the work's publication year)."),
           "include_editorial": dict(BOOL, description="Also search prefaces, forewords and compilers' notes (default false).")}
 
 TOOLS = [
@@ -1019,8 +1078,10 @@ TOOLS = [
      "Get the exact text of paragraphs by reference: 'DA 123.2', 'DA 123.2-4', 'DA 123' (whole page), "
      "'DA 123-125', 'DA 123.2-124.1', '1MR 45.3', 'RH, November 21, 1907 par. 3', 'ST Jan 2 1893' "
      "(whole article). Biography as '1BIO 123.4'; research documents and reference works by page too, "
-     "e.g. 'MOL 145.2'; the few works without page numbers as 'IRI ¶1'. Adventist Pioneers as the CD-ROM "
+     "e.g. 'MOL 145.2'; the few works without page numbers as 'IRI ¶1'; the Pocket EGW Dictionary by headword, 'EGWD abstemious.2'. Adventist Pioneers as the CD-ROM "
      "cites them, '1846 ORLC, LOM 36.1' or 'November 6, 1856 UrSe, ARSH 4.1', or simply 'LOM 36.1'. "
+     "Ellen White's letters and manuscripts as 'Lt 70, 1891, par. 1', 'Ms 75, 1897, pars. 2-4' or 'Lt 70, 1891' "
+     "(the whole document), with or without the volume ('7LtMs, Lt 70, 1891, par. 1'). "
      "Index-style lists such as 'PP 317, 320-3; 3T 296' work too. "
      "Separate several refs with ';'. Use this to verify a quotation.",
      {"refs": dict(STR, description="One or more references separated by ';'.")}, ["refs"]),

@@ -1,5 +1,55 @@
 # Changelog
 
+## 2.4.0 — 2026-12-20
+
+Ellen White's *Letters and Manuscripts*, the White Estate's 25 bound volumes
+(1844–1915), and 79 other titles that egwwritings.org shows but offers no EPUB
+of.
+
+- **`ltms2epub.py`** fetches the site's own content packages for the 25 volumes
+  (`--download`, into `data/ltms_json/`, each checked against the site's hash)
+  and writes `data/en_1LtMs.epub` … `en_25LtMs.epub`: 9,373 documents, 200,768
+  paragraphs, 150,059 of them numbered with the site's reference
+  (`7LtMs, Lt 70, 1891, par. 1`), and 2,003 notes as EPUB footnotes.
+  `--update-works` adds them to `works.json` (library `EGW`, section
+  `LETTERS AND MANUSCRIPTS`). `tests/check_ltms.py` checks every paragraph,
+  reference, note and document heading against the packages.
+- **Index.** The volumes use embedded references, like the Pioneers. Each
+  paragraph carries its document's heading (number, addressee or title, place,
+  date) and its date, so year filters and date order use the date of the
+  letter, not of the volume. The addressee, place, date and "Copied from" lines
+  are editorial. Footnotes of embedded works are no longer indexed as
+  paragraphs. 34,549 Bible citations in the letters.
+- **`egw2_get`** reads `Lt 70, 1891, par. 1`, `Ms 75, 1897, pars. 2-4`,
+  `Letter 86, 1906` (the whole document) and the site's `7LtMs, Lt 70, 1891,
+  par. 1`; the year names the volume. A compilation's page citation
+  ("Letter 86, 1906, 3") returns the whole document with a note. A year outside
+  1844–1915 says so.
+- `tests/check_index.py` accepts the letters' interlineations in angle brackets
+  ("The Lord &lt;has instructed&gt; me"), which are the text, not leftover tags.
+- **`site2epub.py`**, for the site's other English titles without an EPUB. It
+  reads the site's catalogue (1,505 English titles, 837 without an EPUB), keeps
+  those of the EGW Writings and Reference collections that anyone can download
+  (80), fetches their packages into `data/site_json/` (each checked against
+  the site's hash) and writes 79 EPUBs (*Christ Our Saviour* only points to
+  *The Story of Jesus*). `--update-works` adds them to `works.json`:
+  - `EGW`: *Christian Service* vol. 2, *Principles for Christian Leaders*,
+    *The Three Angels' Messages*, *Jesus, Name Above All Names*, *Story of
+    Hope*, *Story of Redemption* (Easy English), *The Conflict* series (1TC–5TC,
+    labelled as adaptations), T21, T25, PH077, *The Life Boat*, and the
+    annotated *Ellen G. White Letters and Manuscripts*, vol. 1;
+  - `REF`: *Counsels for Youth* (11), *My Journey to Life* and *28 Fundamental
+    Beliefs* (new collections `COUNSELS FOR YOUTH` and `ADVENTIST BELIEFS`),
+    *The Pocket Ellen G. White Dictionary*, two *The Gift of Prophecy* titles,
+    and the Letters and Manuscript File Indexes;
+  - `DOC`: 12 research documents; `HIST`: Josephus (2) and *The Pilgrim's
+    Progress*.
+  The Topical Index is made but not indexed (an index, not text). Notes and
+  chapter endnotes become the paragraph's source, as in the other books: 7,971
+  paragraphs. `tests/check_site.py` checks every paragraph, reference and note.
+- The index: 1,153 works, 1,218,095 paragraphs, 172,093 Bible citations.
+- Tests: `tests/test_tools.py` 184 checks.
+
 ## 2.3.0 — 2026-12-20
 
 Fixes for the differences found comparing this index with egw-research.

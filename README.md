@@ -7,7 +7,12 @@ writings from the **EPUB books the Ellen G. White Estate publishes on
 Adventist Pioneers** (James White, Joseph Bates, J. N. Andrews, Uriah Smith,
 J. N. Loughborough, E. J. Waggoner, A. T. Jones and others, with the Review and
 Herald and the other early periodicals), converted to EPUB from your EGW
-Research 2008 CD-ROM.
+Research 2008 CD-ROM. It also holds her **Letters and Manuscripts**, the
+White Estate's 25 bound volumes (1844–1915), which the site offers to read but
+not as EPUBs: `ltms2epub.py` makes the EPUBs from the site's own text, and
+`site2epub.py` does the same for 79 other titles of the site's EGW Writings and
+Reference collections that have no EPUB (*Principles for Christian Leaders*,
+*The Conflict* series, *Counsels for Youth*, Josephus …).
 
 It is the companion of
 [egw-research-mcp-server](https://github.com/jgugalde/egw-research-mcp-server),
@@ -22,30 +27,32 @@ It runs entirely on your computer and needs nothing beyond the Python standard
 library.
 
 > **No text from the books is included in this repository.** You download the
-> EPUBs from egwwritings.org, make the Pioneer EPUBs from your own CD-ROM index,
-> and build the index yourself, for your personal use. See [Copyright](#copyright).
+> EPUBs from egwwritings.org, make the rest from the site's text with
+> `ltms2epub.py` and `site2epub.py` and the Pioneer EPUBs from your own CD-ROM
+> index, and build the index yourself, for your personal use. See [Copyright](#copyright).
 
 ## What it contains
 
-Built from 655 White Estate EPUBs and 399 Pioneer EPUBs (1,050 works indexed,
-953,309 paragraphs):
+Built from 651 White Estate EPUBs, 103 made from the site's text (the 25
+Letters and Manuscripts volumes and 78 other titles) and 399 Pioneer EPUBs
+(1,153 works indexed, 1,218,095 paragraphs):
 
 | Library | Contents | Paragraphs |
 |---|---|---|
-| `EGW` | Books, her comments in the *SDA Bible Commentary* (vols. 1–7A), 67 periodicals (Review and Herald, Signs of the Times, Youth's Instructor …), pamphlets, the original Testimony pamphlets, Manuscript Releases, miscellaneous collections, modern adaptations | 311,603 |
+| `EGW` | Books, her comments in the *SDA Bible Commentary* (vols. 1–7A), 67 periodicals (Review and Herald, Signs of the Times, Youth's Instructor …), pamphlets, the original Testimony pamphlets, Manuscript Releases, her letters and manuscripts 1844–1915 (9,373 documents in 25 volumes, and the annotated volume 1), miscellaneous collections, modern adaptations (*The Conflict* series …) | 535,859 |
 | `BIO` | A. L. White's six-volume biography, *Woman of Vision*, *Ellen G. White in Europe* | 21,772 |
-| `REF` | Reference works about her ministry (*Messenger of the Lord*, *Ellen G. White and Her Critics* …) | 22,081 |
-| `DOC` | White Estate research documents | 16,250 |
+| `REF` | Reference works about her ministry (*Messenger of the Lord*, *Ellen G. White and Her Critics*, *The Pocket Ellen G. White Dictionary*, the letters and manuscripts file indexes …), *Counsels for Youth* (11 volumes) and *My Journey to Life* (Adventist Beliefs) | 57,352 |
+| `DOC` | White Estate research documents | 17,194 |
 | `STOR` | Stories about her | 4,337 |
 | `SG` | Study guides to 29 of her books | 12,081 |
-| `HIST` | D'Aubigné, Edersheim, Foxe, Luther, Wylie | 22,729 |
+| `HIST` | D'Aubigné, Edersheim, Foxe, Luther, Wylie, Josephus, Bunyan | 27,044 |
 | `APL` | Words of the Adventist Pioneers: 243 books, 106 pamphlets, 39 periodicals (the *Review and Herald* 1850–1904, Himes's *Signs of the Times* 1840–1845, *The Present Truth*, *The Signs of the Times*, the General Conference Bulletins, *American Sentinel* …), letters, a sermon and study guides | 542,456 |
 
 Searches cover Ellen White's writings unless you name another library, so the
 Pioneers appear only when you ask for them (`library: "APL"`, "pioneers", or
 `all`).
 
-Plus 120,882 Bible citations (for `egw2_scripture`) and Webster's 1828
+Plus 172,093 Bible citations (for `egw2_scripture`) and Webster's 1828
 Dictionary: the whole dictionary (70,568 entries) when you copy it from the
 egw-research index with `python webster_from_cdrom.py
 ../egw-research-mcp-server/egw.sqlite`, otherwise A to E only (the White
@@ -56,7 +63,7 @@ Estate's EPUB ends at EXISTENCE).
 | Tool | Purpose |
 |---|---|
 | `egw2_search` | Full-text search: all words, phrase, any word, near, prefix or FTS5 syntax; filter by library, work, collection or year; sort by relevance, date or book order. |
-| `egw2_get` | Exact text by reference: `AH 21.3`, `DA 123.2-4`, `DA 123`, `SC 57.2-58.1`, `RH, November 21, 1907 par. 3`, `RH Nov 21 1907`, `IRI ¶1`, Pioneers as the CD-ROM cites them (`1846 ORLC, LOM 36.1`, `November 6, 1856 UrSe, ARSH 4.1-3`) or simply `LOM 36.1`, or index lists such as `PP 317, 320-3; 3T 296`. |
+| `egw2_get` | Exact text by reference: `AH 21.3`, `DA 123.2-4`, `DA 123`, `SC 57.2-58.1`, `RH, November 21, 1907 par. 3`, `RH Nov 21 1907`, `IRI ¶1`, dictionary entries by headword (`EGWD abstemious.2`), letters and manuscripts (`Lt 70, 1891, par. 1`, `Ms 75, 1897, pars. 2-4`, `Letter 86, 1906` for the whole document), Pioneers as the CD-ROM cites them (`1846 ORLC, LOM 36.1`, `November 6, 1856 UrSe, ARSH 4.1-3`) or simply `LOM 36.1`, or index lists such as `PP 317, 320-3; 3T 296`. |
 | `egw2_context` | The paragraphs before and after a reference. |
 | `egw2_read` | Read a work in order from a heading, a reference or a paragraph number. |
 | `egw2_outline` | Chapters of a book, or articles of a periodical, with the reference each starts at. |
@@ -106,10 +113,31 @@ and an MCP client such as [Claude Desktop](https://claude.ai/download).
    `en_RH.epub` …). The White Estate's full collection, with an EPUB download
    for each book, is at
    [egwwritings.org/allCollection/en](https://egwwritings.org/allCollection/en).
-   `works.json` lists the 655 files the index expects;
+   `works.json` lists the 655 files to download, beside those the scripts below
+   make;
    [data/README.md](data/README.md) explains.
 
-3. **Make the Pioneer EPUBs** (optional). If you also have
+3. **Make the Letters and Manuscripts EPUBs.** egwwritings.org has no EPUB of
+   the 25 bound volumes, but its reader downloads each one as a package of the
+   site's text and references. This fetches the 25 packages into
+   `data/ltms_json/` (about 50 MB, each checked against the hash the site gives)
+   and writes `data/en_1LtMs.epub` … `en_25LtMs.epub` (about 15 seconds, 36 MB):
+
+   ```
+   python ltms2epub.py --download
+   ```
+
+   `python tests/check_ltms.py` then checks every paragraph, reference and note
+   of the EPUBs against the packages. The other titles without an EPUB are
+   made the same way (`site2epub.py`, about 54 MB of packages into
+   `data/site_json/`, 79 EPUBs in about 25 seconds), and checked by
+   `python tests/check_site.py`:
+
+   ```
+   python site2epub.py --download
+   ```
+
+4. **Make the Pioneer EPUBs** (optional). If you also have
    [egw-research-mcp-server](https://github.com/jgugalde/egw-research-mcp-server)
    built from your EGW Research 2008 CD-ROM, write its 399 Pioneer works into
    `data/` as `apl_CODE.epub` (about 15 seconds, about 100 MB):
@@ -121,8 +149,8 @@ and an MCP client such as [Claude Desktop](https://claude.ai/download).
    Without it the index is built without the `APL` library, and the build says
    so in one line.
 
-4. **Build the index** (about 80 seconds and 1 GB with the Pioneers; about
-   40 seconds and 450 MB without):
+5. **Build the index** (about 90 seconds and 1.3 GB with the Pioneers, less
+   without them):
 
    ```
    python build_index.py
@@ -130,7 +158,7 @@ and an MCP client such as [Claude Desktop](https://claude.ai/download).
 
    It prints the paragraphs per library and any files it skipped.
 
-5. **Add the server to Claude Desktop.** In `claude_desktop_config.json`
+6. **Add the server to Claude Desktop.** In `claude_desktop_config.json`
    (on Windows `%APPDATA%\Claude\claude_desktop_config.json`), add inside
    `"mcpServers"`:
 
@@ -146,7 +174,7 @@ and an MCP client such as [Claude Desktop](https://claude.ai/download).
    [claude_desktop_config.example.json](claude_desktop_config.example.json)
    has the whole file.
 
-6. **Restart Claude Desktop** (quit it from the system tray or menu bar) and
+7. **Restart Claude Desktop** (quit it from the system tray or menu bar) and
    ask: "Using EGW2, what does the index contain?"
 
 ## Updating
@@ -160,16 +188,24 @@ and an MCP client such as [Claude Desktop](https://claude.ai/download).
   This needs `pdftotext` ([Poppler](https://poppler.freedesktop.org/)). Five
   pamphlets were rebuilt this way.
 - **Rebuilt the CD-ROM index?** Run `apl2epub.py` again, then `build_index.py`.
+- **Letters and Manuscripts updated on the site?** Run `python ltms2epub.py
+  --download` again, then `build_index.py`.
+- **New titles on the site without an EPUB?** Run `python site2epub.py
+  --catalogue --download --update-works`, then `build_index.py`. A title in a
+  collection the script does not know yet stops it, with the collection's name:
+  add it to `PLACE` in `site2epub.py`.
 
 ## Tests
 
 ```
 python tests/check_index.py        # integrity of egw2.sqlite
-python tests/test_tools.py         # 145 checks over stdio: protocol, every tool, every reference format
+python tests/test_tools.py         # 184 checks over stdio: protocol, every tool, every reference format
 python tests/test_quick.py         # 20 quick end-to-end checks
 python tests/test_performance.py   # worst-case timings
 python tests/compare_with_cdrom.py egw2.sqlite ../egw-research-mcp-server/egw.sqlite
 python tests/compare_apl.py ../egw-research-mcp-server/egw.sqlite   # the Pioneers, paragraph by paragraph
+python tests/check_ltms.py         # the Letters and Manuscripts EPUBs against the site's text
+python tests/check_site.py         # the other site2epub.py EPUBs against the site's text
 ```
 
 Each prints PASS/FAIL lines and exits with the number of failures. The last
@@ -178,6 +214,10 @@ of its 269,588 references point to the same paragraph. Most of the rest are
 edition differences ([details](docs/HOW-IT-WORKS.md#10-how-it-was-verified)).
 `compare_apl.py` checks that all 542,456 Pioneer paragraphs, with their
 references, dates, authors and headings, match the CD-ROM index exactly.
+`check_ltms.py` checks that all 200,768 paragraphs of the Letters and
+Manuscripts, with their 150,059 references and 2,003 notes, are in the EPUBs as
+the site has them; `check_site.py` does the same for the 365,579 paragraphs of
+the other 79 titles.
 
 ## Project layout
 
@@ -187,10 +227,12 @@ references, dates, authors and headings, match the CD-ROM index exactly.
 | `build_index.py` | Builds `egw2.sqlite` from `data/` and `works.json` |
 | `pdf2epub.py` | Rebuilds an EPUB from a White Estate PDF |
 | `apl2epub.py` | Writes the Words of the Adventist Pioneers as EPUBs from the CD-ROM index |
-| `works.json` | The catalogue: one entry per EPUB with code, title, library, collection, year, author (1,054 entries, 399 of them Pioneer works) |
+| `ltms2epub.py` | Writes the 25 volumes of Letters and Manuscripts as EPUBs from the site's content packages |
+| `site2epub.py` | Lists the site's other English titles without an EPUB and writes them as EPUBs from their packages |
+| `works.json` | The catalogue: one entry per EPUB with code, title, library, collection, year, author (1,158 entries: 759 White Estate works, 399 Pioneer works) |
 | `tests/` | Test suites and the comparison with the CD-ROM index |
 | `docs/` | Documentation |
-| `data/` | Your EPUBs, and the `apl_*.epub` you make (git-ignored) |
+| `data/` | Your EPUBs, the EPUBs you make (`en_NLtMs.epub`, the other site titles, `apl_*.epub`), and the site's packages in `ltms_json/` and `site_json/` (git-ignored) |
 | `egw2.sqlite` | The index you build (git-ignored) |
 
 ## Limitations
@@ -206,10 +248,22 @@ references, dates, authors and headings, match the CD-ROM index exactly.
   par. 1` against `January 1896 LTNe, GCB 650.3`), but `works: ["GCB"]`
   covers both; add `library` to choose.
 - Without `webster_from_cdrom.py`, Webster's 1828 covers A to E only.
+- The Letters and Manuscripts number paragraphs within each document (`Lt 70,
+  1891, par. 1`). Compilations cite the pages of the original instead
+  (“Letter 86, 1906, 3”); `egw2_get` then returns the whole document and says
+  why. Words she wrote in between the lines are printed in angle brackets, as
+  on the site (“The Lord &lt;has instructed&gt; me”).
 - Modern adaptations (*Humble Hero*, *Steps to Jesus* …), condensations
   (*From Eternity Past* …) and devotionals with inclusive wording (*Homeward
   Bound*, *From the Heart* …) say so in brackets after their title, as their
   forewords do. Quote Ellen White from the original book.
+- Of the site's 837 English titles without an EPUB, these 104 come from the
+  EGW Writings and Reference collections. *Christ Our Saviour* only points to
+  *The Story of Jesus*; the Topical Index is made as an EPUB but not indexed (an
+  index, not text); 18 titles are sold or need a sign-in; the Bible tools and the
+  site's Pioneer Library are not included. The site numbers no paragraph of
+  *The Life Boat* or of the letters and manuscripts file indexes, so they have no
+  references, only text.
 - `IC` and Edersheim's list of abbreviations (`LTJML`) are empty on
   egwwritings.org and have no PDF; the Scripture Index EPUB (`EGWSI`) is not
   indexed.
@@ -224,7 +278,8 @@ Estate, Inc. The biographies, reference works, research documents, stories and
 study guides are © their authors and publishers. The Words of the Adventist
 Pioneers collection is © the Adventist Pioneer Library (aplib.org) in its form
 and format, and is for your personal use like the CD-ROM it comes from; the
-`apl_*.epub` files you make stay in `data/`. Each White Estate EPUB is licensed "for
+`apl_*.epub` files you make stay in `data/`, as do the Letters and Manuscripts
+EPUBs and packages. Each White Estate EPUB is licensed "for
 use solely by you for your own personal use" and does not permit
 republication or distribution.
 
