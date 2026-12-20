@@ -336,6 +336,20 @@ has("periodicals still the CD-ROM's", G("November 6, 1856 UrSe, ARSH 4.1"), "{No
 has("CD-ROM text the site lacks is kept", s.tool("egw2_search", query="Richard Julian Hammond", library="APL",
     include_editorial=True, limit=2), "The Commandment to Restore and to Build Jerusalem", "[editorial]")
 has("about the Pioneers", s.tool("egw2_about"), "aplsite2epub.py", "[Note: ...]")
+# ------------------------------------------------------------------ from_source and the letters and manuscripts (2.6.0)
+has("from_source names the original manuscript", s.tool("egw2_from_source", source="Manuscript 15, 1906", full_text=False),
+    "The original: {21LtMs, Ms 15, 1906}", "It is Time for Thee, Lord, to Work", "Editors' note:", "3BC 1153",
+    "{3BC 1153.1}", "{3BC 1153.3}")
+has("from_source: Ms, MS and Manuscript are one", s.tool("egw2_from_source", source="MS 69, 1896", full_text=False),
+    "{11LtMs, Ms 69, 1896}", "{3BC 1152.9}", "{1SM 115.3}")
+has("from_source: a letter with pages", s.tool("egw2_from_source", source="Letter 86, 1906, 3", full_text=False),
+    "{21LtMs, Lt 86, 1906}", "{3SM 36.3}")
+check("from_source: no loose match for a manuscript (Romans 15 is not Ms 15)",
+      "7MR 271.3" not in s.tool("egw2_from_source", source="Manuscript 15, 1906", full_text=False, limit=100))
+has("from_source: a manuscript the volumes lack", s.tool("egw2_from_source", source="Ms 999, 1906"),
+    "not in the Letters and Manuscripts volumes")
+has("source in parentheses at the end (Bible Commentary)", G("3BC 1153.1"), "Source: MS 15, 1906")
+check("a Bible text in parentheses is not a source", "Source:" not in G("5T 135.4"))
 s.p.stdin.close()
 s.p.wait(timeout=10)
 err = s.p.stderr.read().decode("utf8", "replace")

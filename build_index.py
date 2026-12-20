@@ -636,7 +636,24 @@ def setup_inline_sources(catalog):
     BIBLE_HEAD_RE = re.compile(r"^(?:See |Compare |Cf\. )?(?:%s)\.? \d" % "|".join(re.escape(n) for n in names))
 
 
-def inline_source(text):
+# The Bible Commentary's Ellen G. White comments, Lift Him Up and a few others print the source in
+# parentheses at the end instead: "...would not longer restrain Himself (MS 15, 1906)." The same tests
+# apply to what is inside the parentheses, so "(Psalm 119:126)." is still not taken for a source.
+SRC_PAREN_RE = re.compile(r"\(([^()]{3,200})\)[\s.?!\u201d\"]*$")
+
+
+def inline_source(text, paren=False):
+    """The source printed after a dash at the end of a paragraph (or, with paren, in parentheses
+    at its end), or None."""
+    src = dash_source(text)
+    if src is None and paren and text.rstrip().rstrip(".?!\u201d\" ").endswith(")"):
+        m = SRC_PAREN_RE.search(text)
+        if m:
+            src = dash_source("\u2014" + m.group(1))
+    return src
+
+
+def dash_source(text):
     """The source printed after a dash at the end of a paragraph, or None."""
     if "\u2014" not in text and "--" not in text:
         return None
@@ -828,7 +845,8 @@ def parse_work(w, path, writer, wid, warn):
                 plabel = it["page"]
                 pg = int(plabel) if plabel.isdigit() else None
         src = ("cls=%s" % it["cls"]) if DEBUG_CLS else \
-            (it["src"] or (inline_source(it["text"]) if egw_lib and it["main"] else None))
+            (it["src"] or (inline_source(it["text"], paren=not periodical and w.get("section") != "LETTERS AND MANUSCRIPTS")
+                          if egw_lib and it["main"] else None))
         writer.add(wid, seq, ref, rcode, pg, plabel, para, it["pdate"], it["heading"], it["sub"],
                    it["main"], None, it["text"], src)
     return sum(1 for it in items if it["numbered"]), has_pages

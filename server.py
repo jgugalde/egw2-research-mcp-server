@@ -20,7 +20,7 @@ import traceback
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 DB_PATH = os.environ.get("EGW2_DB", os.path.join(HERE, "egw2.sqlite"))
-SERVER_INFO = {"name": "egw2-research", "version": "2.5.0"}
+SERVER_INFO = {"name": "egw2-research", "version": "2.6.0"}
 PROTOCOLS = ["2025-06-18", "2025-03-26", "2024-11-05"]
 MAX_OUT = 60000          # characters per tool result
 
@@ -955,6 +955,72 @@ def expand_source_code(q):
     return "%s, %s" % (title, page)
 
 
+SOURCE_NORM = ("(' ' || replace(replace(replace(replace(replace(replace(replace(replace(p.source, char(8217), char(39)), "
+               "',', ' '), '.', ' '), ';', ' '), ':', ' '), '(', ' '), ')', ' '), '  ', ' ') || ' ')")
+SOURCE_NORM = "replace(replace(%s, '  ', ' '), '  ', ' ')" % SOURCE_NORM
+LTMS_KINDS = {"Ms": ("Manuscript", "Ms"), "Lt": ("Letter", "Lt", "Ltr")}
+
+
+def ltms_original(lt):
+    """(heading, paragraphs, editors' notes) of a letter or manuscript in the Letters and Manuscripts
+    volumes, or None when it is not there."""
+    code, doc = lt[0], lt[1]
+    prefix = "%s, %s, par. " % (code, doc)
+    row = db().execute("SELECT p.work_id, p.heading, count(*) AS n FROM paras p WHERE p.ref_code=? AND p.ref >= ? "
+                       "AND p.ref < ? GROUP BY p.work_id, p.heading ORDER BY n DESC LIMIT 1",
+                       (code, prefix, prefix + "\uffff")).fetchone()
+    if not row:
+        return None
+    notes = [r[0] for r in db().execute(
+        "SELECT text FROM paras WHERE work_id=? AND heading=? AND ref IS NULL AND main=0 ORDER BY id",
+        (row["work_id"], row["heading"])) if re.search(r"published in|Formerly|used in", r[0])]
+    return row["heading"], row["n"], notes
+
+
+def from_letter(a, asked, lt, limit, offset, ids):
+    """egw2_from_source for 'Manuscript 15, 1906' or 'Letter 86, 1906, 3': the original in the Letters and
+    Manuscripts volumes, then the compilation paragraphs that cite it, whether the note says Manuscript,
+    Ms or MS (Letter, Lt or Ltr)."""
+    code, doc = lt[0], lt[1]
+    kind, rest = doc.split(" ", 1)                       # "Ms", "15, 1906"
+    num, year = [x.strip() for x in rest.split(",")]
+    out = []
+    orig = ltms_original(lt)
+    if orig:
+        heading, n, notes = orig
+        vol = int(re.match(r"\d+", code).group())
+        out.append("The original: {%s, %s} %s (Letters and Manuscripts, volume %d; %d paragraphs). Read it "
+                   "with egw2_get '%s' or egw2_read work=%s heading='%s'."
+                   % (code, doc, heading.split(" \u2014 ", 1)[1] if " \u2014 " in heading else heading,
+                      vol, n, doc, code, doc))
+        for t in notes:
+            out.append("Editors' note: " + t)
+    else:
+        out.append("%s is not in the Letters and Manuscripts volumes of this index." % doc)
+    conds = ["%s LIKE ?" % SOURCE_NORM for _ in LTMS_KINDS[kind]]
+    params = ["%% %s %s %s %%" % (k, num, year) for k in LTMS_KINDS[kind]]
+    where = ["p.source IS NOT NULL", "(" + " OR ".join(conds) + ")"]
+    if ids:
+        where.append("p.work_id IN (%s)" % ",".join("?" * len(ids)))
+        params += ids
+    frm = "FROM paras p JOIN works w ON w.id=p.work_id WHERE " + " AND ".join(where)
+    total = db().execute("SELECT count(*) " + frm, params).fetchone()[0]
+    if not total:
+        out.append("No compilation paragraph in this index gives %s as its source." % doc)
+        return "\n\n".join(out)
+    rows = db().execute("SELECT p.*, w.code AS wcode, w.title, w.year, w.section, w.library, w.author AS wauthor "
+                        + frm + " ORDER BY p.id LIMIT ? OFFSET ?", params + [limit, offset]).fetchall()
+    full = arg_bool(a, "full_text", True)
+    out.append("%d paragraphs give %s as their source (%s; showing %d-%d)."
+               % (total, doc, " or ".join("%s %s, %s" % (k, num, year) for k in LTMS_KINDS[kind]),
+                  offset + 1, offset + len(rows)))
+    for r in rows:
+        out.append(fmt_para(r) if full else "%s\n   Source: %s" % (cite(r), r["source"]))
+    if total > offset + len(rows):
+        out.append("More: offset=%d" % (offset + len(rows)))
+    return clip(("\n\n" if full else "\n").join(out))
+
+
 def t_from_source(a):
     """Paragraphs of compilations whose printed source matches, e.g. 'Ministry of Healing, 349' or 'RH June 10, 1902'."""
     q = (a.get("source") or "").strip()
@@ -964,6 +1030,13 @@ def t_from_source(a):
     offset = arg_int(a, "offset", 0, 0)
     ids = find_work_ids(arg_list(a, "works"))
     asked = q
+    lt = None
+    try:
+        lt = ltms_parse(re.sub(r"\s+", " ", q.strip(" .").replace("\u2013", "-")))
+    except ValueError:
+        pass
+    if lt:
+        return from_letter(a, asked, lt, limit, offset, ids)
     read_as = expand_source_code(q)
     if read_as:
         q = read_as
@@ -1136,8 +1209,11 @@ TOOLS = [
      "paragraph cites, e.g. 'The Ministry of Healing, 349', 'Review and Herald, June 10, 1902', 'Manuscript 12, 1894'. "
      "The exact citation is matched first; if none, any source note containing all its words and its numbers "
      "as written ('7:14' is volume 7, page 14, never 5:146). Shows where a passage was reprinted. A source "
-     "printed at the end of the paragraph itself ('...\u2014Testimonies for the Church 7:14 (1902).') counts "
-     "too. A book code with a page, such as '7T 14' or 'MH 349', is read as its title.",
+     "printed at the end of the paragraph itself ('...\u2014Testimonies for the Church 7:14 (1902).' or, as in "
+     "the Bible Commentary, '... (MS 15, 1906).') counts too. A book code with a page, such as '7T 14' or "
+     "'MH 349', is read as its title. For a letter or manuscript ('Manuscript 15, 1906', 'Letter 86, 1906, 3') "
+     "the original in the Letters and Manuscripts volumes is named first, with the editors' note on where it "
+     "was published, and Manuscript, Ms and MS (Letter, Lt and Ltr) are taken as the same.",
      {"source": dict(STR, description="Words of the source, e.g. 'Signs of the Times, August 5, 1875'."),
       "works": WORKS, "full_text": dict(BOOL, description="Whole paragraphs (default true) or just references."),
       "limit": dict(INT, description="1-100, default 30."),

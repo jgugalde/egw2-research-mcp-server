@@ -215,7 +215,7 @@ and an MCP client such as [Claude Desktop](https://claude.ai/download).
 
 ```
 python tests/check_index.py        # integrity of egw2.sqlite
-python tests/test_tools.py         # 194 checks over stdio: protocol, every tool, every reference format
+python tests/test_tools.py         # 201 checks over stdio: protocol, every tool, every reference format
 python tests/test_quick.py         # 20 quick end-to-end checks
 python tests/test_performance.py   # worst-case timings
 python tests/compare_with_cdrom.py egw2.sqlite ../egw-research-mcp-server/egw.sqlite

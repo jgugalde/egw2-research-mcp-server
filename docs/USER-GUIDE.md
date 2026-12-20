@@ -1,6 +1,6 @@
 # EGW2 Research connector: user guide
 
-For version 2.5.0. Tool parameters are in [TOOLS.md](TOOLS.md), the build and reference rules in [HOW-IT-WORKS.md](HOW-IT-WORKS.md), and a one-page summary in [QUICK-REFERENCE.md](QUICK-REFERENCE.md).
+For version 2.6.0. Tool parameters are in [TOOLS.md](TOOLS.md), the build and reference rules in [HOW-IT-WORKS.md](HOW-IT-WORKS.md), and a one-page summary in [QUICK-REFERENCE.md](QUICK-REFERENCE.md).
 
 ## What the connector is
 
@@ -218,7 +218,7 @@ Each paragraph is cited the way the site cites it, numbered within its document:
 
 You can leave out the volume (“Lt 70, 1891, par. 1”): the year names it. Ask for a whole document with “Letter 86, 1906”. Each result names the document with its addressee or title, place and date (“Lt 70, 1891 — White, W. C. — Petoskey, Michigan — May 1891”). The addressee, place, date and “Copied from …” lines at the head of each document stay in the text without a number, marked editorial, as on the site.
 
-Compilations cite these documents by the pages of the original: “Letter 86, 1906, pp. 1, 2, 4”. The bound volumes number paragraphs instead, so for such a citation `egw2_get` returns the whole document and says why. `egw2_from_source` and `egw2_get` work together here: find where a compilation got a passage, then read the letter it came from.
+Compilations cite these documents by the pages of the original: “Letter 86, 1906, pp. 1, 2, 4”. The bound volumes number paragraphs instead, so for such a citation `egw2_get` returns the whole document and says why. `egw2_from_source` and `egw2_get` work together here: find where a compilation got a passage, then read the letter it came from. Ask `egw2_from_source` for the document itself (“Manuscript 15, 1906”) and it names the original first, with the editors’ note on where it was published, then the compilation paragraphs that cite it as Manuscript, Ms or MS.
 
 Words she wrote in between the lines are printed in angle brackets, as on the site: “The Lord &lt;has instructed&gt; me”.
 
@@ -386,7 +386,7 @@ They are made from the CD-ROM connector’s index: `python apl2epub.py ..\egw-re
 
 ```
 python tests\check_index.py       integrity of the index
-python tests\test_tools.py        194 checks of every tool
+python tests\test_tools.py        201 checks of every tool
 python tests\test_performance.py  worst-case speed
 python tests\compare_with_cdrom.py egw2.sqlite ..\egw-research-mcp-server\egw.sqlite
 python tests\compare_apl.py ..\egw-research-mcp-server\egw.sqlite   the CD-ROM Pioneers, paragraph by paragraph

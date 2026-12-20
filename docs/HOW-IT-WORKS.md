@@ -130,11 +130,19 @@ paragraph instead, after a dash at its end ("...—Testimonies for the Church
 7:14 (1902)."). `build_index.py` takes such a trailing citation as the
 source when it starts with an Ellen White title or code, a letter or
 manuscript number or a periodical, and is not a Bible reference: about
-28,000 paragraphs, beside the 15,764 with notes. `egw2_from_source` searches
+28,000 paragraphs, beside the 15,764 with notes. The Bible Commentary's Ellen
+G. White comments and *Lift Him Up* put it in parentheses at the end instead
+("...would not longer restrain Himself (MS 15, 1906)."); outside the
+periodicals and the letters and manuscripts, what is inside such closing
+parentheses is put through the same tests, for 2,504 more. `egw2_from_source` searches
 the column: first for the citation as written (punctuation and a leading
 "The" ignored; a book code with a page, "7T 14" or "MH 349", is read as its
 title), then, if nothing matches, for notes with all the words and every
-number whole, colon kept, so "7:14" never matches "5:146".
+number whole, colon kept, so "7:14" never matches "5:146". For a letter or
+manuscript it first names the document itself in the Letters and Manuscripts
+volumes, with the editors' note on where it was published, then lists the
+notes that give it as "Manuscript", "Ms" or "MS" ("Letter", "Lt" or "Ltr")
+with that number and year, and no looser match.
 
 ## 6. Bible citations and Webster
 
@@ -417,6 +425,6 @@ effect at the next start. Results are cut at 60,000 characters. Set
   compare it with the site's packages: all 566,347 paragraphs, 504,042
   references and 10,756 notes match. The packages match the site's hashes,
   and 15 paragraphs sampled from them match the live site.
-- **The test suites** in `tests/`: integrity of the index, 194 checks of
+- **The test suites** in `tests/`: integrity of the index, 201 checks of
   every tool over stdio, and worst-case timings (every call under 3 seconds,
 most well under 1).

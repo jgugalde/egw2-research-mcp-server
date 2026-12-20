@@ -1,5 +1,27 @@
 # Changelog
 
+## 2.6.0 — 2026-12-20
+
+`egw2_from_source` finds a letter or manuscript itself, and the sources the
+Bible Commentary prints in parentheses.
+
+- **The original first.** For a letter or manuscript (`Manuscript 15, 1906`,
+  `Letter 86, 1906, 3`) `egw2_from_source` now names the document in the
+  Letters and Manuscripts volumes before the compilations that cite it: its
+  reference, title or addressee, place, date and length, how to read it, and
+  the editors' note on where it was published ("Portions of this manuscript are
+  published in 3BC 1153"). A document the volumes lack is said to be missing.
+- **Manuscript, Ms and MS are one** (Letter, Lt and Ltr too), and the number
+  must stand next to the word: "Manuscript 15, 1906" no longer matches a note
+  that mentions Romans 15 and 1906.
+- **Sources in parentheses.** The Ellen G. White comments in the *SDA Bible
+  Commentary*, *Lift Him Up* and a few other books end a passage with its
+  source in parentheses, not after a dash: "...would not longer restrain
+  Himself (MS 15, 1906)." `build_index.py` now takes these as the paragraph's
+  source, with the same tests (so "(Psalm 119:126)." is still not one): 2,504
+  more paragraphs, mostly in the seven Bible Commentary volumes and LHU.
+- `tests/test_tools.py`: 201 checks, 0 failures.
+
 ## 2.5.0 — 2026-12-20
 
 The Words of the Adventist Pioneers refreshed from egwwritings.org's Adventist
