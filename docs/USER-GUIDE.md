@@ -355,4 +355,4 @@ The EPUBs, like the CD-ROM the Pioneer files come from, are licensed for your pe
 | `egw2_define` | Webster 1828, A to E | “define *conversation*” |
 | `egw2_about` | Show what the index holds | “what does EGW2 contain?” |
 
-Libraries: `EGW` Ellen White (default) · `BIO` biography · `REF` reference works · `DOC` research documents · `STOR` stories · `SG` study guides · `HIST` historical works · `all`.
+Libraries: `EGW` Ellen White (default) · `BIO` biography · `REF` reference works · `DOC` research documents · `STOR` stories · `SG` study guides · `HIST` historical works · `APL` Adventist Pioneers · `all`.
