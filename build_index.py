@@ -203,6 +203,10 @@ def last_verse(book, chapter):
     return v[chapter - 1] if v and 1 <= chapter <= len(v) else None
 
 
+VERSE_HEAD_RE = re.compile(r"^(.+?), (?:Chapter|Psalm) (\d+)\b")
+VERSE_LEAD_RE = re.compile(r"^(\d{1,3}(?:\s*[-\u2013]\s*\d{1,3})?(?:\s*,\s*\d{1,3}(?:\s*[-\u2013]\s*\d{1,3})?)*)(?=\.|\s*\(|\s+[A-Z])")
+VERSE_PART_RE = re.compile(r"(\d{1,3})(?:\s*[-\u2013]\s*(\d{1,3}))?")
+
 # Works whose text runs footnote numbers into the verse ("Matthew 28:99" = 28:9, note 9): there two
 # digits past the chapter's end are split too.
 NOTES_RUN_IN = {"CIS"}
@@ -577,6 +581,7 @@ def parse_work(w, path, writer, wid, warn):
     prefix = []                  # salutation waiting to join the next paragraph
     since_head = True            # a heading came after the last paragraph
     is_bio = w.get("library") == "BIO"
+    join_heads = w.get("headings") == "section+chapter"   # chapters restart in every section
 
     def set_page(label):
         nonlocal page, first_marker
@@ -588,6 +593,8 @@ def parse_work(w, path, writer, wid, warn):
         if periodical:
             return {"heading": " ".join(x for x in (issue_label, ptitle) if x) or chapter,
                     "sub": sub, "issue": issue_label, "pdate": pdate}
+        if join_heads and section and chapter:     # "Genesis, Chapter 3" (SDA Bible Commentary)
+            return {"heading": "%s, %s" % (section, chapter), "sub": sub, "issue": None, "pdate": None}
         return {"heading": chapter or section, "sub": sub, "issue": None, "pdate": None}
 
     for b in blocks:
@@ -783,6 +790,8 @@ class Writer:
         """)
         self.works, self.rows, self.srows, self.webster = [], [], [], []
         self.fixed = set()             # SCRIPTURE_FIXES applied
+        self.verse_works = set()       # work ids whose comments are headed by verse numbers
+        self._verse = None             # (work, heading, [(book, chapter, v1, v2)]) of the comment in progress
         self.pid = 0
 
     def new_work(self, code, title, year, section, library, author, file):
@@ -794,6 +803,31 @@ class Writer:
         self.pid += 1
         self.rows.append((self.pid, work_id, seq, ref, code, page, plabel, para, pdate,
                           heading, sub, main, author, text, source))
+
+    def commented_verses(self, wid, heading, text):
+        """The verses a Bible-commentary paragraph comments on: its heading names the book and chapter
+        ("Genesis, Chapter 3", "Psalms, Psalm 104") and the comment opens with the verse numbers
+        ("15.", "1-3, 14 (Philippians 2:5-8)"); the paragraphs after it continue the same comment."""
+        m = VERSE_HEAD_RE.match(heading or "")
+        canon = ALIAS.get(m.group(1).lower()) if m else None
+        if not canon:
+            self._verse = None
+            return []
+        ch = int(m.group(2))
+        last = last_verse(canon, ch)
+        lead = VERSE_LEAD_RE.match(text)
+        if lead and last:
+            out = []
+            for a, b in VERSE_PART_RE.findall(lead.group(1)):
+                v1, v2 = int(a), int(b or a)
+                if 1 <= v1 <= last:
+                    out.append((canon, ch, v1, min(max(v1, v2), last)))
+            if out:
+                self._verse = (wid, heading, out)
+                return out
+        if self._verse and self._verse[:2] == (wid, heading):
+            return self._verse[2]
+        return []
 
     def end_work(self):
         if len(self.rows) >= 20000:
@@ -808,6 +842,9 @@ class Writer:
                 self.fixed.add(r[3])
             for b in scripture_refs(text, self.works[r[1] - 1][1] in NOTES_RUN_IN):
                 self.srows.append((r[0],) + b)
+            if r[1] in self.verse_works and r[3]:
+                for b in self.commented_verses(r[1], r[9], r[13]):
+                    self.srows.append((r[0],) + b)
         self.db.executemany("INSERT INTO paras VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)", self.rows)
         self.db.executemany("INSERT INTO scripture VALUES (?,?,?,?,?)", self.srows)
         self.rows, self.srows = [], []
@@ -887,6 +924,8 @@ def main(argv):
             title = "%s (%s)" % (title, e["year"])
         wid = w.new_work(e["code"], title, e.get("year"), e.get("section"), e.get("library"),
                          e.get("author"), e["file"])
+        if e.get("headings") == "section+chapter":
+            w.verse_works.add(wid)
         try:
             n, paged = parse_work(e, path, w, wid, warn)
         except Exception as ex:   # keep going; report at the end

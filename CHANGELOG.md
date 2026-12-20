@@ -1,5 +1,24 @@
 # Changelog
 
+## 2.2.0 — 2026-12-20
+
+Nine more Ellen White books, found missing by comparing `data/` with the
+White Estate's collection page (all 1,505 English titles, 658 of them EPUBs):
+
+- *Ellen G. White Comments, SDA Bible Commentary*, vols. 1–7 and 7A (`1BC`
+  … `7BC`, `7ABC`), from the Bible › Commentaries collection, and *Christian
+  Service* (`ChS`; listed on the site as `1ChS`, whose download link fails, so
+  the file is `en_ChS.epub`). 5,086 numbered paragraphs; 98.6% of the CD-ROM's
+  references to them point to the same paragraph.
+- `works.json` `"headings": "section+chapter"`: the commentary's headings read
+  "Genesis, Chapter 3" instead of a bare "Chapter 3", and each comment is
+  indexed under the verse it comments on (6,636 citations), so
+  `egw2_scripture` finds it.
+- Index: 1,050 works, 953,309 paragraphs, 930,959 with references; 120,882
+  Bible citations. The other works are unchanged.
+- Tests: `tests/test_tools.py` 145 checks. `data/README.md` says where these
+  books are on the site.
+
 ## 2.1.1 — 2026-12-19
 
 Bible citations (`build_index.py`):

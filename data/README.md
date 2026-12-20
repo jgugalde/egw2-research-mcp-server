@@ -12,8 +12,8 @@ use only, and must not be committed.
 
 ## Which files
 
-`works.json` in the project folder lists every file the index expects (1,045
-entries: 646 White Estate EPUBs and 399 Pioneer works), with its code, title,
+`works.json` in the project folder lists every file the index expects (1,054
+entries: 655 White Estate EPUBs and 399 Pioneer works), with its code, title,
 library and collection. A file that is not
 listed there is not indexed; add an entry for it to include it.
 
@@ -28,10 +28,18 @@ listed there is not indexed; add an entry for it to include it.
 
 A duplicate download named like `en_CODE (1).epub` can be deleted.
 
+Two books sit outside the EGW Writings collection or under another name:
+
+- **Ellen G. White Comments, SDA Bible Commentary** (`en_1BC.epub` … `en_7BC.epub`,
+  `en_7ABC.epub`) are in the **Bible › Commentaries** collection.
+- **Christian Service** is listed as `1ChS`, but its download link fails; the file
+  is served under its old name, `en_ChS.epub`
+  ([direct link](https://media2.egwwritings.org/epub/en_ChS.epub)).
+
 ## The Adventist Pioneers
 
-The Words of the Adventist Pioneers are not on egwwritings.org as EPUBs.
-`apl2epub.py` writes them from the index of
+Almost none of the Words of the Adventist Pioneers are on egwwritings.org as
+EPUBs (2 of its 676 Pioneer titles). `apl2epub.py` writes them from the index of
 [egw-research-mcp-server](https://github.com/jgugalde/egw-research-mcp-server),
 which you build from your own EGW Research 2008 CD-ROM:
 

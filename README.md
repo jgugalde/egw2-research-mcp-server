@@ -27,12 +27,12 @@ library.
 
 ## What it contains
 
-Built from 646 White Estate EPUBs and 399 Pioneer EPUBs (1,041 works indexed,
-948,221 paragraphs):
+Built from 655 White Estate EPUBs and 399 Pioneer EPUBs (1,050 works indexed,
+953,309 paragraphs):
 
 | Library | Contents | Paragraphs |
 |---|---|---|
-| `EGW` | Books, 67 periodicals (Review and Herald, Signs of the Times, Youth's Instructor …), pamphlets, the original Testimony pamphlets, Manuscript Releases, miscellaneous collections, modern adaptations | 306,515 |
+| `EGW` | Books, her comments in the *SDA Bible Commentary* (vols. 1–7A), 67 periodicals (Review and Herald, Signs of the Times, Youth's Instructor …), pamphlets, the original Testimony pamphlets, Manuscript Releases, miscellaneous collections, modern adaptations | 311,603 |
 | `BIO` | A. L. White's six-volume biography, *Woman of Vision*, *Ellen G. White in Europe* | 21,772 |
 | `REF` | Reference works about her ministry (*Messenger of the Lord*, *Ellen G. White and Her Critics* …) | 22,081 |
 | `DOC` | White Estate research documents | 16,250 |
@@ -45,7 +45,7 @@ Searches cover Ellen White's writings unless you name another library, so the
 Pioneers appear only when you ask for them (`library: "APL"`, "pioneers", or
 `all`).
 
-Plus 114,246 Bible citations (for `egw2_scripture`) and Webster's 1828
+Plus 120,882 Bible citations (for `egw2_scripture`) and Webster's 1828
 Dictionary, **A to E only** (the White Estate's EPUB ends at EXISTENCE).
 
 ## Tools
@@ -103,7 +103,7 @@ and an MCP client such as [Claude Desktop](https://claude.ai/download).
    `en_RH.epub` …). The White Estate's full collection, with an EPUB download
    for each book, is at
    [egwwritings.org/allCollection/en](https://egwwritings.org/allCollection/en).
-   `works.json` lists the 646 files the index expects;
+   `works.json` lists the 655 files the index expects;
    [data/README.md](data/README.md) explains.
 
 3. **Make the Pioneer EPUBs** (optional). If you also have
@@ -162,7 +162,7 @@ and an MCP client such as [Claude Desktop](https://claude.ai/download).
 
 ```
 python tests/check_index.py        # integrity of egw2.sqlite
-python tests/test_tools.py         # 140 checks over stdio: protocol, every tool, every reference format
+python tests/test_tools.py         # 145 checks over stdio: protocol, every tool, every reference format
 python tests/test_quick.py         # 20 quick end-to-end checks
 python tests/test_performance.py   # worst-case timings
 python tests/compare_with_cdrom.py egw2.sqlite ../egw-research-mcp-server/egw.sqlite
@@ -170,8 +170,8 @@ python tests/compare_apl.py ../egw-research-mcp-server/egw.sqlite   # the Pionee
 ```
 
 Each prints PASS/FAIL lines and exits with the number of failures. The last
-compares references with the CD-ROM index: for the 382 works in both, 94.9%
-of its 264,506 references point to the same paragraph. Most of the rest are
+compares references with the CD-ROM index: for the 391 works in both, 95.0%
+of its 269,588 references point to the same paragraph. Most of the rest are
 edition differences ([details](docs/HOW-IT-WORKS.md#10-how-it-was-verified)).
 `compare_apl.py` checks that all 542,456 Pioneer paragraphs, with their
 references, dates, authors and headings, match the CD-ROM index exactly.
@@ -184,7 +184,7 @@ references, dates, authors and headings, match the CD-ROM index exactly.
 | `build_index.py` | Builds `egw2.sqlite` from `data/` and `works.json` |
 | `pdf2epub.py` | Rebuilds an EPUB from a White Estate PDF |
 | `apl2epub.py` | Writes the Words of the Adventist Pioneers as EPUBs from the CD-ROM index |
-| `works.json` | The catalogue: one entry per EPUB with code, title, library, collection, year, author (1,045 entries, 399 of them Pioneer works) |
+| `works.json` | The catalogue: one entry per EPUB with code, title, library, collection, year, author (1,054 entries, 399 of them Pioneer works) |
 | `tests/` | Test suites and the comparison with the CD-ROM index |
 | `docs/` | Documentation |
 | `data/` | Your EPUBs, and the `apl_*.epub` you make (git-ignored) |

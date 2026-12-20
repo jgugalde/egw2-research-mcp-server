@@ -20,7 +20,7 @@ import traceback
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 DB_PATH = os.environ.get("EGW2_DB", os.path.join(HERE, "egw2.sqlite"))
-SERVER_INFO = {"name": "egw2-research", "version": "2.1.1"}
+SERVER_INFO = {"name": "egw2-research", "version": "2.2.0"}
 PROTOCOLS = ["2025-06-18", "2025-03-26", "2024-11-05"]
 MAX_OUT = 60000          # characters per tool result
 
@@ -912,7 +912,8 @@ SECTION = dict(STR, description="Collection within a library: BOOKS, PERIODICALS
                                  "MISCELLANEOUS COLLECTIONS (Ellen White); BIOGRAPHY; REFERENCE WORKS; RESEARCH "
                                  "DOCUMENTS; STORIES; STUDY GUIDES; HISTORICAL WORKS; and for the pioneers BOOKS, "
                                  "PAMPHLETS, PERIODICALS, LETTERS, SERMONS, STUDY GUIDES.")
-LIBRARY = dict(STR, description="Which writings: EGW = Ellen G. White (default; books, periodicals, pamphlets, "
+LIBRARY = dict(STR, description="Which writings: EGW = Ellen G. White (default; books, her SDA Bible Commentary "
+                                "comments, periodicals, pamphlets, "
                                 "Manuscript Releases, the original Testimony pamphlets and modern adaptations); BIO = "
                                 "her biography (A. L. White's 6 volumes, Woman of Vision, EGW in Europe); REF = "
                                 "reference works about her ministry (Messenger of the Lord, Her Critics ...); DOC = "

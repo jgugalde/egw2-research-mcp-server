@@ -1,16 +1,16 @@
 # EGW2 Research connector: user guide
 
-For version 2.1.1. Tool parameters are in [TOOLS.md](TOOLS.md), the build and reference rules in [HOW-IT-WORKS.md](HOW-IT-WORKS.md), and a one-page summary in [QUICK-REFERENCE.md](QUICK-REFERENCE.md).
+For version 2.2.0. Tool parameters are in [TOOLS.md](TOOLS.md), the build and reference rules in [HOW-IT-WORKS.md](HOW-IT-WORKS.md), and a one-page summary in [QUICK-REFERENCE.md](QUICK-REFERENCE.md).
 
 ## What the connector is
 
-EGW2 Research lets Claude search, read and quote Ellen G. White’s writings as the White Estate publishes them today on egwwritings.org. It also holds the Words of the Adventist Pioneers, converted from the EGW Research 2008 CD-ROM. It runs on your own computer from 642 White Estate EPUB books and 399 Pioneer works, and sends nothing over the network.
+EGW2 Research lets Claude search, read and quote Ellen G. White’s writings as the White Estate publishes them today on egwwritings.org. It also holds the Words of the Adventist Pioneers, converted from the EGW Research 2008 CD-ROM. It runs on your own computer from 651 White Estate EPUB books and 399 Pioneer works, and sends nothing over the network.
 
 It is the companion of the **egw-research** connector ([egw-research-mcp-server](https://github.com/jgugalde/egw-research-mcp-server)), which is built from the EGW Research 2008 CD-ROM. Both can run at once: the new tools are named `egw2_…`, the old ones `egw_…`.
 
 | Library | Code | What it holds | Paragraphs |
 | --- | --- | --- | --- |
-| Ellen G. White writings | `EGW` | Books, 67 periodicals, pamphlets, the original Testimony pamphlets, Manuscript Releases, collections, modern adaptations | 306,515 |
+| Ellen G. White writings | `EGW` | Books, her comments in the *SDA Bible Commentary*, 67 periodicals, pamphlets, the original Testimony pamphlets, Manuscript Releases, collections, modern adaptations | 311,603 |
 | Biography | `BIO` | A. L. White’s six volumes, *Woman of Vision*, *EGW in Europe* | 21,772 |
 | Reference works | `REF` | *Messenger of the Lord*, *Ellen G. White and Her Critics* and others | 22,081 |
 | Research documents | `DOC` | White Estate papers on the sanctuary, 1888, tithe, the shut door and more | 16,250 |
@@ -60,7 +60,7 @@ Tips that make answers better:
 | Mode | Finds | Example request | Example result |
 | --- | --- | --- | --- |
 | all words (default) | Paragraphs containing every word, in any order | “Waldenses Piedmont in the historical works” | 40 paragraphs, e.g. {FBOM 61.3} |
-| phrase | The exact words in order | “the phrase *righteousness by faith*” | 56 paragraphs |
+| phrase | The exact words in order | “the phrase *righteousness by faith*” | 58 paragraphs |
 | any word | Paragraphs with at least one of the words | “sanctify or justify” |  |
 | near | All the words within a set distance | “*faith* within 5 words of *obedience*” |  |
 | prefix `*` | Every word starting with it | “*sanctif\** in Steps to Christ” | sanctify, sanctified, sanctifying: {SC 101.2}, {SC 78.2} |
@@ -181,13 +181,13 @@ Finds every paragraph that cites a passage by chapter and verse, such as “Dani
 - a whole chapter: `Daniel 8`
 - short and Roman forms: `Jn 3:16`, `I John 4:8`
 
-Ask for “oldest first” to see the passage through her life, for “just the references” to get a compact list, or name another library (“in the research documents”). It finds only paragraphs that print the reference; a paragraph that discusses the verse without citing it won’t appear. For every page where she comments on a passage, cited or not, use the CD-ROM connector’s Scripture Index (`egw_scripture`).
+Ask for “oldest first” to see the passage through her life, for “just the references” to get a compact list, or name another library (“in the research documents”). It finds only paragraphs that print the reference; a paragraph that discusses the verse without citing it won’t appear. Her comments in the *SDA Bible Commentary* are the exception: each is found under the verse it comments on (“Genesis 3:15 in the Bible Commentary”). For every page where she comments on a passage, cited or not, use the CD-ROM connector’s Scripture Index (`egw_scripture`).
 
 Citations are indexed the way their author meant them: a page or footnote number printed after a verse doesn’t count as a verse, and a few misprints whose meaning is clear are indexed as meant (Haskell’s “Rev. 0:1” is Revelation 5:1). The paragraph’s text always stays as printed. [HOW-IT-WORKS.md](HOW-IT-WORKS.md#6-bible-citations-and-webster) lists the rules.
 
 **Word counts: `egw2_count`**
 
-Shows how often a word or phrase occurs, by work and by collection, and by decade on request. *Health reform* as a phrase: 2,079 paragraphs in 181 works, led by *Testimony Studies on Diet and Foods* (276) and *Counsels on Diet and Foods* (237).
+Shows how often a word or phrase occurs, by work and by collection, and by decade on request. *Health reform* as a phrase: 2,087 paragraphs in 182 works, led by *Testimony Studies on Diet and Foods* (276) and *Counsels on Diet and Foods* (237).
 
 Read the decades with care. Periodicals count by issue date, but a compilation counts by its compilation year: most of the 393 hits for the 1920s are compilations of earlier writing. For when she actually wrote about something, limit the count to the periodicals or to the books published in her lifetime.
 
@@ -218,7 +218,7 @@ Examples:
 | Ask | You get |
 | --- | --- |
 | “Search the pioneers for *shut door*, oldest first.” | 325 paragraphs, the first from Samuel Snow’s *Jubilee Standard*, {May 22, 1845 SSSe, JUBST 81.15} |
-| “Count *investigative judgment* in Ellen White and the pioneers.” | 275 paragraphs in 75 works; most are the pioneers’ (GCB, J. N. Andrews’ *The Judgment*, Haskell, Uriah Smith) |
+| “Count *investigative judgment* in Ellen White and the pioneers.” | 276 paragraphs in 76 works; most are the pioneers’ (GCB, J. N. Andrews’ *The Judgment*, Haskell, Uriah Smith) |
 | “List the Pioneer works by Andrews.” | 26 works, from CRBJ to HSFD and JEO |
 | “Get 1846 ORLC, LOM 36.1.” | Ellen White’s endorsement of Crosier’s article, as printed in the collection |
 
@@ -265,7 +265,7 @@ The EPUBs carry the printed page breaks, so references are rebuilt the White Est
 
 These can come first in a relevance search, because short lines rank high. Cite the numbered paragraph next to them, not the line itself.
 
-**How accurate are the references?** For the 382 works also in the CD-ROM index, 94.9% of its 264,506 references point to the same paragraph here. The rules were checked against the references printed on egwwritings.org. Most of the remaining differences come from editions, not errors:
+**How accurate are the references?** For the 391 works also in the CD-ROM index, 95.0% of its 269,588 references point to the same paragraph here. The rules were checked against the references printed on egwwritings.org. Most of the remaining differences come from editions, not errors:
 
 - the White Estate has re-edited some books since 2008
 - the CD-ROM files *Present Truth* items under the code RH
@@ -315,7 +315,7 @@ They are made from the CD-ROM connector’s index, so make them again only if yo
 
 ```
 python tests\check_index.py       integrity of the index
-python tests\test_tools.py        140 checks of every tool
+python tests\test_tools.py        145 checks of every tool
 python tests\test_performance.py  worst-case speed
 python tests\compare_with_cdrom.py egw2.sqlite ..\egw-research-mcp-server\egw.sqlite
 python tests\compare_apl.py ..\egw-research-mcp-server\egw.sqlite   the Pioneers, paragraph by paragraph

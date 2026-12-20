@@ -32,6 +32,7 @@ Every EPUB has one entry:
 | `old_code` | The same work's code in the CD-ROM index, where the two agree (used only by the comparison test) |
 | `skip` | A reason to leave the file out (an empty EPUB, an index rather than text) |
 | `rebuilt_from` | For EPUBs rebuilt from a PDF, the PDF's name; for the Pioneers, the CD-ROM export |
+| `headings` | `section+chapter` where chapters restart in every section, as in the *SDA Bible Commentary*: headings read "Genesis, Chapter 3" and comments are indexed by verse (section 6) |
 | `refs` | `embedded` for the Pioneers: each paragraph carries its reference (section 8b) |
 
 The EPUBs' own metadata can't be trusted for this: research papers and even
@@ -130,8 +131,15 @@ in the source notes.
 
 Bible references written as book chapter:verse ("John 3:16", "Isaiah 58:13,
 14", "Rev. 14:6-12") are detected in every paragraph by the same code as in
-egw-research and stored in the `scripture` table: 114,246 citations, 62,599
+egw-research and stored in the `scripture` table: 120,882 citations, 62,599
 of them in the Pioneers.
+
+Ellen White's comments in the *SDA Bible Commentary* rarely print the passage
+they are on: the heading names the book and chapter ("Genesis, Chapter 3") and
+each comment opens with the verse numbers ("15 (Romans 16:20). The Seed of the
+Woman"). For works marked `"headings": "section+chapter"` in `works.json`, every
+comment is also indexed under those verses, and so are the paragraphs that
+continue it until the next verse number: 6,636 citations in the nine volumes.
 
 Each citation is checked against the number of verses in its chapter (KJV
 versification, built into `build_index.py`), which settles how the printed
@@ -175,7 +183,7 @@ their code.
 
 A build takes about 80 seconds (40 without the Pioneers) and writes
 `egw2.sqlite.new` first, then renames it. With the Pioneers the index is about
-1 GB: 1,041 works and 948,221 paragraphs, 925,873 of them with references.
+1 GB: 1,050 works and 953,309 paragraphs, 930,959 of them with references.
 
 ## 8. Books rebuilt from PDFs
 
@@ -244,8 +252,8 @@ effect at the next start. Results are cut at 60,000 characters. Set
 
 ## 10. How it was verified
 
-- **Against the CD-ROM index.** For the 382 works in both collections, 94.9%
-  of the CD-ROM's 264,506 references point to the same paragraph
+- **Against the CD-ROM index.** For the 391 works in both collections, 95.0%
+  of the CD-ROM's 269,588 references point to the same paragraph
   (`tests/compare_with_cdrom.py`). Most of the rest are edition differences:
   the White Estate has re-edited some books since 2008, the CD-ROM files
   *Present Truth* items under RH, and a few codes name different works.
@@ -257,6 +265,6 @@ effect at the next start. Results are cut at 60,000 characters. Set
   page, paragraph number, author, headings and editorial flag. All 542,456
   match; the only change is one stray form feed in *American Sentinel*, which
   becomes a space.
-- **The test suites** in `tests/`: integrity of the index, 140 checks of
+- **The test suites** in `tests/`: integrity of the index, 145 checks of
   every tool over stdio, and worst-case timings (every call under 3 seconds,
 most well under 1).

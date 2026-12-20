@@ -189,6 +189,15 @@ has("misprinted citation indexed as meant (Joel 3:0=16 -> 3:9-16)",
     s.tool("egw2_scripture", reference="Joel 3:12", library="APL", full_text=False, limit=100), "ARSH 824.2")
 has("range across chapters with its colon lost (2 Kings 6:24-720 = 6:24-7:20)",
     s.tool("egw2_scripture", reference="2 Kings 7:16", library="HIST", full_text=False, limit=100), "BHOTV6 p. 153")
+# ------------------------------------------------------------------ SDA Bible Commentary (EGW comments)
+has("Bible Commentary reference", s.tool("egw2_get", refs="1BC 1081.1"), "{1BC 1081.1}", "Genesis, Chapter 1", "A Reservoir of Means")
+has("Bible Commentary outline names the Bible book", s.tool("egw2_outline", work="7BC", contains="Revelation", limit=3),
+    "Revelation, Chapter 1")
+has("Bible Commentary comment found by the verse it is on",
+    s.tool("egw2_scripture", reference="Genesis 3:15", works=["1BC"], full_text=False), "1BC")
+has("Bible Commentary continuation paragraph keeps its verse",
+    s.tool("egw2_scripture", reference="John 1:14", works=["5BC"], full_text=False, limit=100), "5BC 1126.8")
+has("Christian Service", s.tool("egw2_get", refs="ChS 7.1"), "{ChS 7.1}", "Christian Service")
 has("about lists the pioneers", s.tool("egw2_about"), "Words of the Adventist Pioneers (library=APL)")
 
 # ------------------------------------------------------------------ other tools
