@@ -20,7 +20,7 @@ import traceback
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 DB_PATH = os.environ.get("EGW2_DB", os.path.join(HERE, "egw2.sqlite"))
-SERVER_INFO = {"name": "egw2-research", "version": "2.0.0"}
+SERVER_INFO = {"name": "egw2-research", "version": "2.1.0"}
 PROTOCOLS = ["2025-06-18", "2025-03-26", "2024-11-05"]
 MAX_OUT = 60000          # characters per tool result
 
@@ -151,6 +151,8 @@ def fmt_para(r):
         tag = ""
     elif r["library"] == "EGW":
         tag = " [editorial / not EGW text]"
+    elif r["library"] == "APL":
+        tag = " [library note / not the pioneer's text]"
     else:
         tag = " [no reference]"
     return "%s%s\n%s%s" % (cite(r), tag, r["text"], source_of(r))
@@ -235,11 +237,8 @@ def libraries(a, works_given):
         lib = LIB_ALIASES.get(x.lower()) or (x.upper() if x.upper() in LIB_NAMES else None)
         if not lib:
             raise ValueError("Unknown library %r. Use EGW (her writings), BIO (biography), REF (reference works), "
-                             "DOC (research documents), STOR (stories), SG (study guides), HIST "
+                             "DOC (research documents), STOR (stories), SG (study guides), APL (Adventist Pioneers), HIST "
                              "(historical works), or all." % x)
-        if lib == "APL":
-            raise ValueError("This index has no Adventist Pioneers. Use the egw-research connector "
-                             "(egw_search with library APL) for James White, Bates, Andrews, Uriah Smith and the others.")
         out.append(lib)
     return out or ["EGW"]
 
@@ -275,6 +274,7 @@ def run_fts(sql, params):
 
 # ------------------------------------------------------------------ references
 REF_SPLIT = re.compile(r"[;\n]+")
+APL_REF = re.compile(r"^(.*\S) ?, ([A-Za-z][\w/]*) ([0-9A-Za-z]{1,6})(?:[.:](\d+)(?: ?- ?(\d+))?)?$")
 
 
 def ref_where(ref):
@@ -302,6 +302,18 @@ def ref_where(ref):
             where += " AND p.para BETWEEN ? AND ?"
             params += [int(p1), int(p2 or p1)]
         return where, params, "periodical"
+    # Adventist Pioneer, as the CD-ROM cites it: "1846 ORLC, LOM 36.1", "November 6, 1856 UrSe, ARSH 4.1-3",
+    # "February 1851 JWe, ARSH 41.2", "ND JNA, DSD 4.1", "October 1895 LTNe, GCB 578a.25" (matched on the stored ref)
+    m = APL_REF.match(s)
+    if m:
+        prefix, code, page, p1, p2 = m.groups()
+        likes = [("%s%s%s %s." % (prefix, sep, code, page)).replace("\\", "\\\\").replace("%", "\\%")
+                 .replace("_", "\\_") + "%" for sep in (", ", " , ")]   # the CD sometimes has "1896 , GCB"
+        where, params = "p.ref_code=? AND (p.ref LIKE ? ESCAPE '\\' OR p.ref LIKE ? ESCAPE '\\')", [code] + likes
+        if p1:
+            where += " AND p.para BETWEEN ? AND ?"
+            params += [int(p1), int(p2 or p1)]
+        return where, params, "book"
     # Book range across pages: "DA 123.2-124.3"
     m = re.match(r"^(.+?) (\d+)[.:](\d+) ?- ?(\d+)[.:](\d+)$", s)
     if m:
@@ -839,7 +851,11 @@ def t_about(a):
             "{reference} shown with each paragraph: page.paragraph as printed ({AH 21.3}), date and "
             "paragraph for periodicals ({RH, November 21, 1907 par. 3}), or work code and paragraph "
             "number for the few works without page numbers ({HRSC \u00b612}). Paragraphs of compilations "
-            "show their original source when the book gives one; egw2_from_source searches those.")
+            "show their original source when the book gives one; egw2_from_source searches those." +
+            ("\nThe Words of the Adventist Pioneers come from the EGW Research 2008 CD-ROM (converted to EPUB by "
+             "apl2epub.py) and keep the CD-ROM's references: year or date, author, work code and page.paragraph, "
+             "e.g. {1846 ORLC, LOM 36.1} or {November 6, 1856 UrSe, ARSH 4.1}."
+             if db().execute("SELECT 1 FROM works WHERE library='APL' LIMIT 1").fetchone() else ""))
 
 
 def t_from_source(a):
@@ -894,13 +910,16 @@ WORKS = {"type": "array", "items": {"type": "string"},
          "description": "Limit to these work codes, e.g. [\"DA\",\"GC\",\"RH\"]."}
 SECTION = dict(STR, description="Collection within a library: BOOKS, PERIODICALS, PAMPHLETS, MANUSCRIPT RELEASES, "
                                  "MISCELLANEOUS COLLECTIONS (Ellen White); BIOGRAPHY; REFERENCE WORKS; RESEARCH "
-                                 "DOCUMENTS; STORIES; STUDY GUIDES; HISTORICAL WORKS.")
+                                 "DOCUMENTS; STORIES; STUDY GUIDES; HISTORICAL WORKS; and for the pioneers BOOKS, "
+                                 "PAMPHLETS, PERIODICALS, LETTERS, SERMONS, STUDY GUIDES.")
 LIBRARY = dict(STR, description="Which writings: EGW = Ellen G. White (default; books, periodicals, pamphlets, "
                                 "Manuscript Releases, the original Testimony pamphlets and modern adaptations); BIO = "
                                 "her biography (A. L. White's 6 volumes, Woman of Vision, EGW in Europe); REF = "
                                 "reference works about her ministry (Messenger of the Lord, Her Critics ...); DOC = "
                                 "White Estate research documents (sanctuary, 1888, tithe, shut door ...); STOR = "
-                                "stories about her; SG = study guides to her books; HIST = Historical Reference Works "
+                                "stories about her; SG = study guides to her books; APL = Words of the Adventist Pioneers "
+                                "(James White, Bates, Andrews, Uriah Smith, Loughborough, Waggoner, Jones and others, "
+                                "with the Review and Herald, Signs and other early periodicals); HIST = Historical Reference Works "
                                 "(D'Aubigne, Edersheim, Foxe, Luther, Wylie); or all. Several may be comma-separated, "
                                 "e.g. \"EGW,BIO\". When works are given, the default is every library those works "
                                 "belong to.")
@@ -913,7 +932,8 @@ TOOLS = [
     ("egw2_search", t_search,
      "Full-text search of Ellen G. White's writings as published today by the White Estate (egwwritings.org "
      "EPUB editions; default) and, with library, her biography, reference works about her ministry, White "
-     "Estate research documents, stories about her, study guides and Historical Reference Works. Returns "
+     "Estate research documents, stories about her, study guides, the Words of the Adventist Pioneers and "
+     "the Historical Reference Works. Returns "
      "paragraphs with their exact {references}, and the original source of compilation paragraphs.",
      dict({"query": dict(STR, description="Words to find. Quote a phrase inside the query; add * for a prefix (sanctif*)."),
            "mode": dict(STR, enum=["all", "phrase", "any", "near", "fts"],
@@ -928,7 +948,7 @@ TOOLS = [
      ["query"]),
     ("egw2_count", t_count,
      "Count how often a word or phrase occurs, broken down by work, collection and optionally decade. "
-     "Set library to compare Ellen White with her biography, the reference works or other libraries. "
+     "Set library to compare Ellen White with the pioneers, her biography or other libraries. "
      "Compilations count under their compilation year, periodicals under the issue date.",
      dict({"query": dict(STR, description="Word or phrase to count; same syntax as egw2_search."),
            "mode": dict(STR, enum=["all", "phrase", "any", "near", "fts"], description="As in egw2_search (default all)."),
@@ -940,7 +960,8 @@ TOOLS = [
      "Get the exact text of paragraphs by reference: 'DA 123.2', 'DA 123.2-4', 'DA 123' (whole page), "
      "'DA 123-125', 'DA 123.2-124.1', '1MR 45.3', 'RH, November 21, 1907 par. 3', 'ST Jan 2 1893' "
      "(whole article). Biography as '1BIO 123.4'; research documents and reference works by page too, "
-     "e.g. 'MOL 145.2'; the few works without page numbers as 'IRI ¶1'. "
+     "e.g. 'MOL 145.2'; the few works without page numbers as 'IRI ¶1'. Adventist Pioneers as the CD-ROM "
+     "cites them, '1846 ORLC, LOM 36.1' or 'November 6, 1856 UrSe, ARSH 4.1', or simply 'LOM 36.1'. "
      "Index-style lists such as 'PP 317, 320-3; 3T 296' work too. "
      "Separate several refs with ';'. Use this to verify a quotation.",
      {"refs": dict(STR, description="One or more references separated by ';'.")}, ["refs"]),
@@ -958,9 +979,10 @@ TOOLS = [
       "count": dict(INT, description="Paragraphs to return, max 80, default 25.")}, ["work"]),
     ("egw2_list_works", t_list_works,
      "List works with their codes, by library: Ellen White's writings, her biography, reference works, "
-     "research documents, stories, study guides and the Historical Reference Works. Search by title, code "
+     "research documents, stories, study guides, the Adventist Pioneers and the Historical Reference Works. "
+     "Search by title, code "
      "or author.",
-     {"library": dict(STR, description="EGW, BIO, REF, DOC, STOR, SG, HIST or all (default all)."), "section": SECTION,
+     {"library": dict(STR, description="EGW, BIO, REF, DOC, STOR, SG, APL, HIST or all (default all)."), "section": SECTION,
       "query": dict(STR, description="Text in the title, code or author name.")}, []),
     ("egw2_outline", t_outline,
      "List the chapters of a book, or the articles of a periodical, with the reference each starts at.",
@@ -971,7 +993,7 @@ TOOLS = [
       "offset": dict(INT, description="Skip this many headings, to page on.")}, ["work"]),
     ("egw2_scripture", t_scripture,
      "Find the paragraphs that cite a Bible passage by chapter and verse, e.g. 'John 3:16', "
-     "'Rev 14:6-12', 'Daniel 8'. Set library for the biography and other libraries.",
+     "'Rev 14:6-12', 'Daniel 8'. Set library for the pioneers, the biography and other libraries.",
      dict({"reference": dict(STR, description="A Bible reference: 'John 3:16', 'Jn 3:16', 'I John 4:8', 'Rev 14:6-12', "
                                                "'Daniel 8' (whole chapter)."),
            "sort": dict(STR, enum=["books_first", "chronological"],

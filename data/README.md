@@ -2,7 +2,9 @@
 
 Put the White Estate's EPUB books here, named as egwwritings.org names them:
 `en_` + the book's code + `.epub`, for example `en_AH.epub` (*The Adventist
-Home*) or `en_RH.epub` (*The Review and Herald*).
+Home*) or `en_RH.epub` (*The Review and Herald*). The Adventist Pioneer EPUBs
+you make with `apl2epub.py` go here too, as `apl_` + code + `.epub`
+(`apl_ARSH.epub`, `apl_LOM.epub` …).
 
 Everything in this folder except this README is git-ignored. The books are
 © Ellen G. White Estate, Inc. and their publishers, licensed for your personal
@@ -10,8 +12,9 @@ use only, and must not be committed.
 
 ## Which files
 
-`works.json` in the project folder lists every file the index expects (646
-entries), with its code, title, library and collection. A file that is not
+`works.json` in the project folder lists every file the index expects (1,045
+entries: 646 White Estate EPUBs and 399 Pioneer works), with its code, title,
+library and collection. A file that is not
 listed there is not indexed; add an entry for it to include it.
 
 ## Downloading
@@ -23,6 +26,23 @@ listed there is not indexed; add an entry for it to include it.
 3. Save it in this folder.
 
 A duplicate download named like `en_CODE (1).epub` can be deleted.
+
+## The Adventist Pioneers
+
+The Words of the Adventist Pioneers are not on egwwritings.org as EPUBs.
+`apl2epub.py` writes them from the index of
+[egw-research-mcp-server](https://github.com/jgugalde/egw-research-mcp-server),
+which you build from your own EGW Research 2008 CD-ROM:
+
+```
+python apl2epub.py ../egw-research-mcp-server/egw.sqlite
+```
+
+It writes 399 files (about 100 MB) in about 15 seconds. Each paragraph carries
+the CD-ROM's own reference, date, author and headings, so the index cites the
+Pioneers exactly as the CD-ROM does (`{1846 ORLC, LOM 36.1}`). The files open
+in any EPUB reader too. They are © the Adventist Pioneer Library in form and
+format and, like the CD-ROM, for your personal use.
 
 ## Empty EPUBs
 

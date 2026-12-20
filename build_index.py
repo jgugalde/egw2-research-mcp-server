@@ -154,7 +154,7 @@ def scripture_refs(text):
             x, y = int(c.group(2)), int(c.group(3) or c.group(2))
             out.append((canon, int(c.group(1)), x, max(x, y)))
             rest = rest[c.end():]
-    return out
+    return [r for r in out if r[1] >= 1 and r[2] >= 1]     # misprints such as "Rev. 0:1" or "Joel 3:0"
 
 
 # ---------------------------------------------------------------- pages
@@ -196,10 +196,11 @@ PAGE_TEXT_RE = re.compile(r"^\s*\[?\s*([0-9]{1,4}[a-z]?|[ivxlcdm]{1,8})\s*\]?\s*
 
 # ---------------------------------------------------------------- HTML -> blocks
 class Block:
-    __slots__ = ("kind", "tag", "cls", "parts", "notes", "anchors", "page_at_start", "ids")
+    __slots__ = ("kind", "tag", "cls", "parts", "notes", "anchors", "page_at_start", "ids", "attrs")
 
-    def __init__(self, kind, tag, cls):
+    def __init__(self, kind, tag, cls, attrs=None):
         self.kind, self.tag, self.cls = kind, tag, cls
+        self.attrs = attrs or {}
         self.parts = []          # list of ("text", str, egw_flag) | ("page", label)
         self.notes = []          # note ids cited
         self.anchors = []        # ids defined inside (for notes)
@@ -263,7 +264,7 @@ class Extractor(HTMLParser):
         if self.cur is None:
             if tag in self.BLOCK_TAGS:
                 kind = "head" if re.fullmatch(r"h\d", tag) else "para"
-                self.cur = Block(kind, tag, cls)
+                self.cur = Block(kind, tag, cls, {k: v for k, v in a.items() if k.startswith("data-")})
                 if eid:
                     self.cur.ids.append(eid)
                 self.depth = 1
@@ -402,11 +403,38 @@ def collect_notes(blocks):
     return notes
 
 
+# ---------------------------------------------------------------- works with embedded references
+def parse_embedded(w, blocks, writer, wid):
+    """Works whose paragraphs carry their own reference and fields as data attributes
+    (the Adventist Pioneers, written by apl2epub.py from the CD-ROM index)."""
+    def num(v):
+        return int(v) if v not in (None, "") and str(v).lstrip("-").isdigit() else None
+    seq = n = 0
+    for b in blocks:
+        if not isinstance(b, Block) or b.kind != "para":
+            continue
+        text = block_text(b.parts)
+        if not text:
+            continue
+        a = b.attrs
+        seq += 1
+        ref = a.get("data-ref") or None
+        writer.add(wid, seq, ref, a.get("data-code") or (w["code"] if ref else None), num(a.get("data-page")),
+                   a.get("data-plabel") or None, num(a.get("data-para")), a.get("data-date") or None,
+                   a.get("data-heading") or None, a.get("data-sub") or None,
+                   num(a.get("data-main")) if a.get("data-main") not in (None, "") else 1,
+                   a.get("data-author") or None, text, None)
+        n += 1 if ref else 0
+    return n
+
+
 # ---------------------------------------------------------------- one work
 def parse_work(w, path, writer, wid, warn):
     z = zipfile.ZipFile(path)
     spine, page_ids = epub_spine(z)
     blocks = list(read_blocks(z, spine, page_ids))
+    if w.get("refs") == "embedded":
+        return parse_embedded(w, blocks, writer, wid), w.get("section") != "PERIODICALS"
     notes = collect_notes(blocks)
     code = w["code"]
     periodical = w.get("section") == "PERIODICALS"
@@ -705,7 +733,7 @@ def main(argv):
     w = Writer(tmp)
     warn, t0 = [], time.time()
     stats = Counter()
-    skipped = []
+    skipped, missing_apl = [], 0
     for e in cat:
         if only and e["code"] not in only:
             continue
@@ -719,7 +747,10 @@ def main(argv):
             skipped.append("%s (%s)" % (e["file"], e["skip"]))
             continue
         if not os.path.exists(path):
-            skipped.append("%s (file missing)" % e["file"])
+            if e.get("refs") == "embedded":
+                missing_apl += 1
+            else:
+                skipped.append("%s (file missing)" % e["file"])
             continue
         title = e.get("title") or e["code"]
         if e.get("year") and not re.search(r"\(\d{4}", title):
@@ -732,9 +763,12 @@ def main(argv):
             warn.append("%s: %r" % (e["file"], ex))
             continue
         w.end_work()
-        w.works[wid - 1][10] = "date" if e.get("section") == "PERIODICALS" else ("page" if paged else "paragraph")
+        w.works[wid - 1][10] = ("embedded" if e.get("refs") == "embedded" else
+                                "date" if e.get("section") == "PERIODICALS" else ("page" if paged else "paragraph"))
         stats[e.get("library")] += n
-    w.finish({"source": "EPUB books from egwwritings.org (Ellen G. White Estate), data/",
+    w.finish({"source": "EPUB books from egwwritings.org (Ellen G. White Estate)" +
+              (" and the Words of the Adventist Pioneers (EGW Research 2008 CD-ROM)" if stats.get("APL") else "") +
+              ", data/",
               "built": time.strftime("%Y-%m-%d %H:%M"), "schema": SCHEMA})
     if os.path.exists(out):
         os.remove(out)
@@ -742,6 +776,9 @@ def main(argv):
     print("Built %s in %.0fs" % (out, time.time() - t0))
     for k, v in sorted(stats.items()):
         print("  %-5s %8d paragraphs" % (k, v))
+    if missing_apl:
+        print("Not built: %d Adventist Pioneer EPUBs (apl_*.epub) are not in data/. Make them from the "
+              "egw-research index with: python apl2epub.py ../egw-research-mcp-server/egw.sqlite" % missing_apl)
     if skipped:
         print("Skipped %d files:" % len(skipped))
         for s in skipped:

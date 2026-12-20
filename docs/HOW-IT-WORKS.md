@@ -1,13 +1,17 @@
 # How it works
 
-`build_index.py` reads the White Estate's EPUB books in `data/` and writes one
-SQLite full-text index, `egw2.sqlite`. `server.py` serves that index to Claude
+`build_index.py` reads the White Estate's EPUB books in `data/`, and the
+Adventist Pioneer EPUBs that `apl2epub.py` makes from the CD-ROM index, and
+writes one SQLite full-text index, `egw2.sqlite`. `server.py` serves that index to Claude
 over the Model Context Protocol. Both use only the Python standard library.
 
 ```
-data/en_CODE.epub ─┐
-works.json ────────┼─> build_index.py ──> egw2.sqlite ──> server.py ──> Claude Desktop
-data/en_CODE.pdf ──┘  (via pdf2epub.py)                    (stdio)
+data/en_CODE.epub ──┐
+works.json ─────────┤
+data/en_CODE.pdf ───┼─> build_index.py ──> egw2.sqlite ──> server.py ──> Claude Desktop
+  (via pdf2epub.py) │                                       (stdio)
+data/apl_CODE.epub ─┘
+  (via apl2epub.py from egw-research's egw.sqlite)
 ```
 
 ## 1. The catalogue: `works.json`
@@ -24,10 +28,11 @@ Every EPUB has one entry:
 |---|---|
 | `file`, `code` | The file in `data/` and its White Estate code, taken from the name `en_CODE.epub` |
 | `title`, `year`, `author` | Shown with every result |
-| `library`, `section` | `EGW`, `BIO`, `REF`, `DOC`, `STOR`, `SG` or `HIST`, and the collection within it |
+| `library`, `section` | `EGW`, `BIO`, `REF`, `DOC`, `STOR`, `SG`, `HIST` or `APL`, and the collection within it |
 | `old_code` | The same work's code in the CD-ROM index, where the two agree (used only by the comparison test) |
 | `skip` | A reason to leave the file out (an empty EPUB, an index rather than text) |
-| `rebuilt_from` | For EPUBs rebuilt from a PDF, the PDF's name |
+| `rebuilt_from` | For EPUBs rebuilt from a PDF, the PDF's name; for the Pioneers, the CD-ROM export |
+| `refs` | `embedded` for the Pioneers: each paragraph carries its reference (section 8b) |
 
 The EPUBs' own metadata can't be trusted for this: research papers and even
 Edersheim are credited to "Ellen G. White", and some have no author at all.
@@ -125,7 +130,9 @@ in the source notes.
 
 Bible references written as book chapter:verse ("John 3:16", "Isaiah 58:13,
 14", "Rev. 14:6-12") are detected in every paragraph by the same code as in
-egw-research and stored in the `scripture` table: 51,633 citations.
+egw-research and stored in the `scripture` table: 114,227 citations, 62,594
+of them in the Pioneers. Misprints with chapter or verse 0 ("Rev. 0:1") are
+dropped.
 
 Webster's 1828 Dictionary (`en_NWAD.epub`) has one entry per heading; the
 headword is split from its definition. The White Estate's EPUB ends at
@@ -138,7 +145,7 @@ their code.
 
 | Table | Holds |
 |---|---|
-| `works` | One row per work: code, title, year, section, library, author, number of paragraphs, file, `cited_by` (`page`, `date` or `paragraph`) |
+| `works` | One row per work: code, title, year, section, library, author, number of paragraphs, file, `cited_by` (`page`, `date`, `paragraph`, or `embedded` for the Pioneers) |
 | `paras` | One row per paragraph or unnumbered line: reference, code, page, page label, paragraph number, date, heading, subheading, `main` (0 = editorial), text, `source` |
 | `paras_fts` | FTS5 full-text index of `paras.text` (`unicode61`, diacritics removed) |
 | `scripture` | Bible citations: paragraph, book, chapter, first and last verse |
@@ -146,8 +153,9 @@ their code.
 | `meta` | Build date, source and schema (`5-epub`) |
 | `topics`, `topic_lines`, `sindex`, `biblio` | Present for compatibility with the egw-research schema; empty |
 
-A build takes about 40 seconds and writes `egw2.sqlite.new` first, then
-renames it.
+A build takes about 80 seconds (40 without the Pioneers) and writes
+`egw2.sqlite.new` first, then renames it. With the Pioneers the index is about
+1 GB: 1,041 works and 948,221 paragraphs, 925,873 of them with references.
 
 ## 8. Books rebuilt from PDFs
 
@@ -174,6 +182,37 @@ index of the same work, the CD-ROM's `egw.sqlite`, to settle each case;
 without one the paragraph is taken to begin on the new page. With it, 138 of
 the 139 references match the CD-ROM.
 
+## 8b. The Adventist Pioneers
+
+The Words of the Adventist Pioneers exist as EPUBs nowhere, so `apl2epub.py`
+makes them from the index of egw-research, which parsed them from the CD-ROM's
+export (`apl-wap.txt`). It writes one EPUB per work, 399 in all, as
+`data/apl_CODE.epub`: the prefix keeps codes such as GCB, which also name
+Ellen White works, apart from the White Estate's files.
+
+Their references can't be rebuilt from page breaks: they are the CD-ROM's own
+(`1846 ORLC, LOM 36.1`, `November 6, 1856 UrSe, ARSH 4.1`, `ND JNA, DSD
+4.1`), with the year or date, the author's code and page.paragraph, and the
+paragraph numbering starts again on every page of every issue. So each
+paragraph carries them as attributes:
+
+```html
+<p class="standard-indented" data-ref="1846 ORLC, LOM 36.1" data-code="LOM"
+   data-page="36" data-para="1" data-date="1846" data-heading="Endorsements — ..."
+   data-main="1" data-author="Crosier, Owen Russell Loomis">I believe the Sanctuary ...</p>
+```
+
+`build_index.py` reads them as they are for works marked `"refs": "embedded"`
+in `works.json`, instead of applying the page and class rules of section 3.
+The Pioneer Library's dedications and author biographies, which had no
+reference on the CD-ROM, stay unnumbered with `data-main="0"`. The files open
+in any EPUB reader, each chapter or article under its heading.
+
+`server.py` finds a Pioneer reference by its stored text, so every form the
+CD-ROM uses works, including an issue known only by month (`February 1851
+JWe, ARSH 41.2`) and the occasional space before the comma (`April 1896 ,
+GCB 730.4`). `LOM 36.1` works too.
+
 ## 9. The server
 
 `server.py` speaks JSON-RPC over standard input and output (protocol versions
@@ -193,5 +232,11 @@ effect at the next start. Results are cut at 60,000 characters. Set
 - **Against egwwritings.org.** The disputed rules (letter lines, source lines
   in Manuscript Releases, "(Concluded.)" in periodicals) were checked against
   the references the site prints.
-- **The test suites** in `tests/`: integrity of the index, 122 checks of
-  every tool over stdio, and worst-case timings (every call under 2 seconds).
+- **The Pioneers against the CD-ROM index.** `tests/compare_apl.py` compares
+  all 399 works paragraph by paragraph, in order: reference, text, date,
+  page, paragraph number, author, headings and editorial flag. All 542,456
+  match; the only change is one stray form feed in *American Sentinel*, which
+  becomes a space.
+- **The test suites** in `tests/`: integrity of the index, 137 checks of
+  every tool over stdio, and worst-case timings (every call under 3 seconds,
+most well under 1).

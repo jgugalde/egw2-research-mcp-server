@@ -27,10 +27,18 @@ print("works %d, paragraphs %d, numbered %d" % (
     db.execute("SELECT count(*) FROM paras").fetchone()[0],
     db.execute("SELECT count(*) FROM paras WHERE ref IS NOT NULL").fetchone()[0]))
 
-check("duplicate references", "SELECT ref, count(*) FROM paras WHERE ref IS NOT NULL GROUP BY ref HAVING count(*)>1")
+APL = "(SELECT id FROM works WHERE library='APL')"
+check("duplicate references", "SELECT ref, count(*) FROM paras WHERE ref IS NOT NULL AND work_id NOT IN %s "
+      "GROUP BY ref HAVING count(*)>1" % APL)
+check("(info) Adventist Pioneer references the CD-ROM itself repeats",
+      "SELECT ref FROM paras WHERE work_id IN %s AND ref IS NOT NULL GROUP BY ref HAVING count(*)>1" % APL,
+      expect_zero=False, show=0)
 check("works with no numbered paragraph",
       "SELECT code, title FROM works w WHERE NOT EXISTS (SELECT 1 FROM paras p WHERE p.work_id=w.id AND p.ref IS NOT NULL)")
-check("duplicate work codes", "SELECT code, count(*) FROM works GROUP BY code HAVING count(*)>1")
+check("duplicate work codes within a library",
+      "SELECT library, code, count(*) FROM works GROUP BY library, code HAVING count(*)>1")
+check("(info) codes used both by Ellen White's works and by the pioneers",
+      "SELECT code FROM works GROUP BY code HAVING count(DISTINCT library)>1", expect_zero=False, show=0)
 check("empty paragraph text", "SELECT ref, work_id FROM paras WHERE text IS NULL OR trim(text)=''")
 check("leftover HTML tags or entities in text",
       "SELECT ref, text FROM paras WHERE text GLOB '*<[a-z/]*>*' OR text LIKE '%&amp;%' OR text LIKE '%&#%' OR text LIKE '%&nbsp;%'")
@@ -40,7 +48,8 @@ check("leftover page markers: [n] equal to the paragraph's page or the next",
 check("reference does not match its fields",
       "SELECT ref, ref_code, page_label, para, pdate FROM paras WHERE ref IS NOT NULL AND NOT ("
       " ref = ref_code || ' ' || page_label || '.' || para OR ref = ref_code || ' \u00b6' || para OR"
-      " ref LIKE ref_code || ', % par. ' || para)")
+      " ref LIKE ref_code || ', %% par. ' || para OR"
+      " (work_id IN %s AND ref GLOB '*, ' || ref_code || ' ' || COALESCE(page_label, page) || '.' || para))" % APL)
 check("periodical paragraph without a date",
       "SELECT p.ref, w.code FROM paras p JOIN works w ON w.id=p.work_id WHERE w.cited_by='date' AND p.ref IS NOT NULL AND p.pdate IS NULL")
 check("periodical paragraphs before the first issue that count as EGW text",
@@ -51,7 +60,7 @@ check("(info) periodical paragraphs with no issue date",
       "AND p.pdate IS NULL GROUP BY w.code", expect_zero=False, show=0)
 check("paragraph numbers with gaps on a page (1,2,4...)",
       "SELECT ref_code, page_label, group_concat(para) FROM paras WHERE ref IS NOT NULL AND page_label IS NOT NULL "
-      "GROUP BY ref_code, page_label HAVING max(para) != count(*)")
+      "AND work_id NOT IN %s GROUP BY ref_code, page_label HAVING max(para) != count(*)" % APL)
 check("arabic pages going backwards inside a work (page order)",
       "SELECT w.code, a.ref, b.ref FROM paras a JOIN paras b ON b.work_id=a.work_id AND b.seq=a.seq+1 "
       "JOIN works w ON w.id=a.work_id WHERE a.page IS NOT NULL AND b.page IS NOT NULL AND w.cited_by='page' "

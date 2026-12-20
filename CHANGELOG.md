@@ -1,5 +1,33 @@
 # Changelog
 
+## 2.1.0 — 2026-12-19
+
+The Words of the Adventist Pioneers are now in the index.
+
+- `apl2epub.py` writes the 399 Pioneer works (243 books, 106 pamphlets, 39
+  periodicals, 6 letter collections, a sermon and 4 study guides) as EPUBs,
+  `data/apl_CODE.epub`, from the egw-research index of the EGW Research 2008
+  CD-ROM. Each paragraph keeps the CD-ROM's reference, date, author, headings
+  and editorial flag as data attributes.
+- `build_index.py` reads those attributes for works marked `"refs":
+  "embedded"` in `works.json`, so all 542,456 Pioneer paragraphs and their
+  536,602 references match the CD-ROM exactly (`tests/compare_apl.py`). One
+  stray form feed in *American Sentinel* becomes a space. Missing Pioneer
+  EPUBs are reported in one line, and the index builds without them.
+- Bible citations with chapter or verse 0 (misprints such as "Rev. 0:1") are
+  dropped. 114,227 citations in all, 62,594 of them in the Pioneers.
+- `server.py` 2.1.0: library `APL` (also "pioneers") in every tool;
+  `egw2_get` and `egw2_context` read the CD-ROM's references
+  (`1846 ORLC, LOM 36.1`, `November 6, 1856 UrSe, ARSH 4.1-3`,
+  `ND JNA, DSD 4.1`, `April 1896 , GCB 730.4`) as well as `LOM 36.1`; the
+  Pioneer Library's dedications and author notes show as `[no reference]`.
+  Searches still cover Ellen White's writings unless a library is named.
+- Index: 1,041 works, 948,221 paragraphs, 925,873 with references; about 1 GB,
+  built in about 80 seconds.
+- Tests: `tests/compare_apl.py`; `tests/test_tools.py` now 137 checks;
+  `tests/check_index.py` allows the 4,818 references the CD-ROM itself repeats
+  and the six codes shared by an Ellen White work and a Pioneer work.
+
 ## 2.0.0 — 2026-12-19
 
 First release of the EPUB edition, a companion to egw-research-mcp-server

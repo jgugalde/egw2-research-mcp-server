@@ -9,7 +9,7 @@
 | `egw2_context` | Read around a reference | "SC 57.2 with three paragraphs either side" |
 | `egw2_read` | Read a work in order | "read the chapter *Gethsemane* in DA" |
 | `egw2_outline` | List chapters or articles | "the Review's articles in 1888" |
-| `egw2_list_works` | Find works and codes | "works by Wylie" |
+| `egw2_list_works` | Find works and codes | "works by Wylie", "Pioneer works by Andrews" |
 | `egw2_count` | Count a word or phrase | "*health reform* by decade" |
 | `egw2_scripture` | Find paragraphs citing a passage | "Daniel 8:14, references only" |
 | `egw2_from_source` | Find reprints of an original | "*Ministry of Healing*, 349" |
@@ -20,7 +20,9 @@
 
 `EGW` Ellen White (default) · `BIO` biography · `REF` reference works ·
 `DOC` research documents · `STOR` stories · `SG` study guides ·
-`HIST` historical works · `all`
+`HIST` historical works · `APL` Adventist Pioneers · `all`
+
+Searches cover `EGW` unless you name a library.
 
 ## Reference formats
 
@@ -35,6 +37,8 @@
 | `RH Nov 21 1907` · `ST 1893-01-02 par 1` | A whole issue · an ISO date |
 | `IRI ¶1` | Works without page numbers |
 | `PP 317, 320-1; 3T 296` | Topical-Index style lists |
+| `1846 ORLC, LOM 36.1` · `November 6, 1856 UrSe, ARSH 4.1-3` | Adventist Pioneers, as the CD-ROM cites them |
+| `LOM 36.1` · `ND JNA, DSD 4.1` | A Pioneer page.paragraph · an undated Pioneer work |
 
 ## Search modes
 
@@ -52,8 +56,9 @@ Filters: `works`, `section`, `year_from`, `year_to`, `include_editorial`.
 | `Source: …` | Where a compilation paragraph first appeared |
 | `[editorial / not EGW text]` | Preface, foreword or compilers' note |
 | `(unnumbered line, DA p. 282)` | A line with no paragraph number of its own |
+| `[no reference]` | A Pioneer Library note (dedication, author biography) |
 
 ## Not in this index (use egw-research)
 
-The Adventist Pioneers · the Topical Index · the Scripture Index · the
-Bibliography · Webster's 1828 after E.
+The Topical Index · the Scripture Index · the Bibliography · Webster's 1828
+after E.

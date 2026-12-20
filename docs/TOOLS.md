@@ -15,6 +15,7 @@ Clean, Neat, Orderly—Cleanliness, neatness, and order are indispensable ...
 {1BIO 52.3} — White, Arthur L. · Ellen G. White: The Early Years Volume 1 - 1827-1862 (1985) · ...
 {RH, November 21, 1907 par. 3} — The Review and Herald · November 21, 1907 A Call to Consecration · (Reading for Sabbath, December 14)
 (unnumbered line, DA p. 282) — The Desire of Ages (1898) · Chapter 29—The Sabbath
+{1846 ORLC, LOM 36.1} — Crosier, Owen Russell Loomis · The Law of Moses [Article, February 9, 1846] (1846) · Endorsements ...
 ```
 
 A line with no paragraph number of its own (a centred editorial line, a letter
@@ -38,10 +39,11 @@ with a note saying how to page on.
 | `STOR` | Stories about Ellen G. White | `{AOT 12.1}` |
 | `SG` | Study guides to her books | `{DA-SG 5.1}` |
 | `HIST` | Historical works: D'Aubigné, Edersheim, Foxe, Luther, Wylie | `{FBOM 61.3}` |
+| `APL` | Words of the Adventist Pioneers (from the EGW Research 2008 CD-ROM), with the CD-ROM's references | `{1846 ORLC, LOM 36.1}` |
 
 `all` searches every library; several may be comma-separated (`"EGW,BIO"`).
 Aliases: `white`, `writings`, `biography`, `reference works`, `documents`,
-`stories`, `study guides`, `historical`.
+`stories`, `study guides`, `pioneers`, `historical`.
 
 ## Common filters
 
@@ -49,16 +51,16 @@ Aliases: `white`, `writings`, `biography`, `reference works`, `documents`,
 
 | Parameter | Type | Meaning |
 |---|---|---|
-| `library` | string | Which writings: EGW = Ellen G. White (default; books, periodicals, pamphlets, Manuscript Releases, the original Testimony pamphlets and modern adaptations); BIO = her biography (A. L. White's 6 volumes, Woman of Vision, EGW in Europe); REF = reference works about her ministry (Messenger of the Lord, Her Critics ...); DOC = White Estate research documents (sanctuary, 1888, tithe, shut door ...); STOR = stories about her; SG = study guides to her books; HIST = Historical Reference Works (D'Aubigne, Edersheim, Foxe, Luther, Wylie); or all. Several may be comma-separated, e.g. "EGW,BIO". When works are given, the default is every library those works belong to. |
+| `library` | string | Which writings: EGW = Ellen G. White (default; books, periodicals, pamphlets, Manuscript Releases, the original Testimony pamphlets and modern adaptations); BIO = her biography (A. L. White's 6 volumes, Woman of Vision, EGW in Europe); REF = reference works about her ministry (Messenger of the Lord, Her Critics ...); DOC = White Estate research documents (sanctuary, 1888, tithe, shut door ...); STOR = stories about her; SG = study guides to her books; APL = Words of the Adventist Pioneers (James White, Bates, Andrews, Uriah Smith, Loughborough, Waggoner, Jones and others, with the Review and Herald, Signs and other early periodicals); HIST = Historical Reference Works (D'Aubigne, Edersheim, Foxe, Luther, Wylie); or all. Several may be comma-separated, e.g. "EGW,BIO". When works are given, the default is every library those works belong to. |
 | `works` | array of strings | Limit to these work codes, e.g. ["DA","GC","RH"]. |
-| `section` | string | Collection within a library: BOOKS, PERIODICALS, PAMPHLETS, MANUSCRIPT RELEASES, MISCELLANEOUS COLLECTIONS (Ellen White); BIOGRAPHY; REFERENCE WORKS; RESEARCH DOCUMENTS; STORIES; STUDY GUIDES; HISTORICAL WORKS. |
+| `section` | string | Collection within a library: BOOKS, PERIODICALS, PAMPHLETS, MANUSCRIPT RELEASES, MISCELLANEOUS COLLECTIONS (Ellen White); BIOGRAPHY; REFERENCE WORKS; RESEARCH DOCUMENTS; STORIES; STUDY GUIDES; HISTORICAL WORKS; and for the pioneers BOOKS, PAMPHLETS, PERIODICALS, LETTERS, SERMONS, STUDY GUIDES. |
 | `year_from` | integer | Periodical date year, else the work's publication year. |
 | `year_to` | integer | Up to this year (periodical date, else the work's publication year). |
 | `include_editorial` | boolean | Also search prefaces, forewords and compilers' notes (default false). |
 
 ## `egw2_search`
 
-Full-text search of Ellen G. White's writings as published today by the White Estate (egwwritings.org EPUB editions; default) and, with library, her biography, reference works about her ministry, White Estate research documents, stories about her, study guides and Historical Reference Works. Returns paragraphs with their exact {references}, and the original source of compilation paragraphs.
+Full-text search of Ellen G. White's writings as published today by the White Estate (egwwritings.org EPUB editions; default) and, with library, her biography, reference works about her ministry, White Estate research documents, stories about her, study guides, the Words of the Adventist Pioneers and the Historical Reference Works. Returns paragraphs with their exact {references}, and the original source of compilation paragraphs.
 
 | Parameter | Type | Required | Meaning |
 |---|---|---|---|
@@ -74,7 +76,7 @@ Also takes the [common filters](#common-filters).
 
 ## `egw2_get`
 
-Get the exact text of paragraphs by reference: 'DA 123.2', 'DA 123.2-4', 'DA 123' (whole page), 'DA 123-125', 'DA 123.2-124.1', '1MR 45.3', 'RH, November 21, 1907 par. 3', 'ST Jan 2 1893' (whole article). Biography as '1BIO 123.4'; research documents and reference works by page too, e.g. 'MOL 145.2'; the few works without page numbers as 'IRI ¶1'. Index-style lists such as 'PP 317, 320-3; 3T 296' work too. Separate several refs with ';'. Use this to verify a quotation.
+Get the exact text of paragraphs by reference: 'DA 123.2', 'DA 123.2-4', 'DA 123' (whole page), 'DA 123-125', 'DA 123.2-124.1', '1MR 45.3', 'RH, November 21, 1907 par. 3', 'ST Jan 2 1893' (whole article). Biography as '1BIO 123.4'; research documents and reference works by page too, e.g. 'MOL 145.2'; the few works without page numbers as 'IRI ¶1'. Adventist Pioneers as the CD-ROM cites them, '1846 ORLC, LOM 36.1' or 'November 6, 1856 UrSe, ARSH 4.1', or simply 'LOM 36.1'. Index-style lists such as 'PP 317, 320-3; 3T 296' work too. Separate several refs with ';'. Use this to verify a quotation.
 
 | Parameter | Type | Required | Meaning |
 |---|---|---|---|
@@ -116,7 +118,7 @@ List the chapters of a book, or the articles of a periodical, with the reference
 
 ## `egw2_list_works`
 
-List works with their codes, by library: Ellen White's writings, her biography, reference works, research documents, stories, study guides and the Historical Reference Works. Search by title, code or author.
+List works with their codes, by library: Ellen White's writings, her biography, reference works, research documents, stories, study guides, the Adventist Pioneers and the Historical Reference Works. Search by title, code or author.
 
 | Parameter | Type | Required | Meaning |
 |---|---|---|---|
@@ -126,7 +128,7 @@ Also takes the [common filters](#common-filters).
 
 ## `egw2_count`
 
-Count how often a word or phrase occurs, broken down by work, collection and optionally decade. Set library to compare Ellen White with her biography, the reference works or other libraries. Compilations count under their compilation year, periodicals under the issue date.
+Count how often a word or phrase occurs, broken down by work, collection and optionally decade. Set library to compare Ellen White with the pioneers, her biography or other libraries. Compilations count under their compilation year, periodicals under the issue date.
 
 | Parameter | Type | Required | Meaning |
 |---|---|---|---|
@@ -140,7 +142,7 @@ Also takes the [common filters](#common-filters).
 
 ## `egw2_scripture`
 
-Find the paragraphs that cite a Bible passage by chapter and verse, e.g. 'John 3:16', 'Rev 14:6-12', 'Daniel 8'. Set library for the biography and other libraries.
+Find the paragraphs that cite a Bible passage by chapter and verse, e.g. 'John 3:16', 'Rev 14:6-12', 'Daniel 8'. Set library for the pioneers, the biography and other libraries.
 
 | Parameter | Type | Required | Meaning |
 |---|---|---|---|

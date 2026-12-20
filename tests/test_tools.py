@@ -163,10 +163,33 @@ has("search limit clamped to 100", S(query="faith", limit=1000), "showing 1-100"
 has("search negative offset clamped", S(query="faith", limit=1, offset=-5), "showing 1-1")
 has("search diacritics folded (Aubigne)", S(query="Aubigne", library="HIST", limit=1), "paragraphs match")
 
+# ------------------------------------------------------------------ Adventist Pioneers
+has("pioneer ref as the CD-ROM cites it", s.tool("egw2_get", refs="1846 ORLC, LOM 36.1"),
+    "{1846 ORLC, LOM 36.1}", "Crosier", "I believe the Sanctuary")
+has("pioneer periodical ref with range", s.tool("egw2_get", refs="November 6, 1856 UrSe, ARSH 4.1-3"),
+    "{November 6, 1856 UrSe, ARSH 4.1}", "{November 6, 1856 UrSe, ARSH 4.3}", "Smith, Uriah")
+has("pioneer ref with month only and odd spacing", s.tool("egw2_get", refs="April 1896, GCB 730.4"),
+    "{April 1896 , GCB 730.4}")
+has("pioneer undated ref", s.tool("egw2_get", refs="ND JNA, DSD 4.1"), "{ND JNA, DSD 4.1}")
+has("pioneer roman page", s.tool("egw2_get", refs="1853 SB, MWM iii.1"), "{1853 SB, MWM iii.1}")
+has("pioneer short ref", s.tool("egw2_get", refs="LOM 37.2"), "{1846 ORLC, LOM 37.2}", "Remember ye the Law of Moses")
+has("pioneer library note unnumbered", s.tool("egw2_read", work="CRBJ", count=2), "[no reference] Adventist Pioneer Library")
+has("search pioneers", S(query="cleansing of the sanctuary", mode="phrase", library="pioneers", limit=5), "{", "ARSH")
+has("search pioneers by author work", S(query="Sabbath", works=["CRBJ", "FDNS"], limit=3), "Andrews, John Nevins")
+has("search default stays Ellen White", S(query="cleansing of the sanctuary", mode="phrase", limit=20), "{")
+has("list pioneer works", s.tool("egw2_list_works", library="APL", query="Andrews"),
+    "Words of the Adventist Pioneers", "CRBJ")
+has("outline pioneer periodical", s.tool("egw2_outline", work="ARSH", year=1856, limit=5), "ARSH")
+has("context pioneer", s.tool("egw2_context", ref="1846 ORLC, LOM 36.2", before=1, after=1),
+    "\u25b6 {1846 ORLC, LOM 36.2}", "{1846 ORLC, LOM 36.1}")
+has("scripture in pioneers", s.tool("egw2_scripture", reference="Daniel 8:14", library="APL", limit=3), "{")
+has("about lists the pioneers", s.tool("egw2_about"), "Words of the Adventist Pioneers (library=APL)")
+
 # ------------------------------------------------------------------ other tools
 has("count by work and decade", s.tool("egw2_count", query="health reform", mode="phrase", by_decade=True),
     "matching paragraphs", "By collection", "By decade")
-has("count across libraries shows library", s.tool("egw2_count", query="sanctuary", library="all", limit=5), "EGW:")
+has("count across libraries shows library", s.tool("egw2_count", query="sanctuary", library="all", limit=40),
+    "EGW:", "APL:")
 has("count no match", s.tool("egw2_count", query="qwzxjkv"), "No paragraphs match")
 has("context default", s.tool("egw2_context", ref="SC 57.2"), "\u25b6 {SC 57.2}", "{SC 57.1}", "{SC 58.1}")
 has("context periodical", s.tool("egw2_context", ref="RH, November 21, 1907 par. 2", before=1, after=1),

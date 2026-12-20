@@ -1,10 +1,10 @@
 # EGW2 Research connector: user guide
 
-For version 2.0.0. Tool parameters are in [TOOLS.md](TOOLS.md), the build and reference rules in [HOW-IT-WORKS.md](HOW-IT-WORKS.md), and a one-page summary in [QUICK-REFERENCE.md](QUICK-REFERENCE.md).
+For version 2.1.0. Tool parameters are in [TOOLS.md](TOOLS.md), the build and reference rules in [HOW-IT-WORKS.md](HOW-IT-WORKS.md), and a one-page summary in [QUICK-REFERENCE.md](QUICK-REFERENCE.md).
 
 ## What the connector is
 
-EGW2 Research lets Claude search, read and quote Ellen G. White’s writings as the White Estate publishes them today on egwwritings.org. It runs on your own computer from 642 EPUB books and sends nothing over the network.
+EGW2 Research lets Claude search, read and quote Ellen G. White’s writings as the White Estate publishes them today on egwwritings.org. It also holds the Words of the Adventist Pioneers, converted from the EGW Research 2008 CD-ROM. It runs on your own computer from 642 White Estate EPUB books and 399 Pioneer works, and sends nothing over the network.
 
 It is the companion of the **egw-research** connector ([egw-research-mcp-server](https://github.com/jgugalde/egw-research-mcp-server)), which is built from the EGW Research 2008 CD-ROM. Both can run at once: the new tools are named `egw2_…`, the old ones `egw_…`.
 
@@ -17,6 +17,7 @@ It is the companion of the **egw-research** connector ([egw-research-mcp-server]
 | Stories | `STOR` | Stories about Ellen White | 4,337 |
 | Study guides | `SG` | Study guides to 29 of her books | 12,081 |
 | Historical works | `HIST` | D’Aubigné, Edersheim, Foxe, Luther, Wylie | 22,729 |
+| Adventist Pioneers | `APL` | James White, Bates, Andrews, Uriah Smith, Loughborough, Waggoner, Jones and others: 243 books, 106 pamphlets, 39 periodicals (the *Review and Herald* 1850–1904, *The Present Truth*, the General Conference Bulletins …), letters, a sermon and study guides | 542,456 |
 
 Searches cover the `EGW` library unless you ask for another. The index also has Webster’s 1828 Dictionary for the letters A to E.
 
@@ -26,7 +27,7 @@ Searches cover the `EGW` library unless you ask for another. The index also has 
 | --- | --- |
 | The current White Estate editions, books published after 2008, study guides | EGW2 (`egw2_…`) |
 | Where a compilation paragraph came from, or where a passage was reprinted | EGW2 (`egw2_from_source`) |
-| The Adventist Pioneers (James White, Bates, Andrews, Uriah Smith …) | egw-research (`egw_…`) |
+| The Adventist Pioneers (James White, Bates, Andrews, Uriah Smith …) | either: EGW2 (`library: APL`) or egw-research; the text and references are the same |
 | The Topical Index, the Scripture Index, the Bibliography | egw-research |
 | Webster’s 1828 for words after E | egw-research (`egw_define`) |
 
@@ -46,7 +47,7 @@ Good first questions:
 Tips that make answers better:
 
 - **Ask for references.** Every paragraph comes back with its reference in braces, such as {AH 21.3}. Ask Claude to quote only text the tool returned and to give that reference.
-- **Name the library when it isn’t Ellen White’s own writing:** “in the biography”, “in the research documents”, “in the historical works”, or “in all libraries”.
+- **Name the library when it isn’t Ellen White’s own writing:** “in the biography”, “in the research documents”, “in the historical works”, “in the pioneers”, or “in all libraries”.
 - **Narrow early.** A book code (“in *Steps to Christ*”), a collection (“in the periodicals”) or a year range turns thousands of hits into a few dozen.
 - **Ask for whole paragraphs** when you want to read rather than scan; searches show short snippets unless you do.
 
@@ -71,7 +72,7 @@ Accents and capital letters don’t matter: *Aubigne* finds *D’Aubigné*. A ph
 
 | Filter | What it does | Example |
 | --- | --- | --- |
-| Library | Which library: `EGW` (default), `BIO`, `REF`, `DOC`, `STOR`, `SG`, `HIST`, or `all`; several with commas | “in the biography”, `library=EGW,HIST` |
+| Library | Which library: `EGW` (default), `BIO`, `REF`, `DOC`, `STOR`, `SG`, `HIST`, `APL`, or `all`; several with commas | “in the biography”, “in the pioneers”, `library=EGW,APL` |
 | Works | Only these book codes | “in DA and GC” |
 | Collection | `BOOKS`, `PERIODICALS`, `PAMPHLETS`, `MANUSCRIPT RELEASES`, `MISCELLANEOUS COLLECTIONS` and the other libraries’ collections | “only in the periodicals” |
 | Years | Issue year for periodicals, otherwise the book’s publication year | “from 1888 to 1890” |
@@ -194,6 +195,33 @@ Gives Noah Webster’s 1828 definition: the sense a word had in her day. *Conver
 
 The White Estate’s EPUB of the dictionary stops at *EXISTENCE*, so this covers A to E only. For any later word, use the CD-ROM connector’s `egw_define`.
 
+## The Adventist Pioneers
+
+The `APL` library holds the Words of the Adventist Pioneers from the EGW Research 2008 CD-ROM, converted to EPUB by `apl2epub.py`. It is searched only when you ask for it (“in the pioneers”, “by J. N. Andrews”, “in all libraries”), so Ellen White’s own writings stay the default.
+
+The Pioneers keep the CD-ROM’s references exactly: the year or date, the author’s code, the work code and page.paragraph.
+
+| Reference | What it is |
+| --- | --- |
+| {1846 ORLC, LOM 36.1} | O. R. L. Crosier, *The Law of Moses*, 1846, page 36, paragraph 1 |
+| {November 6, 1856 UrSe, ARSH 4.1} | Uriah Smith (editor), *Review and Herald*, November 6, 1856, page 4, paragraph 1 |
+| {February 1851 JWe, ARSH 41.2} | An issue known only by month |
+| {ND JNA, DSD 4.1} | An undated work (ND = no date) |
+| {1853 SB, MWM iii.1} | A Roman front page |
+
+You can ask for them that way, or more briefly as “LOM 36.1”. Each result names the author of the paragraph, which matters in the periodicals, where it changes from article to article. The Pioneer Library’s own dedications and author biographies show as “\[no reference\]”.
+
+Examples:
+
+| Ask | You get |
+| --- | --- |
+| “Search the pioneers for *shut door*, oldest first.” | 325 paragraphs, the first from Samuel Snow’s *Jubilee Standard*, {May 22, 1845 SSSe, JUBST 81.15} |
+| “Count *investigative judgment* in Ellen White and the pioneers.” | 275 paragraphs in 75 works; most are the pioneers’ (GCB, J. N. Andrews’ *The Judgment*, Haskell, Uriah Smith) |
+| “List the Pioneer works by Andrews.” | 26 works, from CRBJ to HSFD and JEO |
+| “Get 1846 ORLC, LOM 36.1.” | Ellen White’s endorsement of Crosier’s article, as printed in the collection |
+
+The CD-ROM itself gives the same reference to 4,818 Pioneer paragraphs more than once; asking for such a reference returns each of them. Six codes name both an Ellen White work and a Pioneer work (BTS, GCB, GCDB, PUR, SSW, WLF): their references stay apart (`GCB, April 1, 1895 par. 1` against `January 1896 LTNe, GCB 650.3`), but “in GCB” covers both until you name the library.
+
 ## Using it with egw-research and BibleWorks
 
 All three connectors run together in Claude Desktop, so one question can draw on all of them. Say which you want when it matters (“in EGW2”, “in the CD-ROM index”, “in BibleWorks”); otherwise Claude chooses.
@@ -201,14 +229,14 @@ All three connectors run together in Claude Desktop, so one question can draw on
 | Connector | Tools | Best for |
 | --- | --- | --- |
 | EGW2 Research | `egw2_…` | Ellen White as published today: current editions and references, post-2008 books, study guides, sources of compilation paragraphs |
-| egw-research | `egw_…` | The 2008 CD-ROM: the Adventist Pioneers, the Topical and Scripture Indexes, the Bibliography, the full Webster 1828 |
+| egw-research | `egw_…` | The 2008 CD-ROM: the Topical and Scripture Indexes, the Bibliography, the full Webster 1828, and the Pioneers in the same form as EGW2 |
 | BibleWorks | `bw_…` | The Bible text in its versions, Greek and Hebrew, morphology |
 
 Workflows that use them together:
 
 1. **Check a citation against both editions.** “Get DA 123.2 from EGW2 and from the CD-ROM index and tell me if the text differs.” Most references agree; where the White Estate has re-edited a book, you’ll see it.
 2. **Topic study.** Use the CD-ROM’s Topical Index to find the pages (“Topical Index entries for *Sabbath, change of*”), then read them in their current form with EGW2.
-3. **Ellen White and the pioneers.** Search a phrase in EGW2, then the same phrase in the CD-ROM’s Pioneer library, to see who used it first.
+3. **Ellen White and the pioneers.** Search a phrase in EGW2 with “in Ellen White and the pioneers, oldest first”, or count it by decade, to see who used it first.
 4. **A verse in depth.** Ask BibleWorks for the Greek or Hebrew of a verse, then `egw2_scripture` for where she cites it and the CD-ROM’s Scripture Index for every page where she comments on it.
 5. **Trace a reprint.** Find a compilation paragraph’s source with EGW2, then read the original article in full with `egw2_get` (“RH Jul 9 1901”).
 
@@ -245,7 +273,6 @@ For a reference you will publish, check it on egwwritings.org.
 
 **What is not in the index**
 
-- the Adventist Pioneers (use the CD-ROM connector)
 - the Topical Index, the Scripture Index and the Bibliography
 - Webster’s 1828 after the letter E
 - *IC* and Edersheim’s list of abbreviations, whose EPUBs are empty
@@ -258,37 +285,43 @@ Everything lives in the project folder (for example `C:\Users\<you>\Projects\egw
 
 | File | What it is |
 | --- | --- |
-| `data\` | The EPUBs (and the five source PDFs), named `en_CODE.epub` as downloaded |
+| `data\` | The EPUBs (and the five source PDFs), named `en_CODE.epub` as downloaded, and the Pioneer EPUBs `apl_CODE.epub` |
 | `works.json` | One entry per file: code, title, library, collection, year, author, and `skip` to leave a file out |
-| `egw2.sqlite` | The search index the connector reads (about 450 MB) |
+| `egw2.sqlite` | The search index the connector reads (about 1 GB) |
 | `build_index.py` | Builds `egw2.sqlite` from `data\` and `works.json` |
 | `server.py` | The connector Claude Desktop runs |
 | `pdf2epub.py` | Rebuilds an EPUB from a White Estate PDF |
+| `apl2epub.py` | Writes the Pioneer EPUBs from the CD-ROM connector’s index |
 | `tests\` | The test suites and the comparison with the CD-ROM index |
 
 **Adding or replacing a book**
 
 1. Download its EPUB from egwwritings.org into `data\`, keeping the name `en_CODE.epub`.
 2. A replacement needs nothing else. For a new book, add an entry to `works.json`: copy one of the same kind and change `file`, `code`, `title` and `year`.
-3. Rebuild: `python build_index.py --out egw2.sqlite.new` (about 40 seconds).
+3. Rebuild: `python build_index.py --out egw2.sqlite.new` (about 80 seconds).
 4. Restart Claude Desktop. The connector swaps in `egw2.sqlite.new` when it starts; the old index stays in use until then.
 
 **A book whose EPUB is empty**
 
 Download its PDF instead and run `python pdf2epub.py --reference ..\egw-research-mcp-server\egw.sqlite data\en_CODE.pdf`, then rebuild. This needs the free Poppler tools (`pdftotext`) on your PATH; Claude can also run it for you. The `--reference` part lets the CD-ROM index settle page turns the PDF leaves unclear.
 
+**The Pioneer EPUBs**
+
+They are made from the CD-ROM connector’s index, so make them again only if you rebuild that index: `python apl2epub.py ..\egw-research-mcp-server\egw.sqlite` (about 15 seconds), then rebuild as above. If they are missing, the index is built without the `APL` library and the build says so.
+
 **Checking a build**
 
 ```
 python tests\check_index.py       integrity of the index
-python tests\test_tools.py        122 checks of every tool
+python tests\test_tools.py        137 checks of every tool
 python tests\test_performance.py  worst-case speed
 python tests\compare_with_cdrom.py egw2.sqlite ..\egw-research-mcp-server\egw.sqlite
+python tests\compare_apl.py ..\egw-research-mcp-server\egw.sqlite   the Pioneers, paragraph by paragraph
 ```
 
 Each prints PASS or FAIL lines and ends with the number of failures. After a change to `server.py`, restart Claude Desktop so it loads the new code.
 
-The EPUBs are licensed for your personal use: keep `data\` and `egw2.sqlite` on your own computer, and don’t share or publish them.
+The EPUBs, like the CD-ROM the Pioneer files come from, are licensed for your personal use: keep `data\` and `egw2.sqlite` on your own computer, and don’t share or publish them.
 
 ## Troubleshooting
 
