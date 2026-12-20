@@ -70,3 +70,17 @@ rebuild the index.
 
 The five pamphlets rebuilt this way are PH045, PH083, PH088, PH141 and PH153.
 `IC` and `LTJML` are empty and have no PDF.
+
+## Webster's 1828, A to Z
+
+The White Estate's EPUB of Webster's 1828 (`en_NWAD.epub`) ends at
+EXISTENCE. The CD-ROM has the whole dictionary, and the egw-research index
+holds it. Copy it here with
+
+```
+python webster_from_cdrom.py ../egw-research-mcp-server/egw.sqlite
+```
+
+It writes `webster1828.jsonl.gz` (70,568 entries, about 5 MB) in a few
+seconds. `build_index.py` then loads it in place of the EPUB, and
+`egw2_define` covers A to Z.

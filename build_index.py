@@ -763,6 +763,20 @@ def parse_webster(path, writer):
 
 WEB_HEAD_RE = re.compile(r"^([A-Z][A-Z'\-]*(?:[ -][A-Z][A-Z'\-]*)*)(?=[,.\s\[]|$)(.*)$", re.S)
 
+WEBSTER_FULL = "webster1828.jsonl.gz"
+
+
+def load_webster_full(path, writer):
+    """The whole dictionary, copied from the EGW Research CD-ROM by webster_from_cdrom.py."""
+    import gzip
+    n = 0
+    with gzip.open(path, "rt", encoding="utf8") as fh:
+        for line in fh:
+            e = json.loads(line)
+            writer.webster.append((len(writer.webster) + 1, e["headword"], e.get("pos"), e["text"]))
+            n += 1
+    return n
+
 
 # ---------------------------------------------------------------- writer
 class Writer:
@@ -906,9 +920,14 @@ def main(argv):
             continue
         path = os.path.join(DATA, e["file"])
         if e["code"] == "NWAD" and not e.get("skip_webster"):
-            if os.path.exists(path):
+            full = os.path.join(DATA, WEBSTER_FULL)
+            if os.path.exists(full):
+                n = load_webster_full(full, w)
+                print("  Webster 1828: %d entries (whole dictionary, from %s)" % (n, WEBSTER_FULL))
+            elif os.path.exists(path):
                 n = parse_webster(path, w)
-                print("  Webster 1828: %d entries" % n)
+                print("  Webster 1828: %d entries (A-E only, from %s; for the whole dictionary run "
+                      "webster_from_cdrom.py)" % (n, e["file"]))
             continue
         if e.get("skip"):
             skipped.append("%s (%s)" % (e["file"], e["skip"]))

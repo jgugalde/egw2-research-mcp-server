@@ -169,7 +169,7 @@ Also takes the [common filters](#common-filters).
 
 ## `egw2_define`
 
-Define a word from Noah Webster's 1828 American Dictionary, the meaning English words had in Ellen White's day (e.g. 'conversation', 'deportment', 'communion'). This edition covers the letters A to E only; for later words use the egw-research connector's egw_define.
+Define a word from Noah Webster's 1828 American Dictionary, the meaning English words had in Ellen White's day (e.g. 'conversation', 'prevent', 'peculiar'). The whole dictionary when the index was built with webster_from_cdrom.py (egw2_about says which); otherwise the EPUB's letters A to E only.
 
 | Parameter | Type | Required | Meaning |
 |---|---|---|---|

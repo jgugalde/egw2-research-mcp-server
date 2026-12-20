@@ -46,7 +46,10 @@ Pioneers appear only when you ask for them (`library: "APL"`, "pioneers", or
 `all`).
 
 Plus 120,882 Bible citations (for `egw2_scripture`) and Webster's 1828
-Dictionary, **A to E only** (the White Estate's EPUB ends at EXISTENCE).
+Dictionary: the whole dictionary (70,568 entries) when you copy it from the
+egw-research index with `python webster_from_cdrom.py
+../egw-research-mcp-server/egw.sqlite`, otherwise A to E only (the White
+Estate's EPUB ends at EXISTENCE).
 
 ## Tools
 
@@ -61,7 +64,7 @@ Dictionary, **A to E only** (the White Estate's EPUB ends at EXISTENCE).
 | `egw2_count` | How often a word or phrase occurs, by work, collection and decade. |
 | `egw2_scripture` | Paragraphs that cite a Bible passage by chapter and verse. |
 | `egw2_from_source` | Compilation paragraphs drawn from a given original, e.g. `The Ministry of Healing, 349`. |
-| `egw2_define` | Webster's 1828 definition of a word (A to E). |
+| `egw2_define` | Webster's 1828 definition of a word. |
 | `egw2_about` | What the index contains. |
 
 Every paragraph comes back with its reference, where it sits and, for

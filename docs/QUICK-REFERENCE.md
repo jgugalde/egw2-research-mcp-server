@@ -13,7 +13,7 @@
 | `egw2_count` | Count a word or phrase | "*health reform* by decade" |
 | `egw2_scripture` | Find paragraphs citing a passage | "Daniel 8:14, references only" |
 | `egw2_from_source` | Find reprints of an original | "*Ministry of Healing*, 349" |
-| `egw2_define` | Webster 1828, A to E | "define *conversation*" |
+| `egw2_define` | Webster 1828 | "define *prevent*" |
 | `egw2_about` | Show what the index holds | "what does EGW2 contain?" |
 
 ## Libraries

@@ -791,6 +791,18 @@ def t_bibliography(a):
     return clip("\n".join(out))
 
 
+_WEB_PARTIAL = None
+
+
+def webster_partial():
+    """True when the index holds only the EPUB's A-E entries."""
+    global _WEB_PARTIAL
+    if _WEB_PARTIAL is None:
+        r = db().execute("SELECT max(upper(substr(headword, 1, 1))) FROM webster").fetchone()
+        _WEB_PARTIAL = not r[0] or r[0] <= "E"
+    return _WEB_PARTIAL
+
+
 def t_define(a):
     if not has_table("webster"):
         raise ValueError("This index has no Webster's 1828 Dictionary. Export it and rebuild (see data/README.md).")
@@ -808,6 +820,10 @@ def t_define(a):
                                 (word + "%", limit)).fetchall()
             note = "No entry for %r; entries starting with it:\n\n" % word if rows else ""
         if not rows:
+            if webster_partial() and word[:1].upper() > "E":
+                return ("%r is not in this index's Webster's 1828, which has the letters A to E only (the "
+                        "White Estate's EPUB). Run webster_from_cdrom.py and rebuild for the whole dictionary, or "
+                        "use the egw-research connector's egw_define." % word)
             return "%r is not in Webster's 1828 Dictionary. Try search=... to look inside definitions." % word
     else:
         q = fts_query(search, a.get("mode") or "all")
@@ -1004,8 +1020,8 @@ TOOLS = [
            "offset": dict(INT, description="Skip this many results, to page on.")}, **COMMON), ["reference"]),
     ("egw2_define", t_define,
      "Define a word from Noah Webster's 1828 American Dictionary, the meaning English words had in Ellen "
-     "White's day (e.g. 'conversation', 'deportment', 'communion'). This edition covers the letters A to E only; "
-     "for later words use the egw-research connector's egw_define.",
+     "White's day (e.g. 'conversation', 'prevent', 'peculiar'). The whole dictionary when the index was "
+     "built with webster_from_cdrom.py (egw2_about says which); otherwise the EPUB's letters A to E only.",
      {"word": dict(STR, description="The word to define."),
       "search": dict(STR, description="Words to find inside definitions (instead of word)."),
       "mode": dict(STR, enum=["all", "phrase", "any"], description="For search: how words must match (default all)."),

@@ -162,9 +162,11 @@ stays as printed. 316 citations name a chapter or a first verse that does not
 exist ("Jer. 16:48" for Ezekiel, "Ps. 36:16" for Psalm 37:16); they are the
 authors' own slips, kept as printed, and match no search.
 
-Webster's 1828 Dictionary (`en_NWAD.epub`) has one entry per heading; the
-headword is split from its definition. The White Estate's EPUB ends at
-EXISTENCE, so the dictionary covers A to E: 22,927 entries.
+Webster's 1828 Dictionary comes from `data/webster1828.jsonl.gz` when it is
+there: the CD-ROM's whole dictionary, 70,568 entries, written by
+`webster_from_cdrom.py` from the egw-research index. Otherwise it comes from
+`en_NWAD.epub`, one entry per heading with the headword split from its
+definition; that EPUB ends at EXISTENCE, so it covers A to E: 22,927 entries.
 
 ## 7. The database
 

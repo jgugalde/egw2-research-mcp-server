@@ -19,7 +19,7 @@ It is the companion of the **egw-research** connector ([egw-research-mcp-server]
 | Historical works | `HIST` | D’Aubigné, Edersheim, Foxe, Luther, Wylie | 22,729 |
 | Adventist Pioneers | `APL` | James White, Bates, Andrews, Uriah Smith, Loughborough, Waggoner, Jones and others: 243 books, 106 pamphlets, 39 periodicals (the *Review and Herald* 1850–1904, *The Present Truth*, the General Conference Bulletins …), letters, a sermon and study guides | 542,456 |
 
-Searches cover the `EGW` library unless you ask for another. The index also has Webster’s 1828 Dictionary for the letters A to E.
+Searches cover the `EGW` library unless you ask for another. The index also has Webster’s 1828 Dictionary (the whole dictionary when it was built with `webster_from_cdrom.py`).
 
 **Which connector to use**
 
@@ -29,7 +29,6 @@ Searches cover the `EGW` library unless you ask for another. The index also has 
 | Where a compilation paragraph came from, or where a passage was reprinted | EGW2 (`egw2_from_source`) |
 | The Adventist Pioneers (James White, Bates, Andrews, Uriah Smith …) | either: EGW2 (`library: APL`) or egw-research; the text and references are the same |
 | The Topical Index, the Scripture Index, the Bibliography | egw-research |
-| Webster’s 1828 for words after E | egw-research (`egw_define`) |
 
 ## Getting started
 
@@ -195,7 +194,7 @@ Read the decades with care. Periodicals count by issue date, but a compilation c
 
 Gives Noah Webster’s 1828 definition: the sense a word had in her day. *Conversation*, for instance, is first “general course of manners; behavior; deportment”, the sense of Philippians 1:27. You can also search inside definitions (“words defined as *deportment*”).
 
-The White Estate’s EPUB of the dictionary stops at *EXISTENCE*, so this covers A to E only. For any later word, use the CD-ROM connector’s `egw_define`.
+The White Estate’s EPUB of the dictionary stops at *EXISTENCE*. Built with `webster_from_cdrom.py`, the index has the CD-ROM’s whole dictionary instead; otherwise use the CD-ROM connector’s `egw_define` for words after E.
 
 ## The Adventist Pioneers
 
@@ -276,7 +275,7 @@ For a reference you will publish, check it on egwwritings.org.
 **What is not in the index**
 
 - the Topical Index, the Scripture Index and the Bibliography
-- Webster’s 1828 after the letter E
+- Webster’s 1828 after the letter E, unless built with `webster_from_cdrom.py`
 - *IC* and Edersheim’s list of abbreviations, whose EPUBs are empty
 
 Five pamphlets whose EPUBs came out empty were rebuilt from the White Estate’s PDFs: PH045, PH083, PH088, PH141 and PH153. Their references match the CD-ROM index for 138 of 139 paragraphs.
@@ -352,7 +351,7 @@ The EPUBs, like the CD-ROM the Pioneer files come from, are licensed for your pe
 | `egw2_count` | Count a word or phrase | “*health reform* by decade” |
 | `egw2_scripture` | Find paragraphs citing a passage | “Daniel 8:14, references only” |
 | `egw2_from_source` | Find reprints of an original | “*Ministry of Healing*, 349” |
-| `egw2_define` | Webster 1828, A to E | “define *conversation*” |
+| `egw2_define` | Webster 1828 | “define *prevent*” |
 | `egw2_about` | Show what the index holds | “what does EGW2 contain?” |
 
 Libraries: `EGW` Ellen White (default) · `BIO` biography · `REF` reference works · `DOC` research documents · `STOR` stories · `SG` study guides · `HIST` historical works · `APL` Adventist Pioneers · `all`.
